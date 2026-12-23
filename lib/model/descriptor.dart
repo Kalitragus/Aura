@@ -29,6 +29,11 @@ class Descriptor {
   /// Forza del contributo (0..1). Segnali molto specifici pesano di più.
   final double weight;
 
+  /// Parole/espressioni quotidiane (minuscole, senza bisogno di accenti) che
+  /// il matcher del testo libero riconduce a questo descrittore. Solo
+  /// suggerimenti: l'utente conferma sempre.
+  final List<String> synonyms;
+
   const Descriptor({
     required this.key,
     required this.labelNatural,
@@ -39,5 +44,6 @@ class Descriptor {
     this.motorHint,
     this.subtypeHint,
     this.weight = 1.0,
+    this.synonyms = const [],
   });
 }

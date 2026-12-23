@@ -69,7 +69,8 @@ della crisi.
   saltata o ritardata, può indicare quando e quante dosi.
 - **Flusso guidato** in linguaggio quotidiano: stato d'animo → preavviso/aura → corpo →
   coscienza → dopo. Chip grandi, "Non ricordo / salta" su ogni schermata.
-- **Proposta clinica** con % di confidenza, alternative e avviso "non è una diagnosi".
+- **Proposta clinica** con livello di confidenza (bassa/media/alta), alternative,
+  contraddizioni da chiarire col medico e avviso "non è una diagnosi".
 - **Calendario** mensile (in italiano) con i giorni segnati e gli episodi del giorno;
   salto rapido a *oggi*.
 - **Elenco/report** leggibile per il medico: data a sinistra, descrizione completa a

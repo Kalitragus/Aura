@@ -7,6 +7,15 @@ enum EventKind {
   aura,
 }
 
+/// Chi ha compilato la registrazione.
+enum Reporter {
+  /// La persona che ha avuto l'evento.
+  self,
+
+  /// Un testimone (familiare, collega, caregiver).
+  witness,
+}
+
 /// Un evento registrato nel diario, con persistenza locale on-device.
 enum EventStatus {
   /// Catturato al volo (quick-capture) ma non ancora dettagliato.
@@ -33,8 +42,15 @@ class SeizureEvent {
   /// Chiavi dei descrittori in linguaggio naturale selezionati.
   final Set<String> descriptorKeys;
 
-  /// Nota libera (anche dettata a voce, in una versione futura).
+  /// Nota libera (dettabile col microfono della tastiera di sistema).
   String? note;
+
+  /// Chi ha registrato l'evento.
+  Reporter reporter;
+
+  /// Fattori di contesto (chiavi di `contextFactorCatalog`) presenti nelle
+  /// ore precedenti: dato descrittivo, mai causale, mai classificatore ILAE.
+  final Set<String> contextKeys;
 
   SeizureEvent({
     required this.id,
@@ -44,7 +60,10 @@ class SeizureEvent {
     Set<String>? descriptorKeys,
     this.endedAt,
     this.note,
-  }) : descriptorKeys = descriptorKeys ?? <String>{};
+    this.reporter = Reporter.self,
+    Set<String>? contextKeys,
+  })  : descriptorKeys = descriptorKeys ?? <String>{},
+        contextKeys = contextKeys ?? <String>{};
 
   Duration? get duration => endedAt?.difference(startedAt);
 
@@ -58,6 +77,8 @@ class SeizureEvent {
         'status': status.name,
         'descriptorKeys': descriptorKeys.toList(),
         'note': note,
+        'reporter': reporter.name,
+        'contextKeys': contextKeys.toList(),
       };
 
   factory SeizureEvent.fromJson(Map<String, dynamic> j) => SeizureEvent(
@@ -73,5 +94,11 @@ class SeizureEvent {
         descriptorKeys:
             (j['descriptorKeys'] as List).map((e) => e as String).toSet(),
         note: j['note'] as String?,
+        reporter: j['reporter'] == null
+            ? Reporter.self
+            : Reporter.values.byName(j['reporter'] as String),
+        contextKeys: ((j['contextKeys'] as List?) ?? const [])
+            .map((e) => e as String)
+            .toSet(),
       );
 }

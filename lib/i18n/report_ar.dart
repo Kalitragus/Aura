@@ -1,0 +1,281 @@
+/// Report PDF e testi di salute in arabo (MSA, RTL). Disclaimer dal
+/// glossario fisso (glossary_ar.json). Plurali ICU arabi via `Intl.plural`.
+library;
+
+import 'package:intl/intl.dart';
+
+import '../engine/pattern_analyzer.dart' show FactorAssociation;
+import '../model/adherence.dart';
+import '../model/care.dart' show DoseStatus;
+import 'report_strings.dart';
+
+class ReportStringsAr extends ReportStrings {
+  const ReportStringsAr();
+
+  static const _disclaimer =
+      'اقتراح تلقائي، يجب تأكيده مع الطبيب. هذا ليس تشخيصاً.';
+
+  @override
+  String get languageCode => 'ar';
+
+  @override
+  bool get isRtl => true;
+
+  String _plural(int n,
+          {required String one,
+          required String two,
+          required String few,
+          required String other}) =>
+      Intl.plural(n,
+          zero: other,
+          one: one,
+          two: two,
+          few: few,
+          many: other,
+          other: other,
+          locale: 'ar');
+
+  // Cifre occidentali anche nelle percentuali.
+  String _pct(double share) => '${(share * 100).round()}%';
+
+  @override
+  String get notCauses =>
+      'ارتباطات لوحظت في بياناتك، وليست أسباباً. من الأفضل مناقشتها مع الطبيب.';
+
+  @override
+  String get notCausesDoctor =>
+      'ارتباطات لوحظت في البيانات التي سجّلها المريض، وليست أسباباً.';
+
+  @override
+  String get ilaeDisclaimer =>
+      'الفئات السريرية (ILAE 2017) اقتراح تلقائي مستخلص من أوصاف المريض أو '
+      'الشاهد، يجب تأكيده مع الطبيب. هذا ليس تشخيصاً.';
+
+  @override
+  String get shortDisclaimer => _disclaimer;
+
+  @override
+  String get smallSampleNote =>
+      'مع قلة الأيام المسجلة، قد تتغير النسب كثيراً من شهر إلى آخر.';
+
+  @override
+  String doseStatus(DoseStatus s) => switch (s) {
+        DoseStatus.taken => 'أُخذت',
+        DoseStatus.late => 'أُخذت متأخرة',
+        DoseStatus.skipped => 'لم تُؤخذ',
+      };
+
+  @override
+  String association(FactorAssociation a) {
+    final p1 = _pct(a.shareOnEventDays);
+    final p2 = _pct(a.shareOnOtherDays);
+    return 'في الأيام التي حدثت فيها نوبات $p1 '
+        '(${a.eventDaysWithFactor} من ${a.eventDays} يوماً) مقابل الأيام '
+        'الأخرى $p2 (${a.otherDaysWithFactor} من ${a.otherDays} يوماً).';
+  }
+
+  @override
+  String missedDoseBeforeEvents(int count) =>
+      'نوبات سبقتها خلال 24 ساعة جرعة لم تُؤخذ أو أُخذت متأخرة: $count. '
+      'هذه ملاحظة تُعرض على الطبيب، وليست تفسيراً.';
+
+  @override
+  String interval(Duration d) {
+    if (d.inDays >= 2) {
+      final n = d.inDays;
+      return _plural(n,
+          one: 'يوم واحد', two: 'يومان', few: '$n أيام', other: '$n يوماً');
+    }
+    if (d.inHours >= 1) {
+      final n = d.inHours;
+      return _plural(n,
+          one: 'ساعة واحدة',
+          two: 'ساعتان',
+          few: '$n ساعات',
+          other: '$n ساعة');
+    }
+    final n = d.inMinutes;
+    return _plural(n,
+        one: 'دقيقة واحدة',
+        two: 'دقيقتان',
+        few: '$n دقائق',
+        other: '$n دقيقة');
+  }
+
+  @override
+  String adherence(AdherenceSummary a) {
+    if (a.total == 0) return 'لا توجد جرعات مسجلة في هذه الفترة.';
+    return 'أُخذت: ${a.taken}. متأخرة: ${a.late}. لم تُؤخذ: ${a.skipped}. '
+        'إجمالي المسجَّل: ${a.total}. الجرعات غير المسجلة لا تُحتسب.';
+  }
+
+  @override
+  String joinList(Iterable<String> items) => items.join('؛ ');
+
+  @override
+  String timedDuration(Duration d) {
+    final m = d.inMinutes;
+    final s = d.inSeconds % 60;
+    if (m == 0) return 'المدة المقيسة: $s ث';
+    if (s == 0) return 'المدة المقيسة: $m د';
+    return 'المدة المقيسة: $m د $s ث';
+  }
+
+  @override
+  String get title => 'مذكرات نوبات الصرع - تقرير';
+  @override
+  String generatedOn(String dateTime, String period) =>
+      'أُنشئ في $dateTime. الفترة: $period.';
+  @override
+  String get periodWholeDiary => 'المذكرات كاملة';
+  @override
+  String periodWholeDiarySince(String date) => 'المذكرات كاملة، منذ $date';
+  @override
+  String periodRange(String from, String to) => 'من $from إلى $to';
+
+  @override
+  String get statSeizures => 'النوبات في الفترة';
+  @override
+  String get statAuras => 'الأورات في الفترة';
+  @override
+  String get statWitnessed => 'سجّلها شاهد';
+  @override
+  String get statDrafts => 'بحاجة إلى إكمال';
+
+  @override
+  String get therapyHeading => 'العلاج الحالي (كما أدخله المريض)';
+  @override
+  String get therapyNone => 'لم يُدخَل أي دواء في التطبيق.';
+  @override
+  String get colMedication => 'الدواء';
+  @override
+  String get colDose => 'الجرعة';
+  @override
+  String get colTimes => 'المواعيد';
+  @override
+  String get colStatus => 'الحالة';
+  @override
+  String get medActive => 'قيد الاستعمال';
+  @override
+  String get medSuspended => 'موقوف';
+
+  @override
+  String get adherenceHeading => 'الجرعات المسجلة في الفترة';
+
+  @override
+  String get patternsHeading => 'ملخص المسار';
+  @override
+  String get patternsUnavailable => 'الملخص غير متوفر.';
+  @override
+  String patternsNotEnough(int seizures, int auras) =>
+      'البيانات غير كافية بعد لوصف مسار خلال الفترة. '
+      'النوبات المسجلة: $seizures. الأورات المسجلة: $auras.';
+  @override
+  String get patternsIntro =>
+      'إحصاءات وصفية للبيانات المسجلة: لا تتنبأ بنوبات مستقبلية ولا تشير '
+      'إلى أسباب.';
+  @override
+  String medianInterval(String interval) =>
+      'الفاصل الوسيط بين نوبات متتالية (دون الأورات): $interval.';
+  @override
+  String get medianIntervalNone =>
+      'الفاصل الوسيط بين نوبات متتالية: لا يمكن حسابه (يلزم 2 نوبة على '
+      'الأقل).';
+  @override
+  String seizuresByDayPart(String distribution) =>
+      'النوبات حسب فترة اليوم: $distribution.';
+  @override
+  String aurasByDayPart(String distribution) =>
+      'الأورات حسب فترة اليوم: $distribution.';
+  @override
+  String seizuresByWeekday(String distribution) =>
+      'النوبات حسب يوم الأسبوع: $distribution.';
+  @override
+  String get factorsHeading =>
+      'عوامل التسجيل الصباحي (أيام فيها نوبات مقابل أيام أخرى، وكلاهما فيه '
+      'تسجيل صباحي):';
+  @override
+  String factorLine(String factor, String sentence) => '$factor: $sentence';
+  @override
+  String get eventContextHeading => 'الظروف المدوَّنة في النوبات';
+  @override
+  String eventContextItem(String factor, int count) => _plural(count,
+      one: '$factor: في نوبة واحدة (1)',
+      two: '$factor: في نوبتين (2)',
+      few: '$factor: في $count نوبات',
+      other: '$factor: في $count نوبة');
+  @override
+  String get eventContextNote =>
+      'عدد المرات التي دُوِّن فيها كل ظرف في النوبات. ليست مقارنة مع الأيام '
+      'الأخرى ولا تشير إلى أسباب.';
+  @override
+  String get associationsNotEnough =>
+      'لا توجد بعد تسجيلات صباحية كافية للمقارنة بين الأيام التي فيها نوبات '
+      'والأيام الأخرى (يلزم 5 أيام على الأقل فيها تسجيل صباحي لكل جانب).';
+  @override
+  String dayPart(String key) => switch (key) {
+        'notte' => 'الليل (0-6)',
+        'mattina' => 'الصباح (6-12)',
+        'pomeriggio' => 'بعد الظهر (12-18)',
+        'sera' => 'المساء (18-24)',
+        _ => key,
+      };
+  @override
+  String distributionItem(String label, int count) => '$label: $count';
+
+  @override
+  String get eventsHeading => 'الأحداث';
+  @override
+  String get eventsNone => 'لا توجد أحداث مسجلة في الفترة.';
+  @override
+  String get narrativesHeading => 'رواية النوبات';
+  @override
+  String get narrativesNote =>
+      'جمل مركّبة تلقائياً من الإجابات المسجلة، دون تفسير: تصف ما تم '
+      'تدوينه، وليست تشخيصاً.';
+  @override
+  List<String> get eventColumns => const [
+        'التاريخ / الوقت',
+        'النوع',
+        'الفئة المقترحة',
+        'شاهد',
+        'عوامل السياق',
+        'الحالة المزاجية',
+        'الأدوية',
+        'جرعات لم تُؤخذ',
+        'المدة',
+        'التشوّش',
+        'الأعراض الموصوفة',
+        'ملاحظات',
+        'الحالة',
+      ];
+  @override
+  String get kindSeizure => 'نوبة';
+  @override
+  String get kindAura => 'أورة';
+  @override
+  String get auraDraft => 'أورة بحاجة إلى إكمال';
+  @override
+  String get auraRecorded => 'أورة مسجلة';
+  @override
+  String proposedCategory(String clinicalLabel, String confidence) =>
+      '$clinicalLabel (اقتراح، درجة الثقة: $confidence)';
+  @override
+  String proposedCategoryWithDoubts(
+          String clinicalLabel, String confidence, String conflicts) =>
+      '$clinicalLabel (اقتراح، درجة الثقة: $confidence). بحاجة إلى توضيح: '
+      '$conflicts';
+  @override
+  String get yes => 'نعم';
+  @override
+  String get no => 'لا';
+  @override
+  String get statusDraft => 'مسودة';
+  @override
+  String get statusCompleted => 'مكتمل';
+  @override
+  String get empty => '-';
+  @override
+  String pageFooter(int page, int pages) =>
+      'صفحة $page من $pages. $_disclaimer';
+}

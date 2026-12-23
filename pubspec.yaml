@@ -11,14 +11,23 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   cupertino_icons: ^1.0.8
   pdf: ^3.13.0
   printing: ^5.15.0
   shared_preferences: ^2.5.5
   table_calendar: ^3.2.0
-  intl: ^0.20.3
+  intl: ^0.20.2
   cryptography: ^2.9.0
   flutter_secure_storage: ^10.3.1
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  url_launcher: ^6.3.3
+  wakelock_plus: ^1.8.2
+  # Solo per trovare la cartella cache locale e cancellare i PDF condivisi.
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:
@@ -30,9 +39,31 @@ dev_dependencies:
 # dipendenza da Flutter, testabile in isolamento. Flutter serve per la UI.
 flutter:
   uses-material-design: true
+  generate: true
   assets:
     - assets/icon/logo.png
     - assets/illustrations/
+    - assets/fonts/static/
+  # Font Noto (OFL, assets/fonts/OFL.txt): tema dell'app (fontFamilyFallback)
+  # e report PDF (lib/services/pdf_fonts.dart). Nessun font scaricato a
+  # runtime. Si dichiarano i singoli file: NotoSansSC-subset-unicodes.txt
+  # non è un asset.
+  fonts:
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Variable.ttf
+    - family: NotoSansArabic
+      fonts:
+        - asset: assets/fonts/NotoSansArabic-Variable.ttf
+    - family: NotoSansBengali
+      fonts:
+        - asset: assets/fonts/NotoSansBengali-Variable.ttf
+    # SC: istanze statiche (sottoinsieme GB2312), servono anche al PDF.
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/static/NotoSansSC-Regular.ttf
+        - asset: assets/fonts/static/NotoSansSC-Bold.ttf
+          weight: 700
 
 # Icona app (Android) + favicon/icone web generate dal logo.
 # Rigenera con: dart run flutter_launcher_icons

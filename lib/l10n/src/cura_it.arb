@@ -1,0 +1,957 @@
+{
+  "calendarTitle": "Diario",
+  "@calendarTitle": {
+    "description": "Titolo della scheda Diario (calendario degli episodi)."
+  },
+  "calendarGoToday": "Vai a oggi",
+  "@calendarGoToday": {
+    "description": "Tooltip del pulsante che riporta il calendario a oggi."
+  },
+  "calendarOpenReport": "Elenco e report PDF per il medico",
+  "@calendarOpenReport": {
+    "description": "Tooltip del pulsante che apre l'elenco degli eventi e il report PDF."
+  },
+  "calendarMonthFormat": "Mese",
+  "@calendarMonthFormat": {
+    "description": "Nome del formato 'mese' del calendario (non mostrato quasi mai)."
+  },
+  "calendarNoEventsDay": "Nessun episodio registrato in questo giorno.",
+  "@calendarNoEventsDay": {
+    "description": "Testo quando il giorno selezionato non ha episodi."
+  },
+  "calendarLegendSeizure": "Crisi",
+  "@calendarLegendSeizure": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Legenda del calendario e etichetta semantica: simbolo della crisi epilettica."
+  },
+  "calendarLegendAura": "Aura",
+  "@calendarLegendAura": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Legenda del calendario e etichetta semantica: simbolo dell'aura epilettica."
+  },
+  "calendarLegendCheckIn": "Check-in fatto",
+  "@calendarLegendCheckIn": {
+    "description": "Legenda del calendario: giorno con check-in mattutino compilato."
+  },
+  "calendarDayHeader": "{count, plural, =0{{date}: nessun episodio.} =1{{date}: un episodio.} other{{date}: {count} episodi.}}",
+  "@calendarDayHeader": {
+    "description": "Titolo del giorno selezionato con il numero di episodi. {date} è la data per esteso (es. 'martedì 22 dicembre'). Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarCheckInTitle": "Check-in del giorno",
+  "@calendarCheckInTitle": {
+    "description": "Titolo della scheda del check-in mattutino del giorno."
+  },
+  "calendarCheckInNoDetails": "Fatto, senza dettagli.",
+  "@calendarCheckInNoDetails": {
+    "description": "Check-in compilato senza alcun dettaglio."
+  },
+  "calendarSleepQuality0": "Sonno: pessimo.",
+  "@calendarSleepQuality0": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Qualità del sonno indicata nel check-in, livello 0 di 4."
+  },
+  "calendarSleepQuality1": "Sonno: scarso.",
+  "@calendarSleepQuality1": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Qualità del sonno indicata nel check-in, livello 1 di 4."
+  },
+  "calendarSleepQuality2": "Sonno: così così.",
+  "@calendarSleepQuality2": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Qualità del sonno indicata nel check-in, livello 2 di 4."
+  },
+  "calendarSleepQuality3": "Sonno: buono.",
+  "@calendarSleepQuality3": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Qualità del sonno indicata nel check-in, livello 3 di 4."
+  },
+  "calendarSleepQuality4": "Sonno: ottimo.",
+  "@calendarSleepQuality4": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Qualità del sonno indicata nel check-in, livello 4 di 4."
+  },
+  "calendarSleepHours": "Ore di sonno: {hours}.",
+  "@calendarSleepHours": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Ore di sonno della notte; {hours} è un numero già formattato (es. '6,5').",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarFactors": "Fattori: {factors}.",
+  "@calendarFactors": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Fattori di contesto del check-in; {factors} è un elenco già unito.",
+    "placeholders": {
+      "factors": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarNote": "Nota: {note}",
+  "@calendarNote": {
+    "description": "Nota libera scritta dall'utente nel check-in.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarAuraDraft": "Aura da completare.",
+  "@calendarAuraDraft": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato di un'aura registrata solo in parte."
+  },
+  "calendarAuraRecorded": "Aura registrata.",
+  "@calendarAuraRecorded": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato di un'aura registrata completamente."
+  },
+  "calendarProposal": "Proposta da confermare col medico: {label}.",
+  "@calendarProposal": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Categoria ILAE proposta in automatico. Non è mai una diagnosi: deve restare 'proposta da confermare col medico'. {label} è l'etichetta clinica già tradotta.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarSeizureDraft": "Crisi da completare.",
+  "@calendarSeizureDraft": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato di una crisi registrata solo in parte."
+  },
+  "calendarRecordedBySelf": "Registrato da te.",
+  "@calendarRecordedBySelf": {
+    "description": "L'episodio è stato registrato dalla persona stessa (non da un testimone)."
+  },
+  "calendarSeizureAt": "Crisi alle {time}",
+  "@calendarSeizureAt": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo di una crisi nell'elenco del giorno; {time} è l'ora (es. '14:30').",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarAuraAt": "Aura alle {time}",
+  "@calendarAuraAt": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo di un'aura nell'elenco del giorno; {time} è l'ora (es. '14:30').",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDeleteEpisode": "Elimina questo episodio",
+  "@calendarDeleteEpisode": {
+    "description": "Tooltip del cestino accanto a un episodio."
+  },
+  "patternsTitle": "Andamento",
+  "@patternsTitle": {
+    "description": "Titolo della scheda con le statistiche descrittive."
+  },
+  "patternsPeriodLabel": "Periodo mostrato",
+  "@patternsPeriodLabel": {
+    "description": "Etichetta semantica del selettore del periodo."
+  },
+  "patternsEmptyTitle": "Servono ancora alcune registrazioni",
+  "@patternsEmptyTitle": {
+    "description": "Titolo dello stato vuoto: dati insufficienti per l'andamento."
+  },
+  "patternsEmptyBody": "Per mostrare un andamento servono più episodi e qualche check-in mattutino in questo periodo. Continua a usare il diario quando te la senti: ogni dato aiuta il colloquio col medico.",
+  "@patternsEmptyBody": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dello stato vuoto, tono gentile e senza pressione."
+  },
+  "patternsSoFar": "Finora nel periodo. {seizures, plural, =1{Crisi: 1.} other{Crisi: {seizures}.}} {auras, plural, =1{Aure: 1.} other{Aure: {auras}.}}",
+  "@patternsSoFar": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Conteggio di crisi e aure nel periodo quando i dati non bastano per l'andamento. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "seizures": {
+        "type": "int"
+      },
+      "auras": {
+        "type": "int"
+      }
+    }
+  },
+  "patternsChartMonthTitle": "Crisi e aure per mese",
+  "@patternsChartMonthTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo del grafico mensile."
+  },
+  "patternsChartMonthSummary": "Crisi e aure per mese.",
+  "@patternsChartMonthSummary": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Prima frase del riassunto del grafico mensile per lo screen reader."
+  },
+  "patternsChartDayPartTitle": "Fascia oraria",
+  "@patternsChartDayPartTitle": {
+    "description": "Titolo del grafico per fascia oraria."
+  },
+  "patternsChartDayPartSummary": "Episodi per fascia oraria.",
+  "@patternsChartDayPartSummary": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Prima frase del riassunto del grafico per fascia oraria (screen reader)."
+  },
+  "patternsChartWeekdayTitle": "Giorno della settimana",
+  "@patternsChartWeekdayTitle": {
+    "description": "Titolo del grafico per giorno della settimana."
+  },
+  "patternsChartWeekdaySummary": "Episodi per giorno della settimana.",
+  "@patternsChartWeekdaySummary": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Prima frase del riassunto del grafico per giorno (screen reader)."
+  },
+  "patternsChartItem": "{label}. {seizures, plural, =1{Crisi: 1.} other{Crisi: {seizures}.}} {auras, plural, =1{Aure: 1.} other{Aure: {auras}.}}",
+  "@patternsChartItem": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Una voce del riassunto di un grafico per lo screen reader; {label} è un mese, una fascia oraria o un giorno. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "seizures": {
+        "type": "int"
+      },
+      "auras": {
+        "type": "int"
+      }
+    }
+  },
+  "patternsLegendSeizures": "Crisi (barra piena)",
+  "@patternsLegendSeizures": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Legenda del grafico: le crisi sono barre piene."
+  },
+  "patternsLegendAuras": "Aure (barra a righe)",
+  "@patternsLegendAuras": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Legenda del grafico: le aure sono barre a righe."
+  },
+  "patternsFactorsTitle": "Fattori del check-in nei giorni con episodi",
+  "@patternsFactorsTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della sezione con le associazioni descrittive (non cause)."
+  },
+  "patternsTherapyTitle": "Terapia",
+  "@patternsTherapyTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della sezione sulle dosi non prese prima degli episodi."
+  },
+  "patternsStatSeizures": "Crisi",
+  "@patternsStatSeizures": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta del riquadro con il numero di crisi."
+  },
+  "patternsStatSeizuresSemantics": "{count, plural, =1{Crisi nel periodo: 1.} other{Crisi nel periodo: {count}.}}",
+  "@patternsStatSeizuresSemantics": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riquadro numero di crisi letto dallo screen reader. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patternsStatAuras": "Aure",
+  "@patternsStatAuras": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta del riquadro con il numero di aure."
+  },
+  "patternsStatAurasSemantics": "{count, plural, =1{Aure nel periodo: 1.} other{Aure nel periodo: {count}.}}",
+  "@patternsStatAurasSemantics": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riquadro numero di aure letto dallo screen reader. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patternsMedianLabel": "Intervallo mediano fra crisi (aure escluse)",
+  "@patternsMedianLabel": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta del riquadro con l'intervallo mediano fra due crisi consecutive; le aure non contano."
+  },
+  "patternsMedianNone": "Intervallo mediano fra crisi: non calcolabile, servono almeno due crisi.",
+  "@patternsMedianNone": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Screen reader: intervallo mediano non calcolabile."
+  },
+  "patternsMedianSemantics": "Intervallo mediano fra crisi, aure escluse: {interval}.",
+  "@patternsMedianSemantics": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Screen reader: intervallo mediano; {interval} è già tradotto (es. '12 giorni').",
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      }
+    }
+  },
+  "medsTitle": "Farmaci",
+  "@medsTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della schermata Farmaci."
+  },
+  "medsAdd": "Aggiungi farmaco",
+  "@medsAdd": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Pulsante per aggiungere un farmaco alla terapia."
+  },
+  "medsIntro": "Questo elenco serve per i promemoria e per il report. Non cambiare dosi o orari della terapia senza averne parlato col medico.",
+  "@medsIntro": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Avvertenza in cima alla schermata Farmaci."
+  },
+  "medsTherapyHeader": "Terapia",
+  "@medsTherapyHeader": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Intestazione dell'elenco dei farmaci in terapia."
+  },
+  "medsEmpty": "Nessun farmaco inserito. Tocca \"Aggiungi farmaco\" per iniziare.",
+  "@medsEmpty": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato vuoto della terapia; cita il pulsante medsAdd."
+  },
+  "medsHistoryHeader": "{days, plural, =1{Ultimo giorno} other{Ultimi {days} giorni}}",
+  "@medsHistoryHeader": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Intestazione dello storico delle assunzioni; {days} è il numero di giorni mostrati (oggi 14). Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "medsHistoryIntro": "Tocca un giorno per vedere o correggere le assunzioni. Segnare anche le dosi non prese aiuta il medico a regolare la terapia.",
+  "@medsHistoryIntro": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dello storico delle assunzioni. Tono neutro, non colpevolizzante."
+  },
+  "medsNoLogs": "Ancora nessuna assunzione registrata.",
+  "@medsNoLogs": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Storico delle assunzioni vuoto."
+  },
+  "medsDose": "Dose: {dose}",
+  "@medsDose": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Dose del farmaco come scritta dall'utente.",
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "medsNoTimes": "Nessun orario impostato.",
+  "@medsNoTimes": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Il farmaco non ha orari di assunzione."
+  },
+  "medsTimes": "Orari: {times}",
+  "@medsTimes": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Orari di assunzione; {times} è un elenco di ore già unito.",
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "medsStatusActive": "In terapia",
+  "@medsStatusActive": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato del farmaco: assunto attualmente."
+  },
+  "medsStatusSuspended": "Sospeso",
+  "@medsStatusSuspended": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato del farmaco: sospeso (non assunto ora). Anche titolo dell'interruttore."
+  },
+  "medsEditTooltip": "Modifica {name}",
+  "@medsEditTooltip": {
+    "description": "Tooltip del pulsante di modifica di un farmaco.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medsDeleteTooltip": "Elimina {name}",
+  "@medsDeleteTooltip": {
+    "description": "Tooltip del cestino di un farmaco.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medsDeleteTitle": "Eliminare {name}?",
+  "@medsDeleteTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo del dialogo di conferma per eliminare un farmaco.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medsDeleteMessage": "Il farmaco esce dalla terapia e dai promemoria. Le assunzioni già registrate restano nello storico, col suo nome. Se vuoi solo interromperlo per un periodo, spegni \"Attivo\".",
+  "@medsDeleteMessage": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione nel dialogo di eliminazione di un farmaco; cita l'interruttore medsSwitchActive."
+  },
+  "medsSwitchActive": "Attivo",
+  "@medsSwitchActive": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo dell'interruttore quando il farmaco è in terapia."
+  },
+  "medsActiveSubtitle": "Riceve i promemoria e compare nelle dosi di oggi.",
+  "@medsActiveSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dell'interruttore con il farmaco attivo."
+  },
+  "medsSuspendedSubtitle": "Niente promemoria finché non lo riattivi.",
+  "@medsSuspendedSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dell'interruttore con il farmaco sospeso."
+  },
+  "medsSummaryTaken": "{count, plural, =1{Prese: 1.} other{Prese: {count}.}}",
+  "@medsSummaryTaken": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riassunto di un giorno: numero di dosi prese. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medsSummaryLate": "{count, plural, =1{In ritardo: 1.} other{In ritardo: {count}.}}",
+  "@medsSummaryLate": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riassunto di un giorno: numero di dosi prese in ritardo. Tono neutro. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medsSummarySkipped": "{count, plural, =1{Non prese: 1.} other{Non prese: {count}.}}",
+  "@medsSummarySkipped": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riassunto di un giorno: numero di dosi non prese. Tono neutro, mai colpevolizzante. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medsSummaryOpen": "{count, plural, =1{Da indicare: 1.} other{Da indicare: {count}.}}",
+  "@medsSummaryOpen": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riassunto di un giorno: dosi di cui non si è ancora indicato l'esito. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medsToday": "Oggi",
+  "@medsToday": {
+    "description": "Il giorno di oggi nello storico delle assunzioni."
+  },
+  "medsDoseLine": "{time}, {name}",
+  "@medsDoseLine": {
+    "description": "Una dose nello storico: ora e nome del farmaco.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medsDoseSheetTitle": "{name}, {time}",
+  "@medsDoseSheetTitle": {
+    "description": "Titolo del pannello per indicare l'esito di una dose: nome del farmaco e ora.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medsDoseScheduled": "In programma",
+  "@medsDoseScheduled": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Dose futura, non ancora dovuta."
+  },
+  "medsDoseNotIndicated": "Non ancora indicata",
+  "@medsDoseNotIndicated": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Dose passata di cui l'utente non ha ancora indicato l'esito."
+  },
+  "medsTimePickerHelp": "Orario della dose",
+  "@medsTimePickerHelp": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo del selettore dell'ora di una dose."
+  },
+  "medsNameRequired": "Scrivi il nome del farmaco",
+  "@medsNameRequired": {
+    "description": "Errore: manca il nome del farmaco."
+  },
+  "medsNew": "Nuovo farmaco",
+  "@medsNew": {
+    "description": "Titolo dell'editor per un farmaco nuovo."
+  },
+  "medsEdit": "Modifica farmaco",
+  "@medsEdit": {
+    "description": "Titolo dell'editor di un farmaco esistente."
+  },
+  "medsNameLabel": "Nome del farmaco",
+  "@medsNameLabel": {
+    "description": "Etichetta del campo nome del farmaco."
+  },
+  "medsDoseLabel": "Dose (come la scrivi tu)",
+  "@medsDoseLabel": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta del campo dose, testo libero."
+  },
+  "medsDoseHint": "Es. 500 mg, 1 compressa",
+  "@medsDoseHint": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Esempio nel campo dose. Mantenere le unità di misura."
+  },
+  "medsTimesHeader": "Orari",
+  "@medsTimesHeader": {
+    "description": "Intestazione degli orari di assunzione nell'editor."
+  },
+  "medsNoTimesEditor": "Nessun orario. Senza orari non arrivano promemoria.",
+  "@medsNoTimesEditor": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Nell'editor: il farmaco non ha orari, quindi niente promemoria."
+  },
+  "medsChangeTime": "Cambia orario {time}",
+  "@medsChangeTime": {
+    "description": "Tooltip per cambiare un orario di assunzione.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medsRemoveTime": "Togli orario {time}",
+  "@medsRemoveTime": {
+    "description": "Tooltip per togliere un orario di assunzione.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medsAddTime": "Aggiungi orario",
+  "@medsAddTime": {
+    "description": "Pulsante per aggiungere un orario di assunzione."
+  },
+  "medsActiveNow": "In terapia ora",
+  "@medsActiveNow": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Interruttore nell'editor: il farmaco è assunto attualmente."
+  },
+  "medsActiveNowSubtitle": "Spegni per segnarlo come sospeso.",
+  "@medsActiveNowSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dell'interruttore 'In terapia ora'."
+  },
+  "contactsTitle": "Contatti & SOS",
+  "@contactsTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della schermata contatti di emergenza e SOS."
+  },
+  "contactsOpenSos": "Apri la schermata SOS",
+  "@contactsOpenSos": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Pulsante che apre la schermata SOS."
+  },
+  "contactsCallsNote": "Le chiamate e i messaggi partono solo quando li tocchi tu: l'app non avvisa nessuno da sola.",
+  "@contactsCallsNote": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Rassicurazione: nessuna chiamata o messaggio automatico."
+  },
+  "contactsHeader": "Contatti di emergenza",
+  "@contactsHeader": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Intestazione dell'elenco dei contatti di emergenza."
+  },
+  "contactsEmpty": "Nessun contatto. Aggiungi una persona da chiamare in caso di bisogno.",
+  "@contactsEmpty": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Elenco dei contatti di emergenza vuoto."
+  },
+  "contactsAdd": "Aggiungi contatto",
+  "@contactsAdd": {
+    "description": "Pulsante per aggiungere un contatto di emergenza."
+  },
+  "contactsCall": "Chiama {name}",
+  "@contactsCall": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Tooltip del pulsante che chiama un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsCallFailed": "Non è stato possibile avviare la chiamata. Controlla il numero.",
+  "@contactsCallFailed": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Errore: la chiamata non è partita."
+  },
+  "contactsEditTooltip": "Modifica {name}",
+  "@contactsEditTooltip": {
+    "description": "Tooltip del pulsante di modifica di un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsDeleteTooltip": "Elimina {name}",
+  "@contactsDeleteTooltip": {
+    "description": "Tooltip del cestino di un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsDeleteTitle": "Eliminare {name}?",
+  "@contactsDeleteTitle": {
+    "description": "Titolo del dialogo di conferma per eliminare un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsDeleteMessage": "Il contatto non comparirà più nella schermata SOS.",
+  "@contactsDeleteMessage": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione nel dialogo di eliminazione di un contatto."
+  },
+  "contactsNew": "Nuovo contatto",
+  "@contactsNew": {
+    "description": "Titolo del dialogo per un contatto nuovo."
+  },
+  "contactsEdit": "Modifica contatto",
+  "@contactsEdit": {
+    "description": "Titolo del dialogo per modificare un contatto."
+  },
+  "contactsNameLabel": "Nome",
+  "@contactsNameLabel": {
+    "description": "Etichetta del campo nome del contatto."
+  },
+  "contactsPhoneLabel": "Telefono",
+  "@contactsPhoneLabel": {
+    "description": "Etichetta del campo numero di telefono."
+  },
+  "contactsRelationLabel": "Relazione (facoltativo)",
+  "@contactsRelationLabel": {
+    "description": "Etichetta del campo relazione con la persona (facoltativo)."
+  },
+  "contactsRelationHint": "Es. sorella, collega, vicino",
+  "@contactsRelationHint": {
+    "description": "Esempi di relazione con il contatto."
+  },
+  "contactsNameRequired": "Scrivi un nome",
+  "@contactsNameRequired": {
+    "description": "Errore: manca il nome del contatto."
+  },
+  "contactsPhoneRequired": "Scrivi un numero di telefono",
+  "@contactsPhoneRequired": {
+    "description": "Errore: manca o è troppo corto il numero di telefono."
+  },
+  "contactsInstructionsHeader": "Istruzioni per chi mi soccorre",
+  "@contactsInstructionsHeader": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Intestazione del campo con le istruzioni per chi presta soccorso."
+  },
+  "contactsInstructionsIntro": "Compaiono nella schermata SOS e quando un testimone usa l'app. Scrivi solo ciò che hai concordato col tuo medico.",
+  "@contactsInstructionsIntro": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione del campo istruzioni di soccorso."
+  },
+  "contactsInstructionsHint": "Es.: ho una terapia di emergenza prescritta e dove si trova; chi avvisare; cosa mi aiuta quando mi riprendo.",
+  "@contactsInstructionsHint": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Esempio nel campo istruzioni di soccorso."
+  },
+  "contactsInstructionsSaved": "Istruzioni salvate.",
+  "@contactsInstructionsSaved": {
+    "description": "Conferma: istruzioni di soccorso salvate."
+  },
+  "contactsInstructionsSave": "Salva istruzioni",
+  "@contactsInstructionsSave": {
+    "description": "Pulsante per salvare le istruzioni di soccorso."
+  },
+  "settingsTitle": "Impostazioni",
+  "@settingsTitle": {
+    "description": "Titolo della schermata Impostazioni."
+  },
+  "settingsAppearance": "Aspetto",
+  "@settingsAppearance": {
+    "description": "Intestazione della sezione aspetto."
+  },
+  "settingsThemeSystem": "Come il telefono",
+  "@settingsThemeSystem": {
+    "description": "Tema: segue il tema del telefono."
+  },
+  "settingsThemeLight": "Chiaro",
+  "@settingsThemeLight": {
+    "description": "Tema chiaro."
+  },
+  "settingsThemeDark": "Scuro",
+  "@settingsThemeDark": {
+    "description": "Tema scuro."
+  },
+  "settingsHighContrast": "Alto contrasto",
+  "@settingsHighContrast": {
+    "description": "Interruttore alto contrasto."
+  },
+  "settingsHighContrastSubtitle": "Colori più netti, bordi più evidenti.",
+  "@settingsHighContrastSubtitle": {
+    "description": "Spiegazione dell'alto contrasto."
+  },
+  "settingsTextSize": "Dimensione del testo: {percent}",
+  "@settingsTextSize": {
+    "description": "Dimensione del testo; {percent} è una percentuale già formattata (es. '115%').",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPreview": "Anteprima",
+  "@settingsPreview": {
+    "description": "Titolo dell'anteprima della dimensione del testo."
+  },
+  "settingsPreviewQuestion": "Come ti senti adesso?",
+  "@settingsPreviewQuestion": {
+    "description": "Esempio di domanda nell'anteprima del testo."
+  },
+  "settingsPreviewSkip": "Puoi sempre rispondere \"Non ricordo\".",
+  "@settingsPreviewSkip": {
+    "description": "Esempio di testo nell'anteprima; 'Non ricordo' è l'opzione per saltare una domanda."
+  },
+  "settingsReminders": "Promemoria",
+  "@settingsReminders": {
+    "description": "Intestazione della sezione promemoria."
+  },
+  "settingsRemindersIntro": "Notifiche solo sul telefono. Il testo è neutro: non compaiono nomi di farmaci né la parola \"crisi\".",
+  "@settingsRemindersIntro": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione della discrezione delle notifiche."
+  },
+  "settingsNotificationsDenied": "Le notifiche non sono consentite per Aura. Puoi attivarle dalle impostazioni del telefono e poi riprovare qui.",
+  "@settingsNotificationsDenied": {
+    "description": "Avviso gentile quando il permesso delle notifiche è negato."
+  },
+  "settingsMorningCheckIn": "Check-in del mattino",
+  "@settingsMorningCheckIn": {
+    "description": "Interruttore del promemoria del check-in mattutino."
+  },
+  "settingsMorningCheckInSubtitle": "Un promemoria per dire com'è andata la notte.",
+  "@settingsMorningCheckInSubtitle": {
+    "description": "Spiegazione del promemoria del check-in."
+  },
+  "settingsCheckInTime": "Orario del check-in",
+  "@settingsCheckInTime": {
+    "description": "Voce e titolo del selettore dell'ora del check-in."
+  },
+  "settingsMedReminders": "Promemoria dei farmaci",
+  "@settingsMedReminders": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Interruttore dei promemoria dei farmaci."
+  },
+  "settingsMedRemindersSubtitle": "Agli orari inseriti in Farmaci, per i farmaci in terapia.",
+  "@settingsMedRemindersSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dei promemoria dei farmaci."
+  },
+  "settingsPrivacy": "Privacy",
+  "@settingsPrivacy": {
+    "description": "Intestazione della sezione privacy."
+  },
+  "settingsPrivacyLocal": "Il diario, i farmaci, i check-in e i contatti restano solo su questo telefono, salvati in forma cifrata.",
+  "@settingsPrivacyLocal": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Privacy: dati solo sul telefono e cifrati."
+  },
+  "settingsPrivacyOffline": "L'app non usa internet: non ha server, account né statistiche d'uso, e non invia i tuoi dati a nessuno.",
+  "@settingsPrivacyOffline": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Privacy: nessuna connessione a internet."
+  },
+  "settingsPrivacySos": "Il pulsante SOS chiama o prepara un messaggio per i tuoi contatti solo quando lo tocchi tu. Nessun invio automatico.",
+  "@settingsPrivacySos": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Privacy: il pulsante SOS non invia nulla da solo."
+  },
+  "settingsPrivacyPdf": "Il PDF per il medico lo condividi tu, quando e con chi vuoi. Una volta condiviso non è più cifrato: chi lo riceve può leggerlo.",
+  "@settingsPrivacyPdf": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Privacy: il PDF condiviso non è cifrato."
+  },
+  "settingsLanguage": "Lingua",
+  "@settingsLanguage": {
+    "description": "Intestazione della sezione lingua."
+  },
+  "settingsAppLanguage": "Lingua dell'app",
+  "@settingsAppLanguage": {
+    "description": "Etichetta del selettore della lingua dell'app. I nomi delle lingue sono scritti ciascuno nella propria lingua e non si traducono."
+  },
+  "settingsReportLanguage": "Lingua del report per il medico",
+  "@settingsReportLanguage": {
+    "description": "Etichetta del selettore della lingua del PDF per il medico, indipendente dalla lingua dell'app."
+  },
+  "settingsReportBengaliUnavailable": "Il report in bengalese non è disponibile: scegli un'altra lingua per il medico",
+  "@settingsReportBengaliUnavailable": {
+    "description": "Nota: il PDF non può essere creato in bengalese."
+  },
+  "moreTitle": "Altro",
+  "@moreTitle": {
+    "description": "Titolo della scheda Altro."
+  },
+  "moreMeds": "Farmaci",
+  "@moreMeds": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Voce che apre la schermata Farmaci."
+  },
+  "moreMedsSubtitle": "Terapia, orari e assunzioni",
+  "@moreMedsSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Descrizione della voce Farmaci."
+  },
+  "moreContacts": "Contatti & SOS",
+  "@moreContacts": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Voce che apre contatti di emergenza e SOS."
+  },
+  "moreContactsSubtitle": "Chi chiamare e istruzioni per chi ti soccorre",
+  "@moreContactsSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Descrizione della voce Contatti & SOS."
+  },
+  "moreReport": "Report per il medico",
+  "@moreReport": {
+    "description": "Voce che apre il report per il medico."
+  },
+  "moreReportSubtitle": "Elenco degli eventi e PDF da condividere",
+  "@moreReportSubtitle": {
+    "description": "Descrizione della voce Report."
+  },
+  "moreSettings": "Impostazioni",
+  "@moreSettings": {
+    "description": "Voce che apre le impostazioni."
+  },
+  "moreSettingsSubtitle": "Tema, testo, promemoria, privacy",
+  "@moreSettingsSubtitle": {
+    "description": "Descrizione della voce Impostazioni."
+  },
+  "reportTitle": "Report per il medico",
+  "@reportTitle": {
+    "description": "Titolo della schermata report."
+  },
+  "reportExportTooltip": "Esporta PDF per il medico",
+  "@reportExportTooltip": {
+    "description": "Tooltip del pulsante di esportazione del PDF."
+  },
+  "reportNothingToExport": "Niente da esportare in questo periodo.",
+  "@reportNothingToExport": {
+    "description": "Avviso: nessun dato da esportare nel periodo scelto."
+  },
+  "reportPdfFailed": "Non è stato possibile creare il PDF. Riprova.",
+  "@reportPdfFailed": {
+    "description": "Errore nella creazione del PDF."
+  },
+  "reportPeriodLabel": "Periodo del report",
+  "@reportPeriodLabel": {
+    "description": "Etichetta semantica del selettore del periodo."
+  },
+  "reportPeriodAll": "Tutto",
+  "@reportPeriodAll": {
+    "description": "Periodo: tutto il diario."
+  },
+  "reportPdfLanguage": "Lingua del PDF per il medico",
+  "@reportPdfLanguage": {
+    "description": "Etichetta del selettore della lingua del PDF."
+  },
+  "reportCreatePdf": "Crea il PDF per il medico",
+  "@reportCreatePdf": {
+    "description": "Pulsante principale che crea e condivide il PDF."
+  },
+  "reportNoEvents": "Nessun evento registrato in questo periodo.",
+  "@reportNoEvents": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Elenco eventi vuoto nel periodo."
+  },
+  "reportCareTitle": "Terapia e assunzioni",
+  "@reportCareTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della sezione terapia e assunzioni."
+  },
+  "reportNoMeds": "Nessun farmaco inserito. Puoi aggiungerli da Altro, Farmaci.",
+  "@reportNoMeds": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Nessun farmaco; 'Altro, Farmaci' indica il percorso nel menu (moreTitle, moreMeds)."
+  },
+  "reportDose": "Dose: {dose}",
+  "@reportDose": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Dose del farmaco come scritta dall'utente.",
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTimes": "Orari: {times}",
+  "@reportTimes": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Orari di assunzione; {times} è un elenco di ore già unito.",
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "reportMedActive": "In terapia.",
+  "@reportMedActive": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato del farmaco: assunto attualmente."
+  },
+  "reportMedSuspended": "Sospeso.",
+  "@reportMedSuspended": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato del farmaco: sospeso."
+  },
+  "reportPatternsTitle": "Andamento",
+  "@reportPatternsTitle": {
+    "description": "Titolo della sezione andamento nel report."
+  },
+  "reportPatternsNotEnough": "Dati non ancora sufficienti per descrivere un andamento in questo periodo.",
+  "@reportPatternsNotEnough": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Andamento non descrivibile: pochi dati."
+  },
+  "reportDraft": "Bozza da completare",
+  "@reportDraft": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Crisi registrata solo in parte: nessuna categoria proposta."
+  },
+  "reportInsufficient": "Dettagli insufficienti",
+  "@reportInsufficient": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Crisi senza abbastanza dettagli per proporre una categoria ILAE."
+  },
+  "reportFieldSeparator": ": ",
+  "@reportFieldSeparator": {
+    "description": "Separatore fra etichetta e valore di un campo (es. 'Durata: 2 min'). Adattare alla punteggiatura della lingua."
+  },
+  "reportFieldReporter": "Registrato da",
+  "@reportFieldReporter": {
+    "description": "Campo: chi ha registrato l'evento."
+  },
+  "reportReporterWitness": "un testimone",
+  "@reportReporterWitness": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Valore del campo 'Registrato da': un testimone."
+  },
+  "reportReporterSelf": "la persona stessa",
+  "@reportReporterSelf": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Valore del campo 'Registrato da': la persona che ha avuto l'evento."
+  },
+  "reportFieldContext": "Fattori di contesto",
+  "@reportFieldContext": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: fattori di contesto prima dell'evento."
+  },
+  "reportFieldMood": "Stato d'animo",
+  "@reportFieldMood": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: stato d'animo prima dell'evento."
+  },
+  "reportFieldMeds": "Farmaci",
+  "@reportFieldMeds": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: farmaci (dose presa o no)."
+  },
+  "reportFieldMissedDoses": "Dosi non prese",
+  "@reportFieldMissedDoses": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: numero di dosi non prese. Tono neutro."
+  },
+  "reportFieldDuration": "Durata",
+  "@reportFieldDuration": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: durata dell'evento."
+  },
+  "reportFieldConfusion": "Confusione",
+  "@reportFieldConfusion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: confusione dopo l'evento."
+  },
+  "reportFieldSymptoms": "Sintomi",
+  "@reportFieldSymptoms": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: sintomi descritti."
+  },
+  "reportFieldNote": "Nota",
+  "@reportFieldNote": {
+    "description": "Campo: nota libera."
+  },
+  "reportDeleteEvent": "Elimina questo evento",
+  "@reportDeleteEvent": {
+    "description": "Tooltip del cestino accanto a un evento."
+  },
+  "reportStatEvents": "Eventi nel periodo",
+  "@reportStatEvents": {
+    "description": "Riquadro: numero di eventi nel periodo."
+  },
+  "reportStatThisMonth": "Questo mese",
+  "@reportStatThisMonth": {
+    "description": "Riquadro: numero di eventi nel mese corrente."
+  },
+  "reportStatDrafts": "Da completare",
+  "@reportStatDrafts": {
+    "description": "Riquadro: numero di eventi da completare."
+  },
+  "reportStatSemantics": "{label}: {value}",
+  "@reportStatSemantics": {
+    "description": "Screen reader per un riquadro numerico: etichetta e numero.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}

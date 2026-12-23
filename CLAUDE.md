@@ -60,11 +60,16 @@ Punti chiave da capire prima di modificare:
   progetto gemello **Wordsound**.
 
 - **Filosofia non dogmatica** (ereditata da Wordsound, non violarla): il motore *propone*,
-  non impone. Il sottotipo si applica solo se ha un vincitore netto (stacco ≥ 0.55),
-  altrimenti resta la descrizione dimensionale. Confidenza bassa e alternative sempre
-  esposte quando il dato è ambiguo. A input vuoto → confidenza 0, classe ignota
-  (degradazione pulita). I test in `test/seizure_classifier_test.dart` codificano queste
-  regole: se le cambi, aggiorna i test di conseguenza.
+  non impone. Il sottotipo si applica solo se ha un vincitore netto (quota ≥ 0.55 **e**
+  stacco dal secondo ≥ 0.15), altrimenti resta la descrizione dimensionale. La confidenza
+  è mostrata a livelli (bassa/media/alta), ha un tetto a 0.9 e un solo descrittore non
+  arriva mai ad "alta". Alternative sempre esposte quando il dato è ambiguo; le
+  contraddizioni nella fase ictale (`conflicts`) vengono segnalate, non mediate. Un'aura
+  focale prevale sui segni "in tutto il corpo" per l'esordio (→ focale con evoluzione
+  bilaterale; niente assenza). A input vuoto → confidenza 0, classe ignota (degradazione
+  pulita). I test in `test/seizure_classifier_test.dart` e le proprietà in
+  `test/classifier_invariants_test.dart` codificano queste regole: se le cambi, aggiorna
+  i test di conseguenza.
 
 - **Stato d'animo, durata aura, confusione e farmaci sono dati clinicamente utili,
   ma non classificatori ILAE.** I descrittori con `family: "Stato d'animo"`,

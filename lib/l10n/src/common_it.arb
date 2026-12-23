@@ -1,0 +1,21 @@
+{
+  "commonCancel": "Annulla",
+  "@commonCancel": {"description": "Pulsante per annullare un dialogo."},
+  "commonDelete": "Elimina",
+  "@commonDelete": {"description": "Pulsante che conferma un'eliminazione."},
+  "commonSave": "Salva",
+  "@commonSave": {"description": "Pulsante per salvare."},
+  "commonOk": "OK",
+  "@commonOk": {"description": "Pulsante di conferma nei selettori di ora."},
+  "commonMonths": "{months, plural, =1{1 mese} other{{months} mesi}}",
+  "@commonMonths": {
+    "description": "Durata di un periodo in mesi, nei selettori del periodo (3, 6, 12).",
+    "placeholders": {"months": {"type": "int"}}
+  },
+  "commonDeleteEventTitle": "Eliminare questo evento?",
+  "@commonDeleteEventTitle": {"description": "Titolo del dialogo di conferma per eliminare una crisi o un'aura dal diario."},
+  "commonDeleteEventMessage": "L'evento verrà rimosso dal diario e dal report. L'azione non è annullabile.",
+  "@commonDeleteEventMessage": {"description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Avviso: l'eliminazione di un evento sanitario è definitiva."},
+  "commonMachineTranslationWarning": "Traduzione automatica, non ancora rivista da un madrelingua. In caso di dubbio fa fede la versione italiana.",
+  "@commonMachineTranslationWarning": {"description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Avviso mostrato quando la lingua dell'app non è l'italiano: la traduzione è automatica e la versione italiana fa fede."}
+}

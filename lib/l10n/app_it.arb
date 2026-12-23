@@ -1,0 +1,2088 @@
+{
+  "@@locale": "it",
+  "shellTabToday": "Oggi",
+  "@shellTabToday": {
+    "description": "Etichetta breve della scheda principale in basso (registrare un evento, check-in, farmaci)."
+  },
+  "shellTabTodayTooltip": "Oggi: registra un evento, check-in e farmaci",
+  "@shellTabTodayTooltip": {
+    "description": "Suggerimento/etichetta per lo screen reader della scheda Oggi."
+  },
+  "shellTabDiary": "Diario",
+  "@shellTabDiary": {
+    "description": "Etichetta breve della scheda Diario (calendario degli eventi)."
+  },
+  "shellTabDiaryTooltip": "Diario: tutti gli eventi nel calendario",
+  "@shellTabDiaryTooltip": {
+    "description": "Suggerimento/etichetta per lo screen reader della scheda Diario."
+  },
+  "shellTabPatterns": "Andamento",
+  "@shellTabPatterns": {
+    "description": "Etichetta breve della scheda con il riepilogo dei dati nel tempo."
+  },
+  "shellTabPatternsTooltip": "Andamento: riepilogo dei tuoi dati",
+  "@shellTabPatternsTooltip": {
+    "description": "Suggerimento/etichetta per lo screen reader della scheda Andamento."
+  },
+  "shellTabMore": "Altro",
+  "@shellTabMore": {
+    "description": "Etichetta breve della scheda con le altre funzioni."
+  },
+  "shellTabMoreTooltip": "Altro: farmaci, contatti, impostazioni, report",
+  "@shellTabMoreTooltip": {
+    "description": "Suggerimento/etichetta per lo screen reader della scheda Altro."
+  },
+  "sosButtonLabel": "SOS",
+  "@sosButtonLabel": {
+    "description": "Testo del pulsante di emergenza sempre visibile. Di solito resta 'SOS' in tutte le lingue."
+  },
+  "sosButtonTooltip": "SOS: chiama aiuto o i tuoi contatti",
+  "@sosButtonTooltip": {
+    "description": "Suggerimento del pulsante SOS. Apre solo la pagina SOS: nessuna chiamata parte da sola."
+  },
+  "firstAidPersonalTitle": "Indicazioni personali",
+  "@firstAidPersonalTitle": {
+    "description": "Titolo della sezione con le istruzioni di emergenza scritte dall'utente col suo medico."
+  },
+  "firstAidDoTitle": "Cosa fare",
+  "@firstAidDoTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della lista di primo soccorso per chi assiste a una crisi convulsiva."
+  },
+  "firstAidDo1": "Resta con la persona e guarda l'ora.",
+  "@firstAidDo1": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Primo soccorso, cosa fare (1/6). Rivolto a chi assiste, non sanitario."
+  },
+  "firstAidDo2": "Proteggi la testa con qualcosa di morbido.",
+  "@firstAidDo2": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Primo soccorso, cosa fare (2/6)."
+  },
+  "firstAidDo3": "Allontana gli oggetti duri o taglienti. Allenta ciò che stringe al collo.",
+  "@firstAidDo3": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Primo soccorso, cosa fare (3/6)."
+  },
+  "firstAidDo4": "Durante le scosse non spostarla, a meno che non sia in pericolo (strada, acqua, fuoco, scale).",
+  "@firstAidDo4": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Primo soccorso, cosa fare (4/6). 'spostarla' = spostare la persona."
+  },
+  "firstAidDo5": "Solo quando le scosse sono finite: girala su un fianco (posizione laterale di sicurezza).",
+  "@firstAidDo5": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Primo soccorso, cosa fare (5/6). La posizione laterale di sicurezza va DOPO la fine delle scosse: non cambiare l'ordine."
+  },
+  "firstAidDo6": "Resta finché non è di nuovo sveglia e orientata. Parlale con calma e controlla se si è ferita.",
+  "@firstAidDo6": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Primo soccorso, cosa fare (6/6). Il femminile concorda con 'la persona'."
+  },
+  "firstAidDontTitle": "Cosa non fare",
+  "@firstAidDontTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della lista di cose da non fare durante una crisi."
+  },
+  "firstAidDont1": "Non trattenere i movimenti.",
+  "@firstAidDont1": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Primo soccorso, cosa non fare (1/3)."
+  },
+  "firstAidDont2": "Non mettere nulla in bocca: né dita, né oggetti, né acqua o cibo. Unica eccezione: il farmaco di emergenza prescritto dal medico, se è scritto nelle indicazioni personali e sai come darlo.",
+  "@firstAidDont2": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Primo soccorso, cosa non fare (2/3). L'eccezione del farmaco di emergenza va mantenuta intera."
+  },
+  "firstAidDont3": "Non dare da bere o da mangiare finché non è del tutto sveglia.",
+  "@firstAidDont3": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Primo soccorso, cosa non fare (3/3)."
+  },
+  "firstAidCall112Title": "Quando chiamare il 112",
+  "@firstAidCall112Title": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della lista dei casi in cui chiamare il numero di emergenza. 112 è il numero unico europeo: non cambiarlo."
+  },
+  "firstAidCall1": "La crisi dura più di 5 minuti.",
+  "@firstAidCall1": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Quando chiamare il 112 (1/4): regola dei 5 minuti. Frase completa, non il seguito del titolo."
+  },
+  "firstAidCall2": "Una crisi segue l'altra senza che la persona si riprenda in mezzo.",
+  "@firstAidCall2": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Quando chiamare il 112 (2/4)."
+  },
+  "firstAidCall3": "Respira con difficoltà o non si risveglia dopo la crisi.",
+  "@firstAidCall3": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Quando chiamare il 112 (3/4)."
+  },
+  "firstAidCall4": "Si è ferita, la crisi è avvenuta in acqua, o la persona è incinta.",
+  "@firstAidCall4": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Quando chiamare il 112 (4/4)."
+  },
+  "firstAidRescuerFallback": "Questa persona ha l'epilessia. Se ha una crisi: proteggi la testa, non trattenerla, non metterle nulla in bocca; quando le scosse finiscono, girala su un fianco. Chiama il 112 se la crisi dura più di 5 minuti.",
+  "@firstAidRescuerFallback": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Testo breve da mostrare a chi soccorre quando l'utente non ha scritto indicazioni personali (pagina SOS)."
+  },
+  "sosTitle": "SOS",
+  "@sosTitle": {
+    "description": "Titolo della pagina di emergenza."
+  },
+  "sosIntro": "Niente parte da solo: scegli tu chi chiamare.",
+  "@sosIntro": {
+    "description": "Rassicura che nessuna chiamata o messaggio parte automaticamente."
+  },
+  "sosCall112": "Chiama il 112",
+  "@sosCall112": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Pulsante grande per chiamare il numero di emergenza 112 (non cambiare il numero)."
+  },
+  "sosCall112Failed": "Non riesco ad aprire il telefono. Chiama il 112 da un altro telefono.",
+  "@sosCall112Failed": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Messaggio se l'app non riesce ad aprire il telefono per chiamare il 112."
+  },
+  "sosRescuerHeading": "Per chi ti soccorre",
+  "@sosRescuerHeading": {
+    "description": "Titolo della sezione da mostrare alla persona che presta soccorso."
+  },
+  "sosRescuerIntro": "Puoi mostrare questa pagina a chi è con te.",
+  "@sosRescuerIntro": {
+    "description": "Invito a mostrare la pagina a chi presta soccorso."
+  },
+  "sosNoContactsTitle": "Nessun contatto di emergenza",
+  "@sosNoContactsTitle": {
+    "description": "Titolo quando l'utente non ha ancora contatti di emergenza."
+  },
+  "sosNoContactsBody": "Aggiungi una persona da chiamare o avvisare con un tocco.",
+  "@sosNoContactsBody": {
+    "description": "Invito ad aggiungere un contatto di emergenza."
+  },
+  "sosAddContact": "Aggiungi un contatto",
+  "@sosAddContact": {
+    "description": "Pulsante che apre la gestione dei contatti di emergenza."
+  },
+  "sosContactsTitle": "I tuoi contatti",
+  "@sosContactsTitle": {
+    "description": "Titolo della lista dei contatti di emergenza."
+  },
+  "sosContactNameRelation": "{name} · {relation}",
+  "@sosContactNameRelation": {
+    "description": "Nome del contatto seguito dalla relazione (es. 'Ada · sorella'). Adattare solo separatore e ordine.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ada"
+      },
+      "relation": {
+        "type": "String",
+        "example": "sorella"
+      }
+    }
+  },
+  "sosCallContact": "Chiama",
+  "@sosCallContact": {
+    "description": "Pulsante breve per chiamare un contatto di emergenza."
+  },
+  "sosCallContactSemantic": "Chiama {name}",
+  "@sosCallContactSemantic": {
+    "description": "Etichetta per lo screen reader del pulsante Chiama di un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ada"
+      }
+    }
+  },
+  "sosCallContactFailed": "Non riesco ad aprire il telefono per {name}.",
+  "@sosCallContactFailed": {
+    "description": "Messaggio se l'app non riesce ad aprire il telefono per chiamare un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ada"
+      }
+    }
+  },
+  "sosSms": "SMS",
+  "@sosSms": {
+    "description": "Pulsante breve per scrivere un SMS a un contatto."
+  },
+  "sosSmsSemantic": "Scrivi un SMS a {name}: lo invii tu",
+  "@sosSmsSemantic": {
+    "description": "Etichetta per lo screen reader del pulsante SMS: l'app prepara il messaggio, l'utente lo invia.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ada"
+      }
+    }
+  },
+  "sosSmsFailed": "Non riesco ad aprire i messaggi per {name}.",
+  "@sosSmsFailed": {
+    "description": "Messaggio se l'app non riesce ad aprire l'app dei messaggi.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ada"
+      }
+    }
+  },
+  "sosSmsBody": "Ho bisogno di aiuto. Puoi chiamarmi o raggiungermi? (messaggio da Aura)",
+  "@sosSmsBody": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Testo dell'SMS di aiuto precompilato, inviato dall'utente a un contatto di emergenza. 'Aura' è il nome dell'app: non tradurlo."
+  },
+  "sosGeneralInstructionsTitle": "Indicazioni generali",
+  "@sosGeneralInstructionsTitle": {
+    "description": "Titolo del testo generico per chi soccorre, quando l'utente non ha scritto indicazioni personali."
+  },
+  "sosPersonalInstructionsTitle": "Indicazioni personali",
+  "@sosPersonalInstructionsTitle": {
+    "description": "Titolo delle istruzioni di emergenza scritte dall'utente."
+  },
+  "sosWriteInstructions": "Scrivi le tue indicazioni",
+  "@sosWriteInstructions": {
+    "description": "Pulsante che apre le impostazioni per scrivere le indicazioni personali di emergenza."
+  },
+  "checkinTitle": "Check-in · {step}",
+  "@checkinTitle": {
+    "description": "Titolo della pagina del check-in mattutino con il nome del passo corrente.",
+    "placeholders": {
+      "step": {
+        "type": "String",
+        "example": "Sonno"
+      }
+    }
+  },
+  "checkinProgress": "{total, plural, =1{Domanda {n} di 1} other{Domanda {n} di {total}}}",
+  "@checkinProgress": {
+    "description": "Etichetta per lo screen reader della barra di avanzamento del check-in.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checkinStepSleep": "Sonno",
+  "@checkinStepSleep": {
+    "description": "Nome del passo del check-in sulla qualità del sonno."
+  },
+  "checkinQuestionSleep": "Com'è andato il sonno stanotte?",
+  "@checkinQuestionSleep": {
+    "description": "Domanda del check-in sulla qualità del sonno."
+  },
+  "checkinStepHours": "Ore di sonno",
+  "@checkinStepHours": {
+    "description": "Nome del passo del check-in sulle ore dormite."
+  },
+  "checkinQuestionHours": "Quante ore hai dormito, più o meno?",
+  "@checkinQuestionHours": {
+    "description": "Domanda del check-in sulle ore dormite."
+  },
+  "checkinStepCircumstances": "Circostanze",
+  "@checkinStepCircumstances": {
+    "description": "Nome del passo del check-in sulle circostanze del giorno (stress, alcol, ecc.)."
+  },
+  "checkinQuestionCircumstances": "C'è qualcosa da segnare per oggi o ieri sera?",
+  "@checkinQuestionCircumstances": {
+    "description": "Domanda del check-in sulle circostanze."
+  },
+  "checkinStepNote": "Nota",
+  "@checkinStepNote": {
+    "description": "Nome del passo del check-in con la nota libera."
+  },
+  "checkinQuestionNote": "Vuoi aggiungere una nota?",
+  "@checkinQuestionNote": {
+    "description": "Domanda del check-in sulla nota libera."
+  },
+  "checkinCircumstancesHelper": "Sono circostanze da riferire al medico, non per forza cause. Puoi anche saltare.",
+  "@checkinCircumstancesHelper": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Le circostanze sono associazioni, non cause: mantenere la distinzione."
+  },
+  "checkinSkipHelper": "Puoi anche saltare.",
+  "@checkinSkipHelper": {
+    "description": "Rassicurazione sotto le domande del check-in."
+  },
+  "checkinSave": "Salva il check-in",
+  "@checkinSave": {
+    "description": "Pulsante che salva il check-in all'ultimo passo."
+  },
+  "checkinNext": "Avanti",
+  "@checkinNext": {
+    "description": "Pulsante per passare alla domanda successiva del check-in."
+  },
+  "checkinBack": "Indietro",
+  "@checkinBack": {
+    "description": "Pulsante per tornare alla domanda precedente del check-in."
+  },
+  "checkinSkip": "Non so / salta",
+  "@checkinSkip": {
+    "description": "Pulsante per saltare una domanda del check-in."
+  },
+  "checkinSkipAndSave": "Salta e salva",
+  "@checkinSkipAndSave": {
+    "description": "Pulsante per saltare l'ultima domanda e salvare il check-in."
+  },
+  "checkinSaved": "Check-in salvato.",
+  "@checkinSaved": {
+    "description": "Conferma breve dopo il salvataggio del check-in."
+  },
+  "checkinQualityTerrible": "Pessimo",
+  "@checkinQualityTerrible": {
+    "description": "Qualità del sonno, livello 1 di 5 (il peggiore). Aggettivo riferito a 'sonno'."
+  },
+  "checkinQualityPoor": "Scarso",
+  "@checkinQualityPoor": {
+    "description": "Qualità del sonno, livello 2 di 5."
+  },
+  "checkinQualitySoSo": "Così così",
+  "@checkinQualitySoSo": {
+    "description": "Qualità del sonno, livello 3 di 5."
+  },
+  "checkinQualityGood": "Buono",
+  "@checkinQualityGood": {
+    "description": "Qualità del sonno, livello 4 di 5."
+  },
+  "checkinQualityExcellent": "Ottimo",
+  "@checkinQualityExcellent": {
+    "description": "Qualità del sonno, livello 5 di 5 (il migliore)."
+  },
+  "checkinHoursFourOrLess": "4 o meno",
+  "@checkinHoursFourOrLess": {
+    "description": "Scelta delle ore di sonno: quattro ore o meno."
+  },
+  "checkinHoursTenOrMore": "10 o più",
+  "@checkinHoursTenOrMore": {
+    "description": "Scelta delle ore di sonno: dieci ore o più."
+  },
+  "checkinNoteLabel": "Nota (facoltativa)",
+  "@checkinNoteLabel": {
+    "description": "Etichetta del campo di testo della nota del check-in."
+  },
+  "checkinDictateHelper": "Puoi dettare col microfono della tastiera.",
+  "@checkinDictateHelper": {
+    "description": "Suggerimento: si può dettare invece di scrivere."
+  },
+  "homeTitle": "Aura · Oggi",
+  "@homeTitle": {
+    "description": "Titolo della scheda principale. 'Aura' è il nome dell'app: non tradurlo."
+  },
+  "homeSeizureButton": "Ho avuto una crisi",
+  "@homeSeizureButton": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Pulsante principale per registrare una crisi epilettica appena avvenuta (prima persona)."
+  },
+  "homeAuraButton": "Ho avuto un'aura",
+  "@homeAuraButton": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Pulsante per registrare un'aura epilettica (prima persona). 'Aura' qui è il termine clinico."
+  },
+  "homeCaptureHint": "Un tocco registra l'orario. I dettagli puoi aggiungerli dopo.",
+  "@homeCaptureHint": {
+    "description": "Spiega che un tocco salva l'orario e il resto si può fare dopo."
+  },
+  "homeCaptureSemanticHint": "Registra subito l'orario e apre le domande",
+  "@homeCaptureSemanticHint": {
+    "description": "Suggerimento per lo screen reader dei pulsanti di registrazione."
+  },
+  "homeWitnessButton": "Sto assistendo a una crisi",
+  "@homeWitnessButton": {
+    "description": "Pulsante per chi sta assistendo a una crisi di un'altra persona: apre cronometro e primo soccorso."
+  },
+  "homeUnreadableData": "Alcuni dati salvati non sono leggibili e sono stati conservati a parte.",
+  "@homeUnreadableData": {
+    "description": "Avviso gentile: una parte dei dati non si è potuta leggere ma non è stata cancellata."
+  },
+  "homeUnreadableDismiss": "Ho capito",
+  "@homeUnreadableDismiss": {
+    "description": "Pulsante per chiudere l'avviso sui dati non leggibili."
+  },
+  "homeDraftsTitle": "{n, plural, =1{1 registrazione da completare} other{{n} registrazioni da completare}}",
+  "@homeDraftsTitle": {
+    "description": "Titolo della scheda con le registrazioni iniziate e non finite.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDraftsBody": "Quando te la senti. Anche solo l'orario è già utile.",
+  "@homeDraftsBody": {
+    "description": "Invito gentile a completare le bozze senza fretta."
+  },
+  "homeCheckinTodo": "Check-in di oggi: da fare",
+  "@homeCheckinTodo": {
+    "description": "Titolo della scheda check-in quando non è ancora stato fatto."
+  },
+  "homeCheckinDone": "Check-in di oggi: fatto",
+  "@homeCheckinDone": {
+    "description": "Titolo della scheda check-in quando è stato fatto."
+  },
+  "homeCheckinPrompt": "Com'è andata la notte? Un minuto, e puoi saltare quello che non sai.",
+  "@homeCheckinPrompt": {
+    "description": "Invito a fare il check-in sul sonno."
+  },
+  "homeCheckinStart": "Fai il check-in",
+  "@homeCheckinStart": {
+    "description": "Pulsante che apre il check-in."
+  },
+  "homeCheckinEdit": "Modifica il check-in",
+  "@homeCheckinEdit": {
+    "description": "Pulsante che riapre il check-in già fatto."
+  },
+  "homeCheckinSleep": "Sonno: {quality}",
+  "@homeCheckinSleep": {
+    "description": "Riga del riepilogo del check-in con la qualità del sonno.",
+    "placeholders": {
+      "quality": {
+        "type": "String",
+        "example": "Buono"
+      }
+    }
+  },
+  "homeCheckinHours": "{hours, plural, =1{Ore di sonno: circa 1} other{Ore di sonno: circa {hours}}}",
+  "@homeCheckinHours": {
+    "description": "Riga del riepilogo del check-in con le ore dormite (numero intero, le scelte vanno da 4 a 10).",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "homeCheckinFactors": "{n, plural, =1{1 circostanza segnata} other{{n} circostanze segnate}}",
+  "@homeCheckinFactors": {
+    "description": "Riga del riepilogo del check-in con il numero di circostanze segnate.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeCheckinRecorded": "Registrato.",
+  "@homeCheckinRecorded": {
+    "description": "Riepilogo del check-in quando tutte le domande sono state saltate."
+  },
+  "homeDosesTitle": "Farmaci di oggi",
+  "@homeDosesTitle": {
+    "description": "Titolo della scheda con le dosi previste oggi."
+  },
+  "homeDosesNone": "Nessuna dose prevista oggi. Se vuoi, puoi inserire la terapia e i suoi orari.",
+  "@homeDosesNone": {
+    "description": "Testo quando non ci sono dosi previste."
+  },
+  "homeSetTherapy": "Imposta la terapia",
+  "@homeSetTherapy": {
+    "description": "Pulsante che apre la gestione dei farmaci."
+  },
+  "homeDoseSkippedNote": "Segnarlo aiuta il medico a regolare la terapia. Per recuperare una dose chiedi al medico o al farmacista.",
+  "@homeDoseSkippedNote": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Mostrato se una dose è segnata come non presa. Non invitare a recuperare la dose da soli; tono neutro, non giudicante."
+  },
+  "homeDoseNameWithDose": "{medication} · {dose}",
+  "@homeDoseNameWithDose": {
+    "description": "Nome del farmaco seguito dalla dose. Adattare solo separatore e ordine.",
+    "placeholders": {
+      "medication": {
+        "type": "String",
+        "example": "Levetiracetam"
+      },
+      "dose": {
+        "type": "String",
+        "example": "500 mg"
+      }
+    }
+  },
+  "homeDoseTimeAndName": "{time}  {medication}",
+  "@homeDoseTimeAndName": {
+    "description": "Orario della dose seguito dal farmaco (es. '08:00  Levetiracetam · 500 mg').",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "08:00"
+      },
+      "medication": {
+        "type": "String",
+        "example": "Levetiracetam · 500 mg"
+      }
+    }
+  },
+  "homeDoseChange": "Cambia",
+  "@homeDoseChange": {
+    "description": "Pulsante breve per cambiare lo stato di una dose già segnata."
+  },
+  "homeDoseChangeSemantic": "Cambia lo stato di {medication} delle {time}",
+  "@homeDoseChangeSemantic": {
+    "description": "Etichetta per lo screen reader del pulsante Cambia.",
+    "placeholders": {
+      "medication": {
+        "type": "String",
+        "example": "Levetiracetam · 500 mg"
+      },
+      "time": {
+        "type": "String",
+        "example": "08:00"
+      }
+    }
+  },
+  "homeRecentTitle": "Ultimi eventi",
+  "@homeRecentTitle": {
+    "description": "Titolo della lista degli eventi completati più recenti."
+  },
+  "homeRecentEmpty": "Nessun evento completato.",
+  "@homeRecentEmpty": {
+    "description": "Testo quando non ci sono eventi completati."
+  },
+  "homeOpenDiary": "Vedi tutto nel Diario",
+  "@homeOpenDiary": {
+    "description": "Pulsante che porta alla scheda Diario."
+  },
+  "homeEventSeizure": "Crisi · {date}",
+  "@homeEventSeizure": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo di una crisi epilettica registrata, con data e ora.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "01/12/2026 10:00"
+      }
+    }
+  },
+  "homeEventSeizureWitness": "Crisi (registrata da un testimone) · {date}",
+  "@homeEventSeizureWitness": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo di una crisi registrata da chi l'ha vista, con data e ora.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "01/12/2026 10:00"
+      }
+    }
+  },
+  "homeEventAura": "Aura · {date}",
+  "@homeEventAura": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo di un'aura epilettica registrata, con data e ora.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "01/12/2026 10:00"
+      }
+    }
+  },
+  "homeEventAuraWitness": "Aura (registrata da un testimone) · {date}",
+  "@homeEventAuraWitness": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo di un'aura registrata da un testimone, con data e ora.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "01/12/2026 10:00"
+      }
+    }
+  },
+  "homeEventDraft": "Bozza: tocca per completare",
+  "@homeEventDraft": {
+    "description": "Sottotitolo di una registrazione non completata."
+  },
+  "homeEventDetails": "{n, plural, =1{1 dettaglio registrato} other{{n} dettagli registrati}}",
+  "@homeEventDetails": {
+    "description": "Sottotitolo di un evento con il numero di dettagli scelti.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "captureStepFreeTextTitle": "A parole tue",
+  "@captureStepFreeTextTitle": {
+    "description": "Titolo del primo passo: descrizione libera dell'evento."
+  },
+  "captureStepFreeTextQuestion": "Descrivi a parole tue cosa ricordi",
+  "@captureStepFreeTextQuestion": {
+    "description": "Domanda per chi ha avuto l'evento (spesso confuso subito dopo)."
+  },
+  "captureStepFreeTextWitnessQuestion": "Descrivi a parole tue cosa hai visto",
+  "@captureStepFreeTextWitnessQuestion": {
+    "description": "Domanda per il testimone."
+  },
+  "captureStepMoodTitle": "Stato d'animo",
+  "@captureStepMoodTitle": {
+    "description": "Titolo del passo sullo stato d'animo prima dell'evento."
+  },
+  "captureStepMoodQuestion": "Come ti sentivi prima?",
+  "@captureStepMoodQuestion": {
+    "description": "Domanda sullo stato d'animo, per chi ha avuto l'evento."
+  },
+  "captureStepMoodWitnessQuestion": "Com'era la persona prima?",
+  "@captureStepMoodWitnessQuestion": {
+    "description": "Domanda sullo stato d'animo, per il testimone. Neutra rispetto al genere ('la persona')."
+  },
+  "captureStepMedsTitle": "Farmaci",
+  "@captureStepMedsTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo del passo sulle dosi dei farmaci antiepilettici."
+  },
+  "captureStepMedsQuestion": "Negli ultimi giorni c'è stata qualche dose presa in ritardo o non presa?",
+  "@captureStepMedsQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Domanda sulle dosi saltate o in ritardo. Tono neutro, non giudicante."
+  },
+  "captureStepMedsWitnessQuestion": "Sai se negli ultimi giorni c'è stata qualche dose presa in ritardo o non presa?",
+  "@captureStepMedsWitnessQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stessa domanda, per il testimone."
+  },
+  "captureStepMissedDosesTitle": "Dosi non prese",
+  "@captureStepMissedDosesTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo del passo sul numero di dosi non prese."
+  },
+  "captureStepMissedDosesQuestion": "Più o meno quante dosi non prese o prese in ritardo?",
+  "@captureStepMissedDosesQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Domanda sul numero di dosi saltate o in ritardo."
+  },
+  "captureStepMissedDosesWitnessQuestion": "Sai più o meno quante dosi non prese o prese in ritardo?",
+  "@captureStepMissedDosesWitnessQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stessa domanda, per il testimone."
+  },
+  "captureStepContextTitle": "Cosa c'era prima",
+  "@captureStepContextTitle": {
+    "description": "Titolo del passo sulle circostanze prima dell'evento (sonno, alcol, stress...)."
+  },
+  "captureStepContextQuestion": "Cosa c'era prima?",
+  "@captureStepContextQuestion": {
+    "description": "Domanda sulle circostanze, per chi ha avuto l'evento."
+  },
+  "captureStepContextWitnessQuestion": "Cosa c'era prima, per quanto sai?",
+  "@captureStepContextWitnessQuestion": {
+    "description": "Domanda sulle circostanze, per il testimone."
+  },
+  "captureStepSensesTitle": "Prima",
+  "@captureStepSensesTitle": {
+    "description": "Titolo breve del passo sulle sensazioni di preavviso subito prima della crisi."
+  },
+  "captureStepSensesQuestion": "Hai sentito qualcosa poco prima?",
+  "@captureStepSensesQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Domanda sui segni di preavviso (aura) prima della crisi."
+  },
+  "captureStepSensesWitnessQuestion": "La persona ha detto di aver sentito qualcosa poco prima?",
+  "@captureStepSensesWitnessQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stessa domanda, per il testimone (solo ciò che la persona ha riferito)."
+  },
+  "captureStepAuraTypeTitle": "Tipo di aura",
+  "@captureStepAuraTypeTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo del passo sul tipo di aura percepita."
+  },
+  "captureStepAuraTypeQuestion": "Che tipo di aura hai percepito?",
+  "@captureStepAuraTypeQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Domanda sul tipo di aura."
+  },
+  "captureStepAuraTypeWitnessQuestion": "Che cosa ha detto di aver percepito?",
+  "@captureStepAuraTypeWitnessQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stessa domanda, per il testimone: cosa ha riferito la persona."
+  },
+  "captureStepBodyTitle": "Il corpo",
+  "@captureStepBodyTitle": {
+    "description": "Titolo del passo sui movimenti del corpo durante la crisi."
+  },
+  "captureStepBodyQuestion": "Cosa ha fatto il corpo?",
+  "@captureStepBodyQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Domanda sui segni motori durante la crisi; uguale per chi l'ha avuta e per il testimone."
+  },
+  "captureStepAwarenessTitle": "La presenza",
+  "@captureStepAwarenessTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo del passo sulla coscienza durante la crisi (in parole quotidiane)."
+  },
+  "captureStepAwarenessQuestion": "Eri presente? Ti rendevi conto di cosa succedeva?",
+  "@captureStepAwarenessQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Domanda sulla coscienza conservata o compromessa (ILAE), in linguaggio quotidiano."
+  },
+  "captureStepAwarenessWitnessQuestion": "La persona era presente? Rispondeva?",
+  "@captureStepAwarenessWitnessQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stessa domanda, per il testimone."
+  },
+  "captureStepAfterTitle": "Dopo",
+  "@captureStepAfterTitle": {
+    "description": "Titolo breve del passo su cosa è successo subito dopo la crisi."
+  },
+  "captureStepAfterQuestion": "Cosa è successo subito dopo?",
+  "@captureStepAfterQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Domanda sulla fase post-critica; uguale per chi l'ha avuta e per il testimone."
+  },
+  "captureStepAuraDurationTitle": "Durata",
+  "@captureStepAuraDurationTitle": {
+    "description": "Titolo breve del passo sulla durata dell'aura."
+  },
+  "captureStepAuraDurationQuestion": "Quanto è durata circa?",
+  "@captureStepAuraDurationQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Domanda sulla durata dell'aura (soggetto sottinteso: l'aura, femminile)."
+  },
+  "captureStepConfusionTitle": "Confusione",
+  "@captureStepConfusionTitle": {
+    "description": "Titolo del passo sulla confusione durante o dopo l'aura."
+  },
+  "captureStepConfusionQuestion": "Ti sentivi in confusione o poco presente?",
+  "@captureStepConfusionQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Domanda sulla confusione, per chi ha avuto l'aura."
+  },
+  "captureStepConfusionWitnessQuestion": "La persona era confusa o poco presente?",
+  "@captureStepConfusionWitnessQuestion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stessa domanda, per il testimone."
+  },
+  "captureProgress": "{total, plural, =1{Domanda {n} di 1} other{Domanda {n} di {total}}}",
+  "@captureProgress": {
+    "description": "Etichetta per lo screen reader della barra di avanzamento del flusso guidato.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "captureFinalSummarySemantic": "Riepilogo finale",
+  "@captureFinalSummarySemantic": {
+    "description": "Etichetta per lo screen reader della barra di avanzamento sull'ultima pagina."
+  },
+  "captureReviewTitle": "Proposta",
+  "@captureReviewTitle": {
+    "description": "Titolo della pagina finale di una crisi, con la proposta di categoria (da confermare col medico)."
+  },
+  "captureAuraReviewTitle": "Riepilogo",
+  "@captureAuraReviewTitle": {
+    "description": "Titolo della pagina finale di un'aura."
+  },
+  "captureSeeProposal": "Vedi proposta",
+  "@captureSeeProposal": {
+    "description": "Pulsante dell'ultima domanda di una crisi: porta alla proposta."
+  },
+  "captureSeeSummary": "Vedi riepilogo",
+  "@captureSeeSummary": {
+    "description": "Pulsante dell'ultima domanda di un'aura: porta al riepilogo."
+  },
+  "captureNext": "Avanti",
+  "@captureNext": {
+    "description": "Pulsante per la domanda successiva."
+  },
+  "captureBack": "Indietro",
+  "@captureBack": {
+    "description": "Pulsante per la domanda precedente."
+  },
+  "captureSkip": "Non ricordo / salta",
+  "@captureSkip": {
+    "description": "Pulsante per saltare una domanda: chi ha avuto una crisi spesso non ricorda."
+  },
+  "captureNoteLabel": "Cosa ricordi",
+  "@captureNoteLabel": {
+    "description": "Etichetta del campo di testo libero per chi ha avuto l'evento."
+  },
+  "captureWitnessNoteLabel": "Cosa hai visto",
+  "@captureWitnessNoteLabel": {
+    "description": "Etichetta del campo di testo libero per il testimone."
+  },
+  "captureNoteHint": "Es. \"ho sentito un odore strano, poi non ricordo\"",
+  "@captureNoteHint": {
+    "description": "Esempio nel campo di testo libero, in prima persona, linguaggio quotidiano."
+  },
+  "captureWitnessNoteHint": "Es. \"è caduto, si è irrigidito, poi scosse alle braccia\"",
+  "@captureWitnessNoteHint": {
+    "description": "Esempio nel campo di testo libero per il testimone, linguaggio quotidiano."
+  },
+  "captureDictateHelper": "Puoi dettare col microfono della tastiera.",
+  "@captureDictateHelper": {
+    "description": "Suggerimento: si può dettare invece di scrivere."
+  },
+  "captureSuggestionsTitle": "Riconosci qualcosa di questo?",
+  "@captureSuggestionsTitle": {
+    "description": "Titolo dei suggerimenti trovati nel testo libero."
+  },
+  "captureSuggestionsBody": "Suggerimenti dal testo: tocca per aggiungerli. Non vengono scelti da soli.",
+  "@captureSuggestionsBody": {
+    "description": "Spiega che i suggerimenti vanno confermati con un tocco."
+  },
+  "captureSuggestedBy": "Suggerito dalle parole \"{words}\"",
+  "@captureSuggestedBy": {
+    "description": "Suggerimento per lo screen reader: quali parole del testo hanno fatto proporre questo dettaglio.",
+    "placeholders": {
+      "words": {
+        "type": "String",
+        "example": "odore strano"
+      }
+    }
+  },
+  "captureContextSuggestedBy": "Circostanza suggerita dalle parole \"{words}\"",
+  "@captureContextSuggestedBy": {
+    "description": "Suggerimento per lo screen reader: quali parole hanno fatto proporre questa circostanza.",
+    "placeholders": {
+      "words": {
+        "type": "String",
+        "example": "dormito poco"
+      }
+    }
+  },
+  "captureNarrativeCopied": "Racconto copiato nelle tue parole.",
+  "@captureNarrativeCopied": {
+    "description": "Conferma: il racconto composto dall'app è stato copiato nel testo libero."
+  },
+  "captureNotEnoughDetails": "Non ci sono abbastanza dettagli per proporre una categoria. Puoi comunque salvare l'evento e completarlo più tardi.",
+  "@captureNotEnoughDetails": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Mostrato quando i dati non bastano per proporre una categoria ILAE."
+  },
+  "captureProposedCategory": "Categoria proposta (da confermare)",
+  "@captureProposedCategory": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta sopra la categoria ILAE proposta. Mai presentarla come diagnosi."
+  },
+  "captureConfidence": "Confidenza: {level}",
+  "@captureConfidence": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Livello di confidenza della proposta (bassa/media/alta).",
+    "placeholders": {
+      "level": {
+        "type": "String",
+        "example": "media"
+      }
+    }
+  },
+  "captureToClarify": "Da chiarire col medico",
+  "@captureToClarify": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo delle contraddizioni trovate nelle risposte."
+  },
+  "captureAlternatives": "Altre letture possibili",
+  "@captureAlternatives": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo delle categorie ILAE alternative."
+  },
+  "captureSaveEvent": "Salva evento",
+  "@captureSaveEvent": {
+    "description": "Pulsante che salva la crisi come completata."
+  },
+  "captureDeleteSeizure": "Elimina questa crisi",
+  "@captureDeleteSeizure": {
+    "description": "Pulsante per eliminare la crisi (chiede conferma)."
+  },
+  "captureAuraBanner": "Aura registrata come episodio autonomo. Parlane col medico se si ripete o cambia.",
+  "@captureAuraBanner": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Avviso nel riepilogo di un'aura."
+  },
+  "captureAuraSummaryTitle": "Riepilogo aura",
+  "@captureAuraSummaryTitle": {
+    "description": "Titolo del riepilogo di un'aura."
+  },
+  "captureAuraMood": "Umore",
+  "@captureAuraMood": {
+    "description": "Etichetta della riga dello stato d'animo nel riepilogo dell'aura."
+  },
+  "captureAuraMeds": "Farmaci",
+  "@captureAuraMeds": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta della riga sulle dosi nel riepilogo dell'aura."
+  },
+  "captureAuraMissedDoses": "Dosi non prese",
+  "@captureAuraMissedDoses": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta della riga sul numero di dosi non prese."
+  },
+  "captureAuraType": "Tipo di aura",
+  "@captureAuraType": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta della riga sul tipo di aura."
+  },
+  "captureAuraDuration": "Durata",
+  "@captureAuraDuration": {
+    "description": "Etichetta della riga sulla durata dell'aura."
+  },
+  "captureAuraConfusion": "Confusione",
+  "@captureAuraConfusion": {
+    "description": "Etichetta della riga sulla confusione."
+  },
+  "captureAuraNoDetails": "Non hai selezionato dettagli. Puoi salvarla comunque e completarla più tardi.",
+  "@captureAuraNoDetails": {
+    "description": "Testo quando l'aura non ha dettagli ('salvarla' = l'aura)."
+  },
+  "captureSaveAura": "Salva aura",
+  "@captureSaveAura": {
+    "description": "Pulsante che salva l'aura come completata."
+  },
+  "captureDeleteAura": "Elimina questa aura",
+  "@captureDeleteAura": {
+    "description": "Pulsante per eliminare l'aura (chiede conferma)."
+  },
+  "captureNarrativeTitle": "Il racconto",
+  "@captureNarrativeTitle": {
+    "description": "Titolo del breve racconto composto dalle risposte."
+  },
+  "captureNarrativeBody": "Composto dalle risposte date, senza interpretarle.",
+  "@captureNarrativeBody": {
+    "description": "Spiega che il racconto ripete le risposte senza interpretazioni."
+  },
+  "captureNarrativeCopy": "Copia nelle tue parole per correggerlo",
+  "@captureNarrativeCopy": {
+    "description": "Pulsante che copia il racconto nel testo libero, dove si può correggere."
+  },
+  "captureNarrativeAlreadyCopied": "Già copiato nelle tue parole",
+  "@captureNarrativeAlreadyCopied": {
+    "description": "Pulsante disattivato: il racconto è già nel testo libero."
+  },
+  "captureRecordedByWitness": "Registrato da un testimone",
+  "@captureRecordedByWitness": {
+    "description": "L'evento è stato registrato da chi l'ha visto, non da chi l'ha avuto."
+  },
+  "captureTimedDuration": "Durata cronometrata: {duration}",
+  "@captureTimedDuration": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Durata misurata col cronometro del testimone.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "4 min 12 s"
+      }
+    }
+  },
+  "captureSeenTitle": "Cosa è stato visto",
+  "@captureSeenTitle": {
+    "description": "Titolo dei dettagli scelti dal testimone."
+  },
+  "captureDescribedTitle": "Cosa hai descritto",
+  "@captureDescribedTitle": {
+    "description": "Titolo dei dettagli scelti da chi ha avuto l'evento."
+  },
+  "captureNothingSelected": "Niente selezionato.",
+  "@captureNothingSelected": {
+    "description": "Testo quando non è stato scelto nessun dettaglio."
+  },
+  "captureWitnessWords": "Parole del testimone",
+  "@captureWitnessWords": {
+    "description": "Titolo del testo libero scritto dal testimone."
+  },
+  "captureYourWords": "Le tue parole",
+  "@captureYourWords": {
+    "description": "Titolo del testo libero scritto da chi ha avuto l'evento."
+  },
+  "captureContextTitle": "Circostanze prima (non per forza cause)",
+  "@captureContextTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Le circostanze sono associazioni, non cause: mantenere la distinzione."
+  },
+  "captureBackToEdit": "Torna a modificare",
+  "@captureBackToEdit": {
+    "description": "Pulsante per tornare alle domande dalla pagina finale."
+  },
+  "captureHelperFreeText": "Scrivi o detta quello che ricordi, anche a frammenti. Se non ricordi, puoi chiedere a chi era con te, oppure saltare: ti guido con delle domande.",
+  "@captureHelperFreeText": {
+    "description": "Aiuto sotto la domanda del testo libero, per chi ha avuto l'evento."
+  },
+  "captureHelperFreeTextWitness": "Scrivi o detta quello che hai visto, nell'ordine in cui è successo. Se preferisci, salta: ti guido con delle domande.",
+  "@captureHelperFreeTextWitness": {
+    "description": "Aiuto sotto la domanda del testo libero, per il testimone."
+  },
+  "captureHelperContext": "Sono circostanze da riferire al medico, non per forza cause.",
+  "@captureHelperContext": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Le circostanze sono associazioni, non cause."
+  },
+  "captureHelperMeds": "Serve come contesto per il medico, non come prova della causa.",
+  "@captureHelperMeds": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Aiuto sotto la domanda sulle dosi: tono neutro, non colpevolizzante."
+  },
+  "captureHelperMissedDoses": "Non recuperare dosi senza indicazione del medico o farmacista.",
+  "@captureHelperMissedDoses": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Avvertenza di sicurezza sui farmaci: non prendere dosi in più da soli."
+  },
+  "captureHelperWitnessHearsay": "Solo se la persona te l'ha detto o l'hai notato. Altrimenti salta: potrà aggiungerlo lei dopo.",
+  "@captureHelperWitnessHearsay": {
+    "description": "Aiuto per il testimone sulle domande che riguardano sensazioni e stato d'animo della persona."
+  },
+  "captureHelperWitness": "Tocca ciò che hai visto. Se non lo sai, salta.",
+  "@captureHelperWitness": {
+    "description": "Aiuto per il testimone sotto le scelte."
+  },
+  "captureHelperSelf": "Tocca tutto ciò che riconosci. Puoi anche saltare.",
+  "@captureHelperSelf": {
+    "description": "Aiuto sotto le scelte per chi ha avuto l'evento."
+  },
+  "captureDurationSeconds": "{s, plural, =1{1 s} other{{s} s}}",
+  "@captureDurationSeconds": {
+    "description": "Durata breve in secondi (abbreviazione dei secondi).",
+    "placeholders": {
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "captureDurationMinutesSeconds": "{m, plural, =1{1 min {s} s} other{{m} min {s} s}}",
+  "@captureDurationMinutesSeconds": {
+    "description": "Durata in minuti e secondi (abbreviazioni). Il plurale è sui minuti; i secondi restano un numero.",
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "s": {
+        "type": "int"
+      }
+    }
+  },
+  "witnessTitle": "Sto assistendo a una crisi",
+  "@witnessTitle": {
+    "description": "Titolo della pagina per chi assiste a una crisi: cronometro e primo soccorso."
+  },
+  "witnessOverThreshold": "Sono passati più di 5 minuti. Chiama il 112 adesso.",
+  "@witnessOverThreshold": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Avviso urgente (regola dei 5 minuti), mostrato e letto dallo screen reader. Non cambiare numero né soglia."
+  },
+  "witnessStartedEarlier": "È iniziata prima: +30 secondi",
+  "@witnessStartedEarlier": {
+    "description": "Pulsante: la crisi era iniziata prima di aprire la pagina, sposta l'inizio indietro di 30 secondi."
+  },
+  "witnessStop": "La crisi è finita: ferma",
+  "@witnessStop": {
+    "description": "Pulsante che ferma il cronometro quando la crisi finisce."
+  },
+  "witnessExitTitle": "Vuoi uscire?",
+  "@witnessExitTitle": {
+    "description": "Titolo del dialogo quando si prova a uscire col cronometro acceso."
+  },
+  "witnessExitBody": "Il cronometro sta ancora andando. Puoi fermarlo e registrare la crisi, oppure uscire senza registrare nulla.",
+  "@witnessExitBody": {
+    "description": "Testo del dialogo di uscita."
+  },
+  "witnessExitContinue": "Continua",
+  "@witnessExitContinue": {
+    "description": "Resta nella pagina, il cronometro continua."
+  },
+  "witnessExitDiscard": "Esci senza registrare",
+  "@witnessExitDiscard": {
+    "description": "Esce e scarta la registrazione."
+  },
+  "witnessExitStop": "Ferma e registra",
+  "@witnessExitStop": {
+    "description": "Ferma il cronometro e passa alle domande."
+  },
+  "witnessDuration": "Durata",
+  "@witnessDuration": {
+    "description": "Etichetta sopra il cronometro."
+  },
+  "witnessDurationSemantic": "Durata: {duration}",
+  "@witnessDurationSemantic": {
+    "description": "Etichetta per lo screen reader del cronometro.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "4 min 12 s"
+      }
+    }
+  },
+  "witnessOverFiveMinutes": "Oltre 5 minuti",
+  "@witnessOverFiveMinutes": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Sotto il cronometro quando la crisi supera i 5 minuti."
+  },
+  "witnessTimerStarted": "Il cronometro è partito quando hai aperto questa pagina.",
+  "@witnessTimerStarted": {
+    "description": "Spiega quando è partito il cronometro."
+  },
+  "witnessCall112": "Chiama il 112",
+  "@witnessCall112": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Pulsante per chiamare il numero di emergenza 112 (non cambiare il numero)."
+  },
+  "witnessCall112Failed": "Non riesco ad aprire il telefono. Chiama il 112 da un altro telefono.",
+  "@witnessCall112Failed": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Messaggio se il telefono non si apre per chiamare il 112."
+  },
+  "witnessCallContact": "Chiama {name}",
+  "@witnessCallContact": {
+    "description": "Pulsante per chiamare un contatto di emergenza.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ada"
+      }
+    }
+  },
+  "witnessCallContactRelation": "Chiama {name} ({relation})",
+  "@witnessCallContactRelation": {
+    "description": "Pulsante per chiamare un contatto di emergenza, con la relazione.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ada"
+      },
+      "relation": {
+        "type": "String",
+        "example": "sorella"
+      }
+    }
+  },
+  "witnessCallContactFailed": "Non riesco ad aprire il telefono per {name}. Chiama da un altro telefono.",
+  "@witnessCallContactFailed": {
+    "description": "Messaggio se il telefono non si apre per chiamare un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Ada"
+      }
+    }
+  },
+  "commonCancel": "Annulla",
+  "@commonCancel": {
+    "description": "Pulsante per annullare un dialogo."
+  },
+  "commonDelete": "Elimina",
+  "@commonDelete": {
+    "description": "Pulsante che conferma un'eliminazione."
+  },
+  "commonSave": "Salva",
+  "@commonSave": {
+    "description": "Pulsante per salvare."
+  },
+  "commonOk": "OK",
+  "@commonOk": {
+    "description": "Pulsante di conferma nei selettori di ora."
+  },
+  "commonMonths": "{months, plural, =1{1 mese} other{{months} mesi}}",
+  "@commonMonths": {
+    "description": "Durata di un periodo in mesi, nei selettori del periodo (3, 6, 12).",
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "commonDeleteEventTitle": "Eliminare questo evento?",
+  "@commonDeleteEventTitle": {
+    "description": "Titolo del dialogo di conferma per eliminare una crisi o un'aura dal diario."
+  },
+  "commonDeleteEventMessage": "L'evento verrà rimosso dal diario e dal report. L'azione non è annullabile.",
+  "@commonDeleteEventMessage": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Avviso: l'eliminazione di un evento sanitario è definitiva."
+  },
+  "commonMachineTranslationWarning": "Traduzione automatica, non ancora rivista da un madrelingua. In caso di dubbio fa fede la versione italiana.",
+  "@commonMachineTranslationWarning": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Avviso mostrato quando la lingua dell'app non è l'italiano: la traduzione è automatica e la versione italiana fa fede."
+  },
+  "calendarTitle": "Diario",
+  "@calendarTitle": {
+    "description": "Titolo della scheda Diario (calendario degli episodi)."
+  },
+  "calendarGoToday": "Vai a oggi",
+  "@calendarGoToday": {
+    "description": "Tooltip del pulsante che riporta il calendario a oggi."
+  },
+  "calendarOpenReport": "Elenco e report PDF per il medico",
+  "@calendarOpenReport": {
+    "description": "Tooltip del pulsante che apre l'elenco degli eventi e il report PDF."
+  },
+  "calendarMonthFormat": "Mese",
+  "@calendarMonthFormat": {
+    "description": "Nome del formato 'mese' del calendario (non mostrato quasi mai)."
+  },
+  "calendarNoEventsDay": "Nessun episodio registrato in questo giorno.",
+  "@calendarNoEventsDay": {
+    "description": "Testo quando il giorno selezionato non ha episodi."
+  },
+  "calendarLegendSeizure": "Crisi",
+  "@calendarLegendSeizure": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Legenda del calendario e etichetta semantica: simbolo della crisi epilettica."
+  },
+  "calendarLegendAura": "Aura",
+  "@calendarLegendAura": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Legenda del calendario e etichetta semantica: simbolo dell'aura epilettica."
+  },
+  "calendarLegendCheckIn": "Check-in fatto",
+  "@calendarLegendCheckIn": {
+    "description": "Legenda del calendario: giorno con check-in mattutino compilato."
+  },
+  "calendarDayHeader": "{count, plural, =0{{date}: nessun episodio.} =1{{date}: un episodio.} other{{date}: {count} episodi.}}",
+  "@calendarDayHeader": {
+    "description": "Titolo del giorno selezionato con il numero di episodi. {date} è la data per esteso (es. 'martedì 22 dicembre'). Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarCheckInTitle": "Check-in del giorno",
+  "@calendarCheckInTitle": {
+    "description": "Titolo della scheda del check-in mattutino del giorno."
+  },
+  "calendarCheckInNoDetails": "Fatto, senza dettagli.",
+  "@calendarCheckInNoDetails": {
+    "description": "Check-in compilato senza alcun dettaglio."
+  },
+  "calendarSleepQuality0": "Sonno: pessimo.",
+  "@calendarSleepQuality0": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Qualità del sonno indicata nel check-in, livello 0 di 4."
+  },
+  "calendarSleepQuality1": "Sonno: scarso.",
+  "@calendarSleepQuality1": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Qualità del sonno indicata nel check-in, livello 1 di 4."
+  },
+  "calendarSleepQuality2": "Sonno: così così.",
+  "@calendarSleepQuality2": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Qualità del sonno indicata nel check-in, livello 2 di 4."
+  },
+  "calendarSleepQuality3": "Sonno: buono.",
+  "@calendarSleepQuality3": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Qualità del sonno indicata nel check-in, livello 3 di 4."
+  },
+  "calendarSleepQuality4": "Sonno: ottimo.",
+  "@calendarSleepQuality4": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Qualità del sonno indicata nel check-in, livello 4 di 4."
+  },
+  "calendarSleepHours": "Ore di sonno: {hours}.",
+  "@calendarSleepHours": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Ore di sonno della notte; {hours} è un numero già formattato (es. '6,5').",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarFactors": "Fattori: {factors}.",
+  "@calendarFactors": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Fattori di contesto del check-in; {factors} è un elenco già unito.",
+    "placeholders": {
+      "factors": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarNote": "Nota: {note}",
+  "@calendarNote": {
+    "description": "Nota libera scritta dall'utente nel check-in.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarAuraDraft": "Aura da completare.",
+  "@calendarAuraDraft": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato di un'aura registrata solo in parte."
+  },
+  "calendarAuraRecorded": "Aura registrata.",
+  "@calendarAuraRecorded": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato di un'aura registrata completamente."
+  },
+  "calendarProposal": "Proposta da confermare col medico: {label}.",
+  "@calendarProposal": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Categoria ILAE proposta in automatico. Non è mai una diagnosi: deve restare 'proposta da confermare col medico'. {label} è l'etichetta clinica già tradotta.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarSeizureDraft": "Crisi da completare.",
+  "@calendarSeizureDraft": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato di una crisi registrata solo in parte."
+  },
+  "calendarRecordedBySelf": "Registrato da te.",
+  "@calendarRecordedBySelf": {
+    "description": "L'episodio è stato registrato dalla persona stessa (non da un testimone)."
+  },
+  "calendarSeizureAt": "Crisi alle {time}",
+  "@calendarSeizureAt": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo di una crisi nell'elenco del giorno; {time} è l'ora (es. '14:30').",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarAuraAt": "Aura alle {time}",
+  "@calendarAuraAt": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo di un'aura nell'elenco del giorno; {time} è l'ora (es. '14:30').",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDeleteEpisode": "Elimina questo episodio",
+  "@calendarDeleteEpisode": {
+    "description": "Tooltip del cestino accanto a un episodio."
+  },
+  "patternsTitle": "Andamento",
+  "@patternsTitle": {
+    "description": "Titolo della scheda con le statistiche descrittive."
+  },
+  "patternsPeriodLabel": "Periodo mostrato",
+  "@patternsPeriodLabel": {
+    "description": "Etichetta semantica del selettore del periodo."
+  },
+  "patternsEmptyTitle": "Servono ancora alcune registrazioni",
+  "@patternsEmptyTitle": {
+    "description": "Titolo dello stato vuoto: dati insufficienti per l'andamento."
+  },
+  "patternsEmptyBody": "Per mostrare un andamento servono più episodi e qualche check-in mattutino in questo periodo. Continua a usare il diario quando te la senti: ogni dato aiuta il colloquio col medico.",
+  "@patternsEmptyBody": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dello stato vuoto, tono gentile e senza pressione."
+  },
+  "patternsSoFar": "Finora nel periodo. {seizures, plural, =1{Crisi: 1.} other{Crisi: {seizures}.}} {auras, plural, =1{Aure: 1.} other{Aure: {auras}.}}",
+  "@patternsSoFar": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Conteggio di crisi e aure nel periodo quando i dati non bastano per l'andamento. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "seizures": {
+        "type": "int"
+      },
+      "auras": {
+        "type": "int"
+      }
+    }
+  },
+  "patternsChartMonthTitle": "Crisi e aure per mese",
+  "@patternsChartMonthTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo del grafico mensile."
+  },
+  "patternsChartMonthSummary": "Crisi e aure per mese.",
+  "@patternsChartMonthSummary": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Prima frase del riassunto del grafico mensile per lo screen reader."
+  },
+  "patternsChartDayPartTitle": "Fascia oraria",
+  "@patternsChartDayPartTitle": {
+    "description": "Titolo del grafico per fascia oraria."
+  },
+  "patternsChartDayPartSummary": "Episodi per fascia oraria.",
+  "@patternsChartDayPartSummary": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Prima frase del riassunto del grafico per fascia oraria (screen reader)."
+  },
+  "patternsChartWeekdayTitle": "Giorno della settimana",
+  "@patternsChartWeekdayTitle": {
+    "description": "Titolo del grafico per giorno della settimana."
+  },
+  "patternsChartWeekdaySummary": "Episodi per giorno della settimana.",
+  "@patternsChartWeekdaySummary": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Prima frase del riassunto del grafico per giorno (screen reader)."
+  },
+  "patternsChartItem": "{label}. {seizures, plural, =1{Crisi: 1.} other{Crisi: {seizures}.}} {auras, plural, =1{Aure: 1.} other{Aure: {auras}.}}",
+  "@patternsChartItem": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Una voce del riassunto di un grafico per lo screen reader; {label} è un mese, una fascia oraria o un giorno. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "seizures": {
+        "type": "int"
+      },
+      "auras": {
+        "type": "int"
+      }
+    }
+  },
+  "patternsLegendSeizures": "Crisi (barra piena)",
+  "@patternsLegendSeizures": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Legenda del grafico: le crisi sono barre piene."
+  },
+  "patternsLegendAuras": "Aure (barra a righe)",
+  "@patternsLegendAuras": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Legenda del grafico: le aure sono barre a righe."
+  },
+  "patternsFactorsTitle": "Fattori del check-in nei giorni con episodi",
+  "@patternsFactorsTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della sezione con le associazioni descrittive (non cause)."
+  },
+  "patternsTherapyTitle": "Terapia",
+  "@patternsTherapyTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della sezione sulle dosi non prese prima degli episodi."
+  },
+  "patternsStatSeizures": "Crisi",
+  "@patternsStatSeizures": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta del riquadro con il numero di crisi."
+  },
+  "patternsStatSeizuresSemantics": "{count, plural, =1{Crisi nel periodo: 1.} other{Crisi nel periodo: {count}.}}",
+  "@patternsStatSeizuresSemantics": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riquadro numero di crisi letto dallo screen reader. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patternsStatAuras": "Aure",
+  "@patternsStatAuras": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta del riquadro con il numero di aure."
+  },
+  "patternsStatAurasSemantics": "{count, plural, =1{Aure nel periodo: 1.} other{Aure nel periodo: {count}.}}",
+  "@patternsStatAurasSemantics": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riquadro numero di aure letto dallo screen reader. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patternsMedianLabel": "Intervallo mediano fra crisi (aure escluse)",
+  "@patternsMedianLabel": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta del riquadro con l'intervallo mediano fra due crisi consecutive; le aure non contano."
+  },
+  "patternsMedianNone": "Intervallo mediano fra crisi: non calcolabile, servono almeno due crisi.",
+  "@patternsMedianNone": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Screen reader: intervallo mediano non calcolabile."
+  },
+  "patternsMedianSemantics": "Intervallo mediano fra crisi, aure escluse: {interval}.",
+  "@patternsMedianSemantics": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Screen reader: intervallo mediano; {interval} è già tradotto (es. '12 giorni').",
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      }
+    }
+  },
+  "medsTitle": "Farmaci",
+  "@medsTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della schermata Farmaci."
+  },
+  "medsAdd": "Aggiungi farmaco",
+  "@medsAdd": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Pulsante per aggiungere un farmaco alla terapia."
+  },
+  "medsIntro": "Questo elenco serve per i promemoria e per il report. Non cambiare dosi o orari della terapia senza averne parlato col medico.",
+  "@medsIntro": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Avvertenza in cima alla schermata Farmaci."
+  },
+  "medsTherapyHeader": "Terapia",
+  "@medsTherapyHeader": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Intestazione dell'elenco dei farmaci in terapia."
+  },
+  "medsEmpty": "Nessun farmaco inserito. Tocca \"Aggiungi farmaco\" per iniziare.",
+  "@medsEmpty": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato vuoto della terapia; cita il pulsante medsAdd."
+  },
+  "medsHistoryHeader": "{days, plural, =1{Ultimo giorno} other{Ultimi {days} giorni}}",
+  "@medsHistoryHeader": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Intestazione dello storico delle assunzioni; {days} è il numero di giorni mostrati (oggi 14). Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "medsHistoryIntro": "Tocca un giorno per vedere o correggere le assunzioni. Segnare anche le dosi non prese aiuta il medico a regolare la terapia.",
+  "@medsHistoryIntro": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dello storico delle assunzioni. Tono neutro, non colpevolizzante."
+  },
+  "medsNoLogs": "Ancora nessuna assunzione registrata.",
+  "@medsNoLogs": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Storico delle assunzioni vuoto."
+  },
+  "medsDose": "Dose: {dose}",
+  "@medsDose": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Dose del farmaco come scritta dall'utente.",
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "medsNoTimes": "Nessun orario impostato.",
+  "@medsNoTimes": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Il farmaco non ha orari di assunzione."
+  },
+  "medsTimes": "Orari: {times}",
+  "@medsTimes": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Orari di assunzione; {times} è un elenco di ore già unito.",
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "medsStatusActive": "In terapia",
+  "@medsStatusActive": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato del farmaco: assunto attualmente."
+  },
+  "medsStatusSuspended": "Sospeso",
+  "@medsStatusSuspended": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato del farmaco: sospeso (non assunto ora). Anche titolo dell'interruttore."
+  },
+  "medsEditTooltip": "Modifica {name}",
+  "@medsEditTooltip": {
+    "description": "Tooltip del pulsante di modifica di un farmaco.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medsDeleteTooltip": "Elimina {name}",
+  "@medsDeleteTooltip": {
+    "description": "Tooltip del cestino di un farmaco.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medsDeleteTitle": "Eliminare {name}?",
+  "@medsDeleteTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo del dialogo di conferma per eliminare un farmaco.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medsDeleteMessage": "Il farmaco esce dalla terapia e dai promemoria. Le assunzioni già registrate restano nello storico, col suo nome. Se vuoi solo interromperlo per un periodo, spegni \"Attivo\".",
+  "@medsDeleteMessage": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione nel dialogo di eliminazione di un farmaco; cita l'interruttore medsSwitchActive."
+  },
+  "medsSwitchActive": "Attivo",
+  "@medsSwitchActive": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo dell'interruttore quando il farmaco è in terapia."
+  },
+  "medsActiveSubtitle": "Riceve i promemoria e compare nelle dosi di oggi.",
+  "@medsActiveSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dell'interruttore con il farmaco attivo."
+  },
+  "medsSuspendedSubtitle": "Niente promemoria finché non lo riattivi.",
+  "@medsSuspendedSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dell'interruttore con il farmaco sospeso."
+  },
+  "medsSummaryTaken": "{count, plural, =1{Prese: 1.} other{Prese: {count}.}}",
+  "@medsSummaryTaken": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riassunto di un giorno: numero di dosi prese. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medsSummaryLate": "{count, plural, =1{In ritardo: 1.} other{In ritardo: {count}.}}",
+  "@medsSummaryLate": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riassunto di un giorno: numero di dosi prese in ritardo. Tono neutro. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medsSummarySkipped": "{count, plural, =1{Non prese: 1.} other{Non prese: {count}.}}",
+  "@medsSummarySkipped": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riassunto di un giorno: numero di dosi non prese. Tono neutro, mai colpevolizzante. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medsSummaryOpen": "{count, plural, =1{Da indicare: 1.} other{Da indicare: {count}.}}",
+  "@medsSummaryOpen": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Riassunto di un giorno: dosi di cui non si è ancora indicato l'esito. Plurale ICU: in arabo e ucraino aggiungere le forme (zero/one/two/few/many) richieste dalla lingua.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "medsToday": "Oggi",
+  "@medsToday": {
+    "description": "Il giorno di oggi nello storico delle assunzioni."
+  },
+  "medsDoseLine": "{time}, {name}",
+  "@medsDoseLine": {
+    "description": "Una dose nello storico: ora e nome del farmaco.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "medsDoseSheetTitle": "{name}, {time}",
+  "@medsDoseSheetTitle": {
+    "description": "Titolo del pannello per indicare l'esito di una dose: nome del farmaco e ora.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medsDoseScheduled": "In programma",
+  "@medsDoseScheduled": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Dose futura, non ancora dovuta."
+  },
+  "medsDoseNotIndicated": "Non ancora indicata",
+  "@medsDoseNotIndicated": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Dose passata di cui l'utente non ha ancora indicato l'esito."
+  },
+  "medsTimePickerHelp": "Orario della dose",
+  "@medsTimePickerHelp": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo del selettore dell'ora di una dose."
+  },
+  "medsNameRequired": "Scrivi il nome del farmaco",
+  "@medsNameRequired": {
+    "description": "Errore: manca il nome del farmaco."
+  },
+  "medsNew": "Nuovo farmaco",
+  "@medsNew": {
+    "description": "Titolo dell'editor per un farmaco nuovo."
+  },
+  "medsEdit": "Modifica farmaco",
+  "@medsEdit": {
+    "description": "Titolo dell'editor di un farmaco esistente."
+  },
+  "medsNameLabel": "Nome del farmaco",
+  "@medsNameLabel": {
+    "description": "Etichetta del campo nome del farmaco."
+  },
+  "medsDoseLabel": "Dose (come la scrivi tu)",
+  "@medsDoseLabel": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Etichetta del campo dose, testo libero."
+  },
+  "medsDoseHint": "Es. 500 mg, 1 compressa",
+  "@medsDoseHint": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Esempio nel campo dose. Mantenere le unità di misura."
+  },
+  "medsTimesHeader": "Orari",
+  "@medsTimesHeader": {
+    "description": "Intestazione degli orari di assunzione nell'editor."
+  },
+  "medsNoTimesEditor": "Nessun orario. Senza orari non arrivano promemoria.",
+  "@medsNoTimesEditor": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Nell'editor: il farmaco non ha orari, quindi niente promemoria."
+  },
+  "medsChangeTime": "Cambia orario {time}",
+  "@medsChangeTime": {
+    "description": "Tooltip per cambiare un orario di assunzione.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medsRemoveTime": "Togli orario {time}",
+  "@medsRemoveTime": {
+    "description": "Tooltip per togliere un orario di assunzione.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "medsAddTime": "Aggiungi orario",
+  "@medsAddTime": {
+    "description": "Pulsante per aggiungere un orario di assunzione."
+  },
+  "medsActiveNow": "In terapia ora",
+  "@medsActiveNow": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Interruttore nell'editor: il farmaco è assunto attualmente."
+  },
+  "medsActiveNowSubtitle": "Spegni per segnarlo come sospeso.",
+  "@medsActiveNowSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dell'interruttore 'In terapia ora'."
+  },
+  "contactsTitle": "Contatti & SOS",
+  "@contactsTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della schermata contatti di emergenza e SOS."
+  },
+  "contactsOpenSos": "Apri la schermata SOS",
+  "@contactsOpenSos": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Pulsante che apre la schermata SOS."
+  },
+  "contactsCallsNote": "Le chiamate e i messaggi partono solo quando li tocchi tu: l'app non avvisa nessuno da sola.",
+  "@contactsCallsNote": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Rassicurazione: nessuna chiamata o messaggio automatico."
+  },
+  "contactsHeader": "Contatti di emergenza",
+  "@contactsHeader": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Intestazione dell'elenco dei contatti di emergenza."
+  },
+  "contactsEmpty": "Nessun contatto. Aggiungi una persona da chiamare in caso di bisogno.",
+  "@contactsEmpty": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Elenco dei contatti di emergenza vuoto."
+  },
+  "contactsAdd": "Aggiungi contatto",
+  "@contactsAdd": {
+    "description": "Pulsante per aggiungere un contatto di emergenza."
+  },
+  "contactsCall": "Chiama {name}",
+  "@contactsCall": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Tooltip del pulsante che chiama un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsCallFailed": "Non è stato possibile avviare la chiamata. Controlla il numero.",
+  "@contactsCallFailed": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Errore: la chiamata non è partita."
+  },
+  "contactsEditTooltip": "Modifica {name}",
+  "@contactsEditTooltip": {
+    "description": "Tooltip del pulsante di modifica di un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsDeleteTooltip": "Elimina {name}",
+  "@contactsDeleteTooltip": {
+    "description": "Tooltip del cestino di un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsDeleteTitle": "Eliminare {name}?",
+  "@contactsDeleteTitle": {
+    "description": "Titolo del dialogo di conferma per eliminare un contatto.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contactsDeleteMessage": "Il contatto non comparirà più nella schermata SOS.",
+  "@contactsDeleteMessage": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione nel dialogo di eliminazione di un contatto."
+  },
+  "contactsNew": "Nuovo contatto",
+  "@contactsNew": {
+    "description": "Titolo del dialogo per un contatto nuovo."
+  },
+  "contactsEdit": "Modifica contatto",
+  "@contactsEdit": {
+    "description": "Titolo del dialogo per modificare un contatto."
+  },
+  "contactsNameLabel": "Nome",
+  "@contactsNameLabel": {
+    "description": "Etichetta del campo nome del contatto."
+  },
+  "contactsPhoneLabel": "Telefono",
+  "@contactsPhoneLabel": {
+    "description": "Etichetta del campo numero di telefono."
+  },
+  "contactsRelationLabel": "Relazione (facoltativo)",
+  "@contactsRelationLabel": {
+    "description": "Etichetta del campo relazione con la persona (facoltativo)."
+  },
+  "contactsRelationHint": "Es. sorella, collega, vicino",
+  "@contactsRelationHint": {
+    "description": "Esempi di relazione con il contatto."
+  },
+  "contactsNameRequired": "Scrivi un nome",
+  "@contactsNameRequired": {
+    "description": "Errore: manca il nome del contatto."
+  },
+  "contactsPhoneRequired": "Scrivi un numero di telefono",
+  "@contactsPhoneRequired": {
+    "description": "Errore: manca o è troppo corto il numero di telefono."
+  },
+  "contactsInstructionsHeader": "Istruzioni per chi mi soccorre",
+  "@contactsInstructionsHeader": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Intestazione del campo con le istruzioni per chi presta soccorso."
+  },
+  "contactsInstructionsIntro": "Compaiono nella schermata SOS e quando un testimone usa l'app. Scrivi solo ciò che hai concordato col tuo medico.",
+  "@contactsInstructionsIntro": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione del campo istruzioni di soccorso."
+  },
+  "contactsInstructionsHint": "Es.: ho una terapia di emergenza prescritta e dove si trova; chi avvisare; cosa mi aiuta quando mi riprendo.",
+  "@contactsInstructionsHint": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Esempio nel campo istruzioni di soccorso."
+  },
+  "contactsInstructionsSaved": "Istruzioni salvate.",
+  "@contactsInstructionsSaved": {
+    "description": "Conferma: istruzioni di soccorso salvate."
+  },
+  "contactsInstructionsSave": "Salva istruzioni",
+  "@contactsInstructionsSave": {
+    "description": "Pulsante per salvare le istruzioni di soccorso."
+  },
+  "settingsTitle": "Impostazioni",
+  "@settingsTitle": {
+    "description": "Titolo della schermata Impostazioni."
+  },
+  "settingsAppearance": "Aspetto",
+  "@settingsAppearance": {
+    "description": "Intestazione della sezione aspetto."
+  },
+  "settingsThemeSystem": "Come il telefono",
+  "@settingsThemeSystem": {
+    "description": "Tema: segue il tema del telefono."
+  },
+  "settingsThemeLight": "Chiaro",
+  "@settingsThemeLight": {
+    "description": "Tema chiaro."
+  },
+  "settingsThemeDark": "Scuro",
+  "@settingsThemeDark": {
+    "description": "Tema scuro."
+  },
+  "settingsHighContrast": "Alto contrasto",
+  "@settingsHighContrast": {
+    "description": "Interruttore alto contrasto."
+  },
+  "settingsHighContrastSubtitle": "Colori più netti, bordi più evidenti.",
+  "@settingsHighContrastSubtitle": {
+    "description": "Spiegazione dell'alto contrasto."
+  },
+  "settingsTextSize": "Dimensione del testo: {percent}",
+  "@settingsTextSize": {
+    "description": "Dimensione del testo; {percent} è una percentuale già formattata (es. '115%').",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPreview": "Anteprima",
+  "@settingsPreview": {
+    "description": "Titolo dell'anteprima della dimensione del testo."
+  },
+  "settingsPreviewQuestion": "Come ti senti adesso?",
+  "@settingsPreviewQuestion": {
+    "description": "Esempio di domanda nell'anteprima del testo."
+  },
+  "settingsPreviewSkip": "Puoi sempre rispondere \"Non ricordo\".",
+  "@settingsPreviewSkip": {
+    "description": "Esempio di testo nell'anteprima; 'Non ricordo' è l'opzione per saltare una domanda."
+  },
+  "settingsReminders": "Promemoria",
+  "@settingsReminders": {
+    "description": "Intestazione della sezione promemoria."
+  },
+  "settingsRemindersIntro": "Notifiche solo sul telefono. Il testo è neutro: non compaiono nomi di farmaci né la parola \"crisi\".",
+  "@settingsRemindersIntro": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione della discrezione delle notifiche."
+  },
+  "settingsNotificationsDenied": "Le notifiche non sono consentite per Aura. Puoi attivarle dalle impostazioni del telefono e poi riprovare qui.",
+  "@settingsNotificationsDenied": {
+    "description": "Avviso gentile quando il permesso delle notifiche è negato."
+  },
+  "settingsMorningCheckIn": "Check-in del mattino",
+  "@settingsMorningCheckIn": {
+    "description": "Interruttore del promemoria del check-in mattutino."
+  },
+  "settingsMorningCheckInSubtitle": "Un promemoria per dire com'è andata la notte.",
+  "@settingsMorningCheckInSubtitle": {
+    "description": "Spiegazione del promemoria del check-in."
+  },
+  "settingsCheckInTime": "Orario del check-in",
+  "@settingsCheckInTime": {
+    "description": "Voce e titolo del selettore dell'ora del check-in."
+  },
+  "settingsMedReminders": "Promemoria dei farmaci",
+  "@settingsMedReminders": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Interruttore dei promemoria dei farmaci."
+  },
+  "settingsMedRemindersSubtitle": "Agli orari inseriti in Farmaci, per i farmaci in terapia.",
+  "@settingsMedRemindersSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Spiegazione dei promemoria dei farmaci."
+  },
+  "settingsPrivacy": "Privacy",
+  "@settingsPrivacy": {
+    "description": "Intestazione della sezione privacy."
+  },
+  "settingsPrivacyLocal": "Il diario, i farmaci, i check-in e i contatti restano solo su questo telefono, salvati in forma cifrata.",
+  "@settingsPrivacyLocal": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Privacy: dati solo sul telefono e cifrati."
+  },
+  "settingsPrivacyOffline": "L'app non usa internet: non ha server, account né statistiche d'uso, e non invia i tuoi dati a nessuno.",
+  "@settingsPrivacyOffline": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Privacy: nessuna connessione a internet."
+  },
+  "settingsPrivacySos": "Il pulsante SOS chiama o prepara un messaggio per i tuoi contatti solo quando lo tocchi tu. Nessun invio automatico.",
+  "@settingsPrivacySos": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Privacy: il pulsante SOS non invia nulla da solo."
+  },
+  "settingsPrivacyPdf": "Il PDF per il medico lo condividi tu, quando e con chi vuoi. Una volta condiviso non è più cifrato: chi lo riceve può leggerlo.",
+  "@settingsPrivacyPdf": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Privacy: il PDF condiviso non è cifrato."
+  },
+  "settingsLanguage": "Lingua",
+  "@settingsLanguage": {
+    "description": "Intestazione della sezione lingua."
+  },
+  "settingsAppLanguage": "Lingua dell'app",
+  "@settingsAppLanguage": {
+    "description": "Etichetta del selettore della lingua dell'app. I nomi delle lingue sono scritti ciascuno nella propria lingua e non si traducono."
+  },
+  "settingsReportLanguage": "Lingua del report per il medico",
+  "@settingsReportLanguage": {
+    "description": "Etichetta del selettore della lingua del PDF per il medico, indipendente dalla lingua dell'app."
+  },
+  "settingsReportBengaliUnavailable": "Il report in bengalese non è disponibile: scegli un'altra lingua per il medico",
+  "@settingsReportBengaliUnavailable": {
+    "description": "Nota: il PDF non può essere creato in bengalese."
+  },
+  "moreTitle": "Altro",
+  "@moreTitle": {
+    "description": "Titolo della scheda Altro."
+  },
+  "moreMeds": "Farmaci",
+  "@moreMeds": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Voce che apre la schermata Farmaci."
+  },
+  "moreMedsSubtitle": "Terapia, orari e assunzioni",
+  "@moreMedsSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Descrizione della voce Farmaci."
+  },
+  "moreContacts": "Contatti & SOS",
+  "@moreContacts": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Voce che apre contatti di emergenza e SOS."
+  },
+  "moreContactsSubtitle": "Chi chiamare e istruzioni per chi ti soccorre",
+  "@moreContactsSubtitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Descrizione della voce Contatti & SOS."
+  },
+  "moreReport": "Report per il medico",
+  "@moreReport": {
+    "description": "Voce che apre il report per il medico."
+  },
+  "moreReportSubtitle": "Elenco degli eventi e PDF da condividere",
+  "@moreReportSubtitle": {
+    "description": "Descrizione della voce Report."
+  },
+  "moreSettings": "Impostazioni",
+  "@moreSettings": {
+    "description": "Voce che apre le impostazioni."
+  },
+  "moreSettingsSubtitle": "Tema, testo, promemoria, privacy",
+  "@moreSettingsSubtitle": {
+    "description": "Descrizione della voce Impostazioni."
+  },
+  "reportTitle": "Report per il medico",
+  "@reportTitle": {
+    "description": "Titolo della schermata report."
+  },
+  "reportExportTooltip": "Esporta PDF per il medico",
+  "@reportExportTooltip": {
+    "description": "Tooltip del pulsante di esportazione del PDF."
+  },
+  "reportNothingToExport": "Niente da esportare in questo periodo.",
+  "@reportNothingToExport": {
+    "description": "Avviso: nessun dato da esportare nel periodo scelto."
+  },
+  "reportPdfFailed": "Non è stato possibile creare il PDF. Riprova.",
+  "@reportPdfFailed": {
+    "description": "Errore nella creazione del PDF."
+  },
+  "reportPeriodLabel": "Periodo del report",
+  "@reportPeriodLabel": {
+    "description": "Etichetta semantica del selettore del periodo."
+  },
+  "reportPeriodAll": "Tutto",
+  "@reportPeriodAll": {
+    "description": "Periodo: tutto il diario."
+  },
+  "reportPdfLanguage": "Lingua del PDF per il medico",
+  "@reportPdfLanguage": {
+    "description": "Etichetta del selettore della lingua del PDF."
+  },
+  "reportCreatePdf": "Crea il PDF per il medico",
+  "@reportCreatePdf": {
+    "description": "Pulsante principale che crea e condivide il PDF."
+  },
+  "reportNoEvents": "Nessun evento registrato in questo periodo.",
+  "@reportNoEvents": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Elenco eventi vuoto nel periodo."
+  },
+  "reportCareTitle": "Terapia e assunzioni",
+  "@reportCareTitle": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Titolo della sezione terapia e assunzioni."
+  },
+  "reportNoMeds": "Nessun farmaco inserito. Puoi aggiungerli da Altro, Farmaci.",
+  "@reportNoMeds": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Nessun farmaco; 'Altro, Farmaci' indica il percorso nel menu (moreTitle, moreMeds)."
+  },
+  "reportDose": "Dose: {dose}",
+  "@reportDose": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Dose del farmaco come scritta dall'utente.",
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTimes": "Orari: {times}",
+  "@reportTimes": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Orari di assunzione; {times} è un elenco di ore già unito.",
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "reportMedActive": "In terapia.",
+  "@reportMedActive": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato del farmaco: assunto attualmente."
+  },
+  "reportMedSuspended": "Sospeso.",
+  "@reportMedSuspended": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Stato del farmaco: sospeso."
+  },
+  "reportPatternsTitle": "Andamento",
+  "@reportPatternsTitle": {
+    "description": "Titolo della sezione andamento nel report."
+  },
+  "reportPatternsNotEnough": "Dati non ancora sufficienti per descrivere un andamento in questo periodo.",
+  "@reportPatternsNotEnough": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Andamento non descrivibile: pochi dati."
+  },
+  "reportDraft": "Bozza da completare",
+  "@reportDraft": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Crisi registrata solo in parte: nessuna categoria proposta."
+  },
+  "reportInsufficient": "Dettagli insufficienti",
+  "@reportInsufficient": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Crisi senza abbastanza dettagli per proporre una categoria ILAE."
+  },
+  "reportFieldSeparator": ": ",
+  "@reportFieldSeparator": {
+    "description": "Separatore fra etichetta e valore di un campo (es. 'Durata: 2 min'). Adattare alla punteggiatura della lingua."
+  },
+  "reportFieldReporter": "Registrato da",
+  "@reportFieldReporter": {
+    "description": "Campo: chi ha registrato l'evento."
+  },
+  "reportReporterWitness": "un testimone",
+  "@reportReporterWitness": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Valore del campo 'Registrato da': un testimone."
+  },
+  "reportReporterSelf": "la persona stessa",
+  "@reportReporterSelf": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Valore del campo 'Registrato da': la persona che ha avuto l'evento."
+  },
+  "reportFieldContext": "Fattori di contesto",
+  "@reportFieldContext": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: fattori di contesto prima dell'evento."
+  },
+  "reportFieldMood": "Stato d'animo",
+  "@reportFieldMood": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: stato d'animo prima dell'evento."
+  },
+  "reportFieldMeds": "Farmaci",
+  "@reportFieldMeds": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: farmaci (dose presa o no)."
+  },
+  "reportFieldMissedDoses": "Dosi non prese",
+  "@reportFieldMissedDoses": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: numero di dosi non prese. Tono neutro."
+  },
+  "reportFieldDuration": "Durata",
+  "@reportFieldDuration": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: durata dell'evento."
+  },
+  "reportFieldConfusion": "Confusione",
+  "@reportFieldConfusion": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: confusione dopo l'evento."
+  },
+  "reportFieldSymptoms": "Sintomi",
+  "@reportFieldSymptoms": {
+    "description": "TESTO CLINICO: tradurre letteralmente, non semplificare. Campo: sintomi descritti."
+  },
+  "reportFieldNote": "Nota",
+  "@reportFieldNote": {
+    "description": "Campo: nota libera."
+  },
+  "reportDeleteEvent": "Elimina questo evento",
+  "@reportDeleteEvent": {
+    "description": "Tooltip del cestino accanto a un evento."
+  },
+  "reportStatEvents": "Eventi nel periodo",
+  "@reportStatEvents": {
+    "description": "Riquadro: numero di eventi nel periodo."
+  },
+  "reportStatThisMonth": "Questo mese",
+  "@reportStatThisMonth": {
+    "description": "Riquadro: numero di eventi nel mese corrente."
+  },
+  "reportStatDrafts": "Da completare",
+  "@reportStatDrafts": {
+    "description": "Riquadro: numero di eventi da completare."
+  },
+  "reportStatSemantics": "{label}: {value}",
+  "@reportStatSemantics": {
+    "description": "Screen reader per un riquadro numerico: etichetta e numero.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  }
+}

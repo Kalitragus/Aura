@@ -89,6 +89,8 @@ class IlaeClass {
 
 const Map<String, String> _subtypeLabels = {
   'tonic_clonic': 'Crisi tonico-clonica',
+  'focal_to_bilateral_tonic_clonic':
+      'Crisi focale con evoluzione a tonico-clonica bilaterale',
   'absence': 'Assenza',
   'myoclonic': 'Crisi mioclonica',
   'atonic': 'Crisi atonica',
