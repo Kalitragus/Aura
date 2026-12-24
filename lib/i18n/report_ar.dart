@@ -5,6 +5,7 @@ library;
 import 'package:intl/intl.dart';
 
 import '../engine/pattern_analyzer.dart' show FactorAssociation;
+import '../engine/therapy_timeline.dart' show DoseCounts;
 import '../model/adherence.dart';
 import '../model/care.dart' show DoseStatus;
 import 'report_strings.dart';
@@ -81,6 +82,39 @@ class ReportStringsAr extends ReportStrings {
       'هذه ملاحظة تُعرض على الطبيب، وليست تفسيراً.';
 
   @override
+  String get timelineHeading => 'نوبات الصرع والأورات وجرعات الأدوية المسجلة';
+  @override
+  String timelineMissedLine({required bool weekly}) => weekly
+      ? 'جرعات لم تُؤخذ أو أُخذت متأخرة، في الأسبوع'
+      : 'جرعات لم تُؤخذ أو أُخذت متأخرة، في اليوم';
+  @override
+  String get timelineOpenDoses => 'جرعات غير محددة: لا يُعرف إن كانت قد أُخذت';
+  @override
+  String get timelineNote =>
+      'يعرض الرسم البياني النوبات والأورات بجانب الجرعات المسجلة. هذه ملاحظة تُعرض على الطبيب: لا تفسّر النوبات ولا تتنبأ بها.';
+  @override
+  String get timelineNoDoses =>
+      'لا توجد جرعات مقررة أو مسجلة في هذه الفترة. إذا أضفت الأدوية مع أوقاتها فستظهر الجرعات هنا أيضاً.';
+  @override
+  String timelineSummary(
+          String from, String to, int seizures, int auras, DoseCounts doses) =>
+      'من $from إلى $to. النوبات: $seizures. الأورات: $auras. جرعات أُخذت: ${doses.taken}. متأخرة: ${doses.late}. لم تُؤخذ: ${doses.skipped}. غير محددة: ${doses.open}.';
+  @override
+  String get episodeDosesHeading =>
+      'الجرعات المسجلة خلال الـ 24 ساعة التي سبقت كل نوبة صرع أو أورة';
+  @override
+  String episodeDoses(String when, String kind, DoseCounts doses) => doses
+              .total ==
+          0
+      ? '$when، $kind. لا توجد جرعات مقررة أو مسجلة.'
+      : '$when، $kind. أُخذت: ${doses.taken}. متأخرة: ${doses.late}. لم تُؤخذ: ${doses.skipped}. غير محددة: ${doses.open}.';
+  @override
+  String get showAllEpisodes => 'عرض جميع نوبات الصرع والأورات';
+  @override
+  String episodesMissingForCharts(int count) =>
+      'عدد النوبات أو الأورات المتبقي لعرض الرسوم البيانية الأخرى: $count.';
+
+  @override
   String interval(Duration d) {
     if (d.inDays >= 2) {
       final n = d.inDays;
@@ -90,17 +124,11 @@ class ReportStringsAr extends ReportStrings {
     if (d.inHours >= 1) {
       final n = d.inHours;
       return _plural(n,
-          one: 'ساعة واحدة',
-          two: 'ساعتان',
-          few: '$n ساعات',
-          other: '$n ساعة');
+          one: 'ساعة واحدة', two: 'ساعتان', few: '$n ساعات', other: '$n ساعة');
     }
     final n = d.inMinutes;
     return _plural(n,
-        one: 'دقيقة واحدة',
-        two: 'دقيقتان',
-        few: '$n دقائق',
-        other: '$n دقيقة');
+        one: 'دقيقة واحدة', two: 'دقيقتان', few: '$n دقائق', other: '$n دقيقة');
   }
 
   @override

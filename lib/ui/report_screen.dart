@@ -7,6 +7,7 @@ import '../data/descriptor_catalog.dart';
 import '../data/event_repository.dart';
 import '../data/settings_repository.dart';
 import '../engine/pattern_analyzer.dart';
+import '../engine/therapy_timeline.dart';
 import '../engine/seizure_classifier.dart';
 import '../i18n/domain_strings.dart';
 import '../model/seizure_event.dart';
@@ -17,6 +18,7 @@ import 'dialogs.dart';
 import 'l10n.dart';
 import 'widgets/pictogram.dart';
 import 'settings_screen.dart' show effectiveReportLanguage, reportLanguageNames;
+import 'widgets/therapy_timeline_view.dart';
 
 /// Elenco cronologico leggibile pensato per il medico: ogni evento con la
 /// data a inizio riga e, accanto, categoria proposta, chi l'ha registrato,
@@ -51,6 +53,15 @@ class _ReportScreenState extends State<ReportScreen> {
         to: to,
       );
 
+  TherapyTimeline _timeline(DateTime? from, DateTime to) =>
+      TherapyTimeline.build(
+        events: eventRepository.events,
+        medications: careRepository.medications,
+        doseLogs: careRepository.doseLogs,
+        from: from,
+        to: to,
+      );
+
   Future<void> _export(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
     final l = context.l10n;
@@ -76,6 +87,7 @@ class _ReportScreenState extends State<ReportScreen> {
         medications: careRepository.medications,
         doseLogs: careRepository.doseLogs,
         patterns: _patterns(from, to),
+        timeline: _timeline(from, to),
         from: from,
         to: to,
         languageCode: language,
@@ -152,6 +164,8 @@ class _ReportScreenState extends State<ReportScreen> {
                         effectiveReportLanguage(settingsRepository.settings)),
                     initialValue:
                         effectiveReportLanguage(settingsRepository.settings),
+                    // Senza, a testo grande la voce scelta esce dal bordo.
+                    isExpanded: true,
                     decoration: InputDecoration(
                       labelText: l.reportPdfLanguage,
                       border: const OutlineInputBorder(),
@@ -170,6 +184,7 @@ class _ReportScreenState extends State<ReportScreen> {
                 _ExportButton(onPressed: () => _export(context)),
                 _CareSummary(from: from, to: now),
                 _PatternSummary(report: patterns),
+                _TimelineSummary(timeline: _timeline(from, now)),
                 const Divider(height: 24),
                 if (events.isEmpty)
                   Padding(
@@ -336,6 +351,22 @@ class _PatternSummary extends StatelessWidget {
         Text(texts.notCauses,
             style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
       ],
+    );
+  }
+}
+
+/// Episodi e dosi sullo stesso calendario: lo stesso grafico del PDF.
+class _TimelineSummary extends StatelessWidget {
+  const _TimelineSummary({required this.timeline});
+
+  final TherapyTimeline timeline;
+
+  @override
+  Widget build(BuildContext context) {
+    if (timeline.isEmpty) return const SizedBox.shrink();
+    return _SectionCard(
+      title: context.care.timelineHeading,
+      children: [TherapyTimelineView(timeline: timeline)],
     );
   }
 }

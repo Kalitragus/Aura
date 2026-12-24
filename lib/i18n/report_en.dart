@@ -6,6 +6,7 @@ library;
 import 'package:intl/intl.dart';
 
 import '../engine/pattern_analyzer.dart' show FactorAssociation;
+import '../engine/therapy_timeline.dart' show DoseCounts;
 import '../model/adherence.dart';
 import '../model/care.dart' show DoseStatus;
 import 'intl_format.dart';
@@ -79,6 +80,39 @@ class ReportStringsEn extends ReportStrings {
             '24 hours: $count. This is an observation to bring to the '
             'doctor, not an explanation.',
       );
+
+  @override
+  String get timelineHeading => 'Episodes and medication doses';
+  @override
+  String timelineMissedLine({required bool weekly}) => weekly
+      ? 'Doses not taken or taken late, per week'
+      : 'Doses not taken or taken late, per day';
+  @override
+  String get timelineOpenDoses =>
+      'Doses not marked: it is not known whether they were taken';
+  @override
+  String get timelineNote =>
+      'The chart shows episodes and recorded doses side by side. This is an observation to bring to the doctor: it does not explain seizures and does not predict them.';
+  @override
+  String get timelineNoDoses =>
+      'No doses scheduled or recorded in the period. If you add your medications with their times, the doses will appear here too.';
+  @override
+  String timelineSummary(
+          String from, String to, int seizures, int auras, DoseCounts doses) =>
+      'From $from to $to. Seizures: $seizures. Auras: $auras. Doses taken: ${doses.taken}. Late: ${doses.late}. Not taken: ${doses.skipped}. Not marked: ${doses.open}.';
+  @override
+  String get episodeDosesHeading => 'Doses in the 24 hours before each episode';
+  @override
+  String episodeDoses(String when, String kind, DoseCounts doses) => doses
+              .total ==
+          0
+      ? '$when, $kind. No doses scheduled or recorded.'
+      : '$when, $kind. Taken: ${doses.taken}. Late: ${doses.late}. Not taken: ${doses.skipped}. Not marked: ${doses.open}.';
+  @override
+  String get showAllEpisodes => 'Show all episodes';
+  @override
+  String episodesMissingForCharts(int count) =>
+      'Episodes still needed to see the other charts: $count.';
 
   @override
   String interval(Duration d) {

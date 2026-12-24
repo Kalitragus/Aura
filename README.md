@@ -78,8 +78,12 @@ della crisi.
 
 - **Proposta ILAE 2017** con livello di confidenza, alternative e contraddizioni da chiarire
   col medico. Non è mai una diagnosi.
-- **Diario** con calendario, **andamento**, check-in quotidiano, **farmaci** e promemoria locali.
-- **Report** leggibile ed **export PDF** per il medico, con la durata delle crisi.
+- **Diario** con calendario, check-in quotidiano, **farmaci** e promemoria locali, che si accendono
+  e si spengono dall'app.
+- **Andamento**: episodi e dosi dei farmaci sullo stesso grafico, con le dosi delle 24 ore prima
+  di ogni episodio. È un'osservazione per il medico: non spiega le crisi e non le prevede.
+- **Report** leggibile ed **export PDF** per il medico, con la durata delle crisi e lo
+  stesso grafico di episodi e dosi.
 
 **Per tutti**
 

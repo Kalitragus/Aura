@@ -5,6 +5,7 @@ import '../data/context_factors.dart';
 import '../model/care.dart';
 import 'l10n.dart';
 import 'widgets/big_choice_chip.dart';
+import 'widgets/reminder_switch.dart';
 
 /// Check-in mattutino: una domanda per schermata (sonno, ore, circostanze,
 /// nota), ognuna saltabile. Dato descrittivo per il medico, mai un voto.
@@ -231,7 +232,16 @@ class _CheckInScreenState extends State<CheckInScreen> {
         ],
       );
 
-  Widget _note3() => TextField(
+  Widget _note3() => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _noteField(),
+          const SizedBox(height: 16),
+          const CheckInReminderSwitch(contentPadding: EdgeInsets.zero),
+        ],
+      );
+
+  Widget _noteField() => TextField(
         controller: _note,
         minLines: 3,
         maxLines: 8,

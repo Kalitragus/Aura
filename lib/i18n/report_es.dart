@@ -6,6 +6,7 @@ library;
 import 'package:intl/intl.dart';
 
 import '../engine/pattern_analyzer.dart' show FactorAssociation;
+import '../engine/therapy_timeline.dart' show DoseCounts;
 import '../model/adherence.dart';
 import '../model/care.dart' show DoseStatus;
 import 'intl_format.dart';
@@ -67,6 +68,39 @@ class ReportStringsEs extends ReportStrings {
   @override
   String missedDoseBeforeEvents(int count) =>
       'Episodios con una dosis no tomada o tomada con retraso en las 24 horas anteriores: $count. Es una observación para comentar con el médico, no una explicación.';
+
+  @override
+  String get timelineHeading => 'Episodios y dosis de los medicamentos';
+  @override
+  String timelineMissedLine({required bool weekly}) => weekly
+      ? 'Dosis no tomadas o tomadas con retraso, por semana'
+      : 'Dosis no tomadas o tomadas con retraso, por día';
+  @override
+  String get timelineOpenDoses => 'Dosis sin indicar: no se sabe si se tomaron';
+  @override
+  String get timelineNote =>
+      'El gráfico muestra juntos los episodios y las dosis registradas. Es una observación para comentar con el médico: no explica las crisis ni las predice.';
+  @override
+  String get timelineNoDoses =>
+      'Ninguna dosis prevista o registrada en el período. Si añades los medicamentos con sus horarios, aquí aparecerán también las dosis.';
+  @override
+  String timelineSummary(
+          String from, String to, int seizures, int auras, DoseCounts doses) =>
+      'Del $from al $to. Crisis: $seizures. Auras: $auras. Dosis tomadas: ${doses.taken}. Con retraso: ${doses.late}. No tomadas: ${doses.skipped}. Sin indicar: ${doses.open}.';
+  @override
+  String get episodeDosesHeading =>
+      'Dosis en las 24 horas anteriores a cada episodio';
+  @override
+  String episodeDoses(String when, String kind, DoseCounts doses) => doses
+              .total ==
+          0
+      ? '$when, $kind. Ninguna dosis prevista o registrada.'
+      : '$when, $kind. Tomadas: ${doses.taken}. Con retraso: ${doses.late}. No tomadas: ${doses.skipped}. Sin indicar: ${doses.open}.';
+  @override
+  String get showAllEpisodes => 'Mostrar todos los episodios';
+  @override
+  String episodesMissingForCharts(int count) =>
+      'Episodios que faltan para ver los demás gráficos: $count.';
 
   @override
   String interval(Duration d) {

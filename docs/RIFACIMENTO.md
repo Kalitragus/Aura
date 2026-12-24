@@ -257,3 +257,13 @@ scelte, **senza modello**, con modelli di frase. È in Dart puro e deterministic
 - Figure vettoriali nel codice (`lib/ui/widgets/pictogram.dart`), con i colori del tema. MedGemma, senza testo accanto, non ne riconosce alcune (scatto, irrigidito poi scosse, sensi, dosi): la figura non sostituisce mai il testo.
 - SOS è nella barra in alto. I pulsanti usano il Noto Sans incluso, non più Roboto dalla rete.
 - Verifiche: `flutter analyze` pulito, 272 test (anche 360×640 con testo a 1,8 in sei lingue), foto dal browser in chiaro, scuro, testo al 160% e arabo. Non ancora provato su un telefono Android.
+
+## 13. Episodi e dosi sullo stesso grafico (2026-12-24)
+
+- `lib/engine/therapy_timeline.dart` unisce episodi e dosi per giorno (per settimana oltre 45 giorni). La linea conta le dosi non prese o in ritardo. **Non è mai una probabilità di crisi**: una linea bassa potrebbe rassicurare a torto, una alta spaventare o spingere a recuperare una dose senza chiedere al medico.
+- Una dose prevista ma non segnata è «non indicata»: resta in grigio, non alza la linea e la interrompe.
+- Il grafico compare dal primo episodio, in Andamento, Report e PDF; gli altri grafici da tre.
+- Orari dei farmaci nel tempo (`Medication.periods`): lo storico parte dal giorno in cui si aggiunge il farmaco e un cambio di orari vale da quel giorno in poi. Per i farmaci già salvati l'inizio si ricava dall'id.
+- Gli interruttori dei promemoria sono anche in Farmaci e in fondo al check-in. Il testo delle notifiche è ancora solo in italiano.
+- Arabo e ucraino ritradotti con TranslateGemma: «Dosi nelle 24 ore prima» suonava come un'istruzione («dosi da prendere»), ora è «dosi registrate nelle 24 ore che hanno preceduto». Nel PDF arabo le date del grafico erano invertite: visto solo guardando la pagina, i test non se ne accorgono.
+- Da fare: dose diversa per ogni orario (mattina e sera).

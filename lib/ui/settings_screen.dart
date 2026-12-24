@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
-import '../data/care_repository.dart';
 import '../data/settings_repository.dart';
 import '../model/care.dart';
-import '../services/reminder_service.dart';
 import '../services/report_pdf.dart';
 import 'dialogs.dart';
 import 'l10n.dart';
 import 'more_screen.dart' show MachineTranslationNotice;
+import 'widgets/reminder_switch.dart';
 
 /// Lingue dell'app: ogni nome è scritto **nella sua lingua** (non si
 /// traduce: chi non legge l'italiano deve riconoscere la propria).
@@ -51,44 +50,6 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   /// Valore dello slider mentre lo si trascina; salvato al rilascio.
   double? _draftScale;
-
-  Future<void> _reschedule() => reminderService.reschedule(
-      settingsRepository.settings, careRepository.medications);
-
-  /// Attiva/disattiva un promemoria. All'attivazione chiede il permesso
-  /// delle notifiche (gesto esplicito dell'utente): se negato, il
-  /// promemoria resta spento e lo diciamo con gentilezza.
-  Future<void> _setReminder(
-      bool on, void Function(AppSettings, bool) apply) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final denied = context.l10n.settingsNotificationsDenied;
-    if (on) {
-      final granted = await reminderService.requestPermission();
-      if (!granted) {
-        messenger.showSnackBar(SnackBar(
-          content: Text(denied),
-          duration: const Duration(seconds: 6),
-        ));
-        return;
-      }
-    }
-    settingsRepository.update((s) => apply(s, on));
-    await _reschedule();
-  }
-
-  Future<void> _pickCheckInTime(DayTime current) async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: current.hour, minute: current.minute),
-      helpText: context.l10n.settingsCheckInTime,
-      cancelText: context.l10n.commonCancel,
-      confirmText: context.l10n.commonOk,
-    );
-    if (picked == null) return;
-    settingsRepository.update(
-        (s) => s.morningCheckInTime = DayTime(picked.hour, picked.minute));
-    await _reschedule();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -154,30 +115,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       const EdgeInsetsDirectional.symmetric(horizontal: 16),
                   child: Text(l.settingsRemindersIntro, style: t.bodyMedium),
                 ),
-                SwitchListTile(
-                  title: Text(l.settingsMorningCheckIn),
-                  subtitle: Text(l.settingsMorningCheckInSubtitle),
-                  value: s.morningCheckInReminder,
-                  onChanged: (v) =>
-                      _setReminder(v, (x, on) => x.morningCheckInReminder = on),
-                ),
-                ListTile(
-                  enabled: s.morningCheckInReminder,
-                  minTileHeight: 60,
-                  leading: const Icon(Icons.schedule),
-                  title: Text(l.settingsCheckInTime),
-                  subtitle: Text(formatDayTime(
-                      s.morningCheckInTime, localeTagOf(context))),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => _pickCheckInTime(s.morningCheckInTime),
-                ),
-                SwitchListTile(
-                  title: Text(l.settingsMedReminders),
-                  subtitle: Text(l.settingsMedRemindersSubtitle),
-                  value: s.medicationReminders,
-                  onChanged: (v) =>
-                      _setReminder(v, (x, on) => x.medicationReminders = on),
-                ),
+                const CheckInReminderSwitch(),
+                const MedicationReminderSwitch(),
                 const Divider(height: 32),
                 _Header(l.settingsPrivacy),
                 const _PrivacyText(),

@@ -4,6 +4,7 @@ library;
 import 'package:intl/intl.dart';
 
 import '../engine/pattern_analyzer.dart' show FactorAssociation;
+import '../engine/therapy_timeline.dart' show DoseCounts;
 import '../model/adherence.dart';
 import '../model/care.dart' show DoseStatus;
 import 'intl_format.dart';
@@ -74,6 +75,39 @@ class ReportStringsIt extends ReportStrings {
             'ore prima: $count. È un\'osservazione da portare al medico, non '
             'una spiegazione.',
       );
+
+  @override
+  String get timelineHeading => 'Episodi e dosi dei farmaci';
+  @override
+  String timelineMissedLine({required bool weekly}) => weekly
+      ? 'Dosi non prese o in ritardo, per settimana'
+      : 'Dosi non prese o in ritardo, per giorno';
+  @override
+  String get timelineOpenDoses =>
+      'Dosi non indicate: non si sa se sono state prese';
+  @override
+  String get timelineNote =>
+      'Il grafico mette vicini gli episodi e le dosi segnate. È un\'osservazione da portare al medico: non spiega le crisi e non le prevede.';
+  @override
+  String get timelineNoDoses =>
+      'Nessuna dose prevista o segnata nel periodo. Se aggiungi i farmaci con i loro orari, qui compaiono anche le dosi.';
+  @override
+  String timelineSummary(
+          String from, String to, int seizures, int auras, DoseCounts doses) =>
+      'Dal $from al $to. Crisi: $seizures. Aure: $auras. Dosi prese: ${doses.taken}. In ritardo: ${doses.late}. Non prese: ${doses.skipped}. Non indicate: ${doses.open}.';
+  @override
+  String get episodeDosesHeading => 'Dosi nelle 24 ore prima di ogni episodio';
+  @override
+  String episodeDoses(String when, String kind, DoseCounts doses) => doses
+              .total ==
+          0
+      ? '$when, $kind. Nessuna dose prevista o segnata.'
+      : '$when, $kind. Prese: ${doses.taken}. In ritardo: ${doses.late}. Non prese: ${doses.skipped}. Non indicate: ${doses.open}.';
+  @override
+  String get showAllEpisodes => 'Mostra tutti gli episodi';
+  @override
+  String episodesMissingForCharts(int count) =>
+      'Episodi che mancano per vedere gli altri grafici: $count.';
 
   @override
   String interval(Duration d) {

@@ -188,6 +188,10 @@ void main() {
 
   testWidgets('report: ogni voce porta "da confermare col medico"',
       (tester) async {
+    // Via gli episodi dei test precedenti: qui se ne guarda uno solo.
+    for (final old in [...eventRepository.events]) {
+      eventRepository.remove(old);
+    }
     final e = eventRepository.quickCapture();
     e.descriptorKeys.addAll({'stiffen_then_jerk', 'fainted'});
     e.status = EventStatus.completed;

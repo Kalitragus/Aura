@@ -4,10 +4,12 @@ import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import '../data/care_repository.dart';
 import '../data/event_repository.dart';
 import '../engine/pattern_analyzer.dart';
+import '../engine/therapy_timeline.dart';
 import '../services/report_pdf.dart';
 import 'dialogs.dart';
 import 'l10n.dart';
 import 'widgets/sos_button.dart';
+import 'widgets/therapy_timeline_view.dart';
 
 /// Scheda **Andamento**: statistiche *descrittive* dei dati dell'utente
 /// (frequenze, fasce orarie, giorni, intervallo mediano, associazioni con
@@ -47,6 +49,13 @@ class _PatternsScreenState extends State<PatternsScreen> {
               from: from,
               to: now,
             );
+            final timeline = TherapyTimeline.build(
+              events: eventRepository.events,
+              medications: careRepository.medications,
+              doseLogs: careRepository.doseLogs,
+              from: from,
+              to: now,
+            );
             final monthShort = DateFormat.MMM(locale);
             final monthLong = DateFormat.yMMMM(locale);
             final weekdayShort = DateFormat.E(locale);
@@ -73,14 +82,24 @@ class _PatternsScreenState extends State<PatternsScreen> {
                 const SizedBox(height: 12),
                 _NotCausesBanner(text: texts.notCauses),
                 const SizedBox(height: 16),
-                if (!report.enoughData)
-                  _EmptyState(
-                    seizures: report.seizureCount,
-                    auras: report.auraCount,
-                  )
+                if (report.totalEvents == 0 && !timeline.hasDoses)
+                  const _EmptyState()
                 else ...[
                   _Totals(report: report, texts: texts),
                   const SizedBox(height: 16),
+                  _Section(
+                    title: texts.timelineHeading,
+                    child: TherapyTimelineView(timeline: timeline),
+                  ),
+                ],
+                if (!report.enoughData &&
+                    (report.totalEvents > 0 || timeline.hasDoses))
+                  Text(
+                    texts.episodesMissingForCharts(
+                        PatternAnalyzer.minEvents - report.totalEvents),
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                if (report.enoughData) ...[
                   _Section(
                     title: l.patternsChartMonthTitle,
                     child: _GroupedBarChart(
@@ -223,10 +242,7 @@ class _NotCausesBanner extends StatelessWidget {
 }
 
 class _EmptyState extends StatelessWidget {
-  const _EmptyState({required this.seizures, required this.auras});
-
-  final int seizures;
-  final int auras;
+  const _EmptyState();
 
   @override
   Widget build(BuildContext context) {
@@ -248,14 +264,6 @@ class _EmptyState extends StatelessWidget {
             textAlign: TextAlign.center,
             style: t.bodyLarge,
           ),
-          if (seizures + auras > 0) ...[
-            const SizedBox(height: 12),
-            Text(
-              l.patternsSoFar(seizures, auras),
-              textAlign: TextAlign.center,
-              style: t.bodyMedium,
-            ),
-          ],
         ],
       ),
     );

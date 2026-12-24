@@ -25,6 +25,37 @@ class DayTime {
   int get hashCode => hour * 60 + minute;
 }
 
+/// Orari e stato di un farmaco validi da un certo giorno in poi. Serve allo
+/// storico: cambiare gli orari oggi non deve riscrivere i giorni passati.
+class MedicationPeriod {
+  /// Primo giorno di validità (mezzanotte locale); null = da sempre.
+  final DateTime? from;
+  final List<DayTime> times;
+  final bool active;
+
+  MedicationPeriod(
+      {this.from, required List<DayTime> times, this.active = true})
+      : times = List.unmodifiable(times);
+
+  bool sameAs(Medication m) =>
+      active == m.active &&
+      times.length == m.times.length &&
+      times.toSet().containsAll(m.times);
+
+  Map<String, dynamic> toJson() => {
+        'from': from?.toIso8601String(),
+        'times': times.map((t) => t.toJson()).toList(),
+        'active': active,
+      };
+  factory MedicationPeriod.fromJson(Map<String, dynamic> j) => MedicationPeriod(
+        from: j['from'] == null ? null : DateTime.parse(j['from'] as String),
+        times: ((j['times'] as List?) ?? const [])
+            .map((e) => DayTime.fromJson((e as Map).cast<String, dynamic>()))
+            .toList(),
+        active: (j['active'] as bool?) ?? true,
+      );
+}
+
 /// Un farmaco in terapia, con gli orari previsti.
 class Medication {
   final String id;
@@ -35,13 +66,53 @@ class Medication {
   List<DayTime> times;
   bool active;
 
+  /// Orari validi nel tempo, dal più vecchio. Lo tiene aggiornato
+  /// `CareRepository.upsertMedication`: chi modifica un farmaco non se ne cura.
+  List<MedicationPeriod> periods;
+
   Medication({
     required this.id,
     required this.name,
     this.doseLabel = '',
     List<DayTime>? times,
     this.active = true,
-  }) : times = times ?? <DayTime>[];
+    List<MedicationPeriod>? periods,
+  })  : times = times ?? <DayTime>[],
+        periods = periods ?? <MedicationPeriod>[];
+
+  /// Orari in cui il farmaco era previsto in [day]: vuoto prima che fosse
+  /// aggiunto e nei giorni in cui era sospeso.
+  List<DayTime> timesOn(DateTime day) {
+    if (periods.isEmpty) return active ? times : const [];
+    final d = DateTime(day.year, day.month, day.day);
+    for (final p in periods.reversed) {
+      if (p.from == null || !p.from!.isAfter(d)) {
+        return p.active ? p.times : const [];
+      }
+    }
+    return const [];
+  }
+
+  /// Registra gli orari attuali come validi da [today], se sono cambiati.
+  void recordPeriod(DateTime today) {
+    if (periods.isNotEmpty && periods.last.sameAs(this)) return;
+    final d = DateTime(today.year, today.month, today.day);
+    periods = [
+      ...periods.where((p) => p.from == null || p.from!.isBefore(d)),
+      MedicationPeriod(from: d, times: times, active: active),
+    ];
+  }
+
+  /// Farmaci salvati prima che esistessero i periodi: l'id è l'istante di
+  /// creazione in microsecondi, quindi dice da quale giorno esistono.
+  static DateTime? _createdOn(String id) {
+    final us = int.tryParse(id);
+    if (us == null) return null;
+    // Solo istanti plausibili: dal 2020 al 2100.
+    if (us < 1577836800000000 || us > 4102444800000000) return null;
+    final t = DateTime.fromMicrosecondsSinceEpoch(us);
+    return DateTime(t.year, t.month, t.day);
+  }
 
   Map<String, dynamic> toJson() => {
         'id': id,
@@ -49,16 +120,30 @@ class Medication {
         'doseLabel': doseLabel,
         'times': times.map((t) => t.toJson()).toList(),
         'active': active,
+        'periods': periods.map((p) => p.toJson()).toList(),
       };
-  factory Medication.fromJson(Map<String, dynamic> j) => Medication(
-        id: j['id'] as String,
-        name: j['name'] as String,
-        doseLabel: (j['doseLabel'] as String?) ?? '',
-        times: ((j['times'] as List?) ?? const [])
-            .map((e) => DayTime.fromJson((e as Map).cast<String, dynamic>()))
-            .toList(),
-        active: (j['active'] as bool?) ?? true,
-      );
+  factory Medication.fromJson(Map<String, dynamic> j) {
+    final med = Medication(
+      id: j['id'] as String,
+      name: j['name'] as String,
+      doseLabel: (j['doseLabel'] as String?) ?? '',
+      times: ((j['times'] as List?) ?? const [])
+          .map((e) => DayTime.fromJson((e as Map).cast<String, dynamic>()))
+          .toList(),
+      active: (j['active'] as bool?) ?? true,
+      periods: ((j['periods'] as List?) ?? const [])
+          .map((e) =>
+              MedicationPeriod.fromJson((e as Map).cast<String, dynamic>()))
+          .toList(),
+    );
+    if (med.periods.isEmpty) {
+      med.periods = [
+        MedicationPeriod(
+            from: _createdOn(med.id), times: med.times, active: med.active),
+      ];
+    }
+    return med;
+  }
 }
 
 enum DoseStatus { taken, late, skipped }

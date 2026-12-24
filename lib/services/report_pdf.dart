@@ -8,6 +8,7 @@ import '../data/descriptor_catalog.dart';
 import '../engine/event_narrator.dart';
 import '../engine/pattern_analyzer.dart';
 import '../engine/seizure_classifier.dart';
+import '../engine/therapy_timeline.dart';
 import '../i18n/domain_strings.dart';
 import '../i18n/intl_format.dart';
 import '../i18n/report_strings.dart';
@@ -74,6 +75,7 @@ Future<Uint8List> buildReportPdf(
   List<Medication> medications = const [],
   List<DoseLog> doseLogs = const [],
   PatternReport? patterns,
+  TherapyTimeline? timeline,
   DateTime? from,
   DateTime? to,
   String languageCode = 'it',
@@ -313,6 +315,93 @@ Future<Uint8List> buildReportPdf(
     ];
   }
 
+  List<pw.Widget> timelineSection() {
+    final tl = timeline;
+    if (tl == null || tl.isEmpty) return const [];
+    pw.Widget legend(_PdfMark mark, String label) => pw.Row(
+          mainAxisSize: pw.MainAxisSize.min,
+          children: [
+            pw.CustomPaint(
+              size: const PdfPoint(16, 10),
+              painter: (c, size) => _paintPdfMark(c, size, mark),
+            ),
+            pw.SizedBox(width: 4),
+            text(label, size: 8),
+          ],
+        );
+    // Le Row seguono già il verso di lettura (le tabelle no): in arabo la prima
+    // data va a destra, dove il grafico comincia.
+    final dates = [
+      text(formatDate(tl.buckets.first.start, loc), size: 8),
+      text(formatDate(tl.buckets.last.end, loc), size: 8),
+    ];
+    final axis = pw.SizedBox(
+      width: 16,
+      height: _pdfTimelineHeight,
+      child: pw.CustomPaint(
+        // Numeri della scala: cima della linea e zero.
+        child: pw.Stack(children: [
+          for (final (v, y) in [
+            (_pdfLineTop(tl), _pdfLinePeak),
+            (0, _pdfLineBase),
+          ])
+            pw.Positioned(
+              bottom: y - 5,
+              left: 0,
+              child: text(numbers.format(v), size: 8),
+            ),
+        ]),
+      ),
+    );
+    final chart = pw.Expanded(
+      child: pw.SizedBox(
+        height: _pdfTimelineHeight,
+        child: pw.LayoutBuilder(
+          builder: (context, box) => pw.CustomPaint(
+            size: PdfPoint(box!.maxWidth, _pdfTimelineHeight),
+            painter: (c, size) => _paintPdfTimeline(c, size, tl, rtl: s.isRtl),
+          ),
+        ),
+      ),
+    );
+    return [
+      // Titolo, grafico e legenda sempre sulla stessa pagina.
+      pw.Inseparable(
+        child: pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+          children: [
+            heading(s.timelineHeading),
+            if (tl.hasDoses) text(s.timelineNote, bold: true),
+            pw.SizedBox(height: 6),
+            pw.Row(children: [if (tl.hasDoses) axis, chart]),
+            pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: dates,
+            ),
+            pw.SizedBox(height: 4),
+            pw.Wrap(spacing: 14, runSpacing: 3, children: [
+              legend(_PdfMark.seizure, s.kindSeizure),
+              legend(_PdfMark.aura, s.kindAura),
+              if (tl.hasDoses)
+                legend(_PdfMark.line, s.timelineMissedLine(weekly: tl.weekly)),
+              if (tl.hasOpenDoses) legend(_PdfMark.open, s.timelineOpenDoses),
+            ]),
+          ],
+        ),
+      ),
+      if (tl.hasDoses && tl.episodes.isNotEmpty) ...[
+        pw.SizedBox(height: 8),
+        text(s.episodeDosesHeading, bold: true),
+        for (final e in tl.episodes.reversed)
+          bullet(s.episodeDoses(
+            formatDateTime(e.event.startedAt, loc),
+            e.event.kind == EventKind.aura ? s.kindAura : s.kindSeizure,
+            e.doses,
+          )),
+      ],
+    ];
+  }
+
   const cellAlign = pw.AlignmentDirectional.topStart;
 
   doc.addPage(
@@ -388,6 +477,7 @@ Future<Uint8List> buildReportPdf(
         // ---------------------------------------------------- andamento
         heading(s.patternsHeading),
         ...patternSection(),
+        ...timelineSection(),
 
         // ---------------------------------------------------- eventi
         heading(s.eventsHeading),
@@ -427,6 +517,133 @@ Future<Uint8List> buildReportPdf(
   );
 
   return doc.save();
+}
+
+// --------------------------------------------------- grafico episodi e dosi
+// Coordinate PDF: y cresce verso l'alto. Dal basso: dosi non indicate, linea,
+// aure, crisi. Forme diverse, per leggerlo anche stampato in bianco e nero.
+
+const _pdfTimelineHeight = 120.0;
+const _pdfLineBase = 16.0;
+const _pdfLinePeak = 76.0;
+const _pdfAuraY = 92.0;
+const _pdfSeizureY = 110.0;
+
+enum _PdfMark { seizure, aura, line, open }
+
+int _pdfLineTop(TherapyTimeline t) =>
+    t.maxMissedOrLate < 2 ? 2 : t.maxMissedOrLate;
+
+void _pdfSeizure(PdfGraphics c, double x, double y, [double r = 4]) => c
+  ..setFillColor(PdfColors.red800)
+  ..drawEllipse(x, y, r, r)
+  ..fillPath();
+
+void _pdfAura(PdfGraphics c, double x, double y) {
+  void diamond() => c
+    ..moveTo(x, y + 5)
+    ..lineTo(x + 5, y)
+    ..lineTo(x, y - 5)
+    ..lineTo(x - 5, y)
+    ..closePath();
+  c.setFillColor(PdfColors.white);
+  diamond();
+  c
+    ..fillPath()
+    ..setStrokeColor(PdfColors.black)
+    ..setLineWidth(1.2);
+  diamond();
+  c.strokePath();
+}
+
+void _paintPdfMark(PdfGraphics c, PdfPoint size, _PdfMark mark) {
+  final x = size.x / 2, y = size.y / 2;
+  switch (mark) {
+    case _PdfMark.seizure:
+      _pdfSeizure(c, x, y);
+    case _PdfMark.aura:
+      _pdfAura(c, x, y);
+    case _PdfMark.line:
+      c
+        ..setStrokeColor(PdfColors.deepPurple700)
+        ..setLineWidth(1.5)
+        ..drawLine(0, y, size.x, y)
+        ..strokePath();
+    case _PdfMark.open:
+      c
+        ..setFillColor(PdfColors.grey400)
+        ..drawRect(0, y - 3, size.x, 6)
+        ..fillPath();
+  }
+}
+
+void _paintPdfTimeline(PdfGraphics c, PdfPoint size, TherapyTimeline t,
+    {required bool rtl}) {
+  final b = t.buckets;
+  final step = size.x / b.length;
+  double x(int i) => rtl ? size.x - (i + .5) * step : (i + .5) * step;
+  final top = _pdfLineTop(t);
+  double y(int v) => _pdfLineBase + (_pdfLinePeak - _pdfLineBase) * v / top;
+
+  c
+    ..setStrokeColor(PdfColors.grey300)
+    ..setLineWidth(.6);
+  if (t.hasDoses) {
+    c
+      ..drawLine(0, _pdfLineBase, size.x, _pdfLineBase)
+      ..drawLine(0, _pdfLinePeak, size.x, _pdfLinePeak)
+      ..strokePath();
+  }
+  for (var i = 0; i < b.length; i++) {
+    if (b[i].seizures + b[i].auras == 0) continue;
+    c
+      ..drawLine(x(i), 0, x(i), _pdfSeizureY)
+      ..strokePath();
+  }
+
+  if (t.hasDoses) {
+    double? px, py;
+    for (var i = 0; i < b.length; i++) {
+      final d = b[i].doses;
+      if (d.open > 0) {
+        c
+          ..setFillColor(PdfColors.grey400)
+          ..drawRect(x(i) - step / 2, 2, step, 6)
+          ..fillPath();
+      }
+      // Nessuna dose segnata: la linea si interrompe, non scende a zero.
+      if (d.recorded == 0) {
+        px = py = null;
+        continue;
+      }
+      final nx = x(i), ny = y(d.missedOrLate);
+      if (px != null && py != null) {
+        c
+          ..setStrokeColor(PdfColors.deepPurple700)
+          ..setLineWidth(1.5)
+          ..drawLine(px, py, nx, ny)
+          ..strokePath();
+      }
+      if (px == null || d.missedOrLate > 0) {
+        c
+          ..setFillColor(PdfColors.deepPurple700)
+          ..drawEllipse(nx, ny, 2, 2)
+          ..fillPath();
+      }
+      px = nx;
+      py = ny;
+    }
+  }
+
+  // Più episodi nello stesso punto: dischi e rombi affiancati di poco.
+  for (var i = 0; i < b.length; i++) {
+    for (var k = 0; k < b[i].seizures; k++) {
+      _pdfSeizure(c, x(i) + (k - (b[i].seizures - 1) / 2) * 5, _pdfSeizureY);
+    }
+    for (var k = 0; k < b[i].auras; k++) {
+      _pdfAura(c, x(i) + (k - (b[i].auras - 1) / 2) * 5, _pdfAuraY);
+    }
+  }
 }
 
 /// Equivalenti Latin-1 usati da [pdfSafe].

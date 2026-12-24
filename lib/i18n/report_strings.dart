@@ -3,6 +3,7 @@
 library;
 
 import '../engine/pattern_analyzer.dart' show FactorAssociation;
+import '../engine/therapy_timeline.dart' show DoseCounts;
 import '../model/adherence.dart';
 import '../model/care.dart' show DoseStatus;
 import 'report_ar.dart';
@@ -53,6 +54,24 @@ abstract class ReportStrings {
   String association(FactorAssociation a);
 
   String missedDoseBeforeEvents(int count);
+
+  // Episodi e dosi sullo stesso calendario (vedi TherapyTimeline). Conteggi,
+  // mai una stima della probabilità di una crisi.
+  String get timelineHeading;
+  String timelineMissedLine({required bool weekly});
+  String get timelineOpenDoses;
+  String get timelineNote;
+  String get timelineNoDoses;
+
+  /// Il grafico in parole, per lo screen reader.
+  String timelineSummary(
+      String from, String to, int seizures, int auras, DoseCounts doses);
+  String get episodeDosesHeading;
+  String episodeDoses(String when, String kind, DoseCounts doses);
+  String get showAllEpisodes;
+
+  /// Quanti episodi servono ancora per vedere gli altri grafici.
+  String episodesMissingForCharts(int count);
 
   /// Intervallo leggibile (giorni, ore o minuti).
   String interval(Duration d);

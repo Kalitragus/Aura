@@ -2,16 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../data/care_repository.dart';
-import '../data/settings_repository.dart';
 import '../model/care.dart';
-import '../services/reminder_service.dart';
 import '../services/report_pdf.dart';
 import 'dialogs.dart';
 import 'l10n.dart';
-
-/// Ripianifica i promemoria dopo ogni modifica a farmaci o impostazioni.
-Future<void> _reschedule() => reminderService.reschedule(
-    settingsRepository.settings, careRepository.medications);
+import 'widgets/reminder_switch.dart';
 
 /// **Farmaci**: terapia attuale (aggiunta, modifica, sospensione,
 /// eliminazione con conferma) e storico delle assunzioni degli ultimi 14
@@ -27,7 +22,7 @@ class MedicationsScreen extends StatelessWidget {
     );
     if (saved == null) return;
     careRepository.upsertMedication(saved);
-    await _reschedule();
+    await rescheduleReminders();
   }
 
   @override
@@ -69,6 +64,10 @@ class MedicationsScreen extends StatelessWidget {
                 else
                   for (final m in meds)
                     _MedicationCard(med: m, onEdit: () => _edit(context, m)),
+                const MedicationReminderSwitch(
+                  contentPadding:
+                      EdgeInsetsDirectional.symmetric(horizontal: 4),
+                ),
                 const SizedBox(height: 16),
                 _Header(l.medsHistoryHeader(14)),
                 Padding(
@@ -191,7 +190,7 @@ class _MedicationCard extends StatelessWidget {
                     );
                     if (!ok) return;
                     careRepository.removeMedication(med.id);
-                    await _reschedule();
+                    await rescheduleReminders();
                   },
                 ),
               ],
@@ -205,7 +204,7 @@ class _MedicationCard extends StatelessWidget {
               value: med.active,
               onChanged: (v) async {
                 careRepository.upsertMedication(_copy(med)..active = v);
-                await _reschedule();
+                await rescheduleReminders();
               },
             ),
           ],

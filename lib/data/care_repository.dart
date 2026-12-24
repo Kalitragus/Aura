@@ -127,8 +127,11 @@ class CareRepository extends ChangeNotifier {
   // ---------------------------------------------------------------- farmaci
 
   /// Inserisce o sostituisce (per id) un farmaco.
+  /// Gli orari nuovi valgono da oggi: i giorni passati tengono i loro.
   void upsertMedication(Medication med) {
     final i = _medications.indexWhere((m) => m.id == med.id);
+    med.periods = medicationById(med.id)?.periods ?? med.periods;
+    med.recordPeriod(_clock());
     if (i == -1) {
       _medications.add(med);
     } else {
@@ -152,8 +155,8 @@ class CareRepository extends ChangeNotifier {
     _changed();
   }
 
-  /// Dosi previste in [day]: uno slot per ogni orario di ogni farmaco attivo,
-  /// unito al log se l'utente l'ha già registrato. Include anche le dosi già
+  /// Dosi previste in [day]: uno slot per ogni orario che ogni farmaco in
+  /// terapia aveva **quel giorno** (nessuno prima che fosse aggiunto), unito al log se l'utente l'ha già registrato. Include anche le dosi già
   /// registrate quel giorno per orari/farmaci poi cambiati, sospesi o
   /// eliminati, così la storia non sparisce.
   /// Ordinate per orario, poi per nome del farmaco.
@@ -165,8 +168,8 @@ class CareRepository extends ChangeNotifier {
     final result = <ScheduledDose>[];
     final seen = <String>{};
 
-    for (final med in _medications.where((m) => m.active)) {
-      for (final t in med.times.toSet()) {
+    for (final med in _medications) {
+      for (final t in med.timesOn(day).toSet()) {
         final at = DateTime(day.year, day.month, day.day, t.hour, t.minute);
         final key = _slotKey(med.id, at);
         if (!seen.add(key)) continue;

@@ -9,6 +9,7 @@ library;
 import 'package:intl/intl.dart';
 
 import '../engine/pattern_analyzer.dart' show FactorAssociation;
+import '../engine/therapy_timeline.dart' show DoseCounts;
 import '../model/adherence.dart';
 import '../model/care.dart' show DoseStatus;
 import 'intl_format.dart';
@@ -80,6 +81,39 @@ class ReportStringsUk extends ReportStrings {
       'Епізоди, коли протягом 24 годин до того дозу не прийнято або '
       'прийнято із запізненням: $count. Це спостереження, яке варто '
       'показати лікарю, а не пояснення.';
+
+  @override
+  String get timelineHeading => 'Епізоди та записані дози ліків';
+  @override
+  String timelineMissedLine({required bool weekly}) => weekly
+      ? 'Дози, не прийняті або прийняті із запізненням, за тиждень'
+      : 'Дози, не прийняті або прийняті із запізненням, за день';
+  @override
+  String get timelineOpenDoses => 'Дози без позначки: невідомо, чи їх прийнято';
+  @override
+  String get timelineNote =>
+      'Графік показує поруч епізоди та записані дози. Це спостереження, яке варто показати лікарю: воно не пояснює напади і не передбачає їх.';
+  @override
+  String get timelineNoDoses =>
+      'За цей період немає запланованих чи записаних доз. Якщо додати ліки з годинами прийому, тут зʼявляться й дози.';
+  @override
+  String timelineSummary(
+          String from, String to, int seizures, int auras, DoseCounts doses) =>
+      'Від $from до $to. Напади: $seizures. Аури: $auras. Дози прийнято: ${doses.taken}. Із запізненням: ${doses.late}. Не прийнято: ${doses.skipped}. Без позначки: ${doses.open}.';
+  @override
+  String get episodeDosesHeading =>
+      'Що записано про дози за 24 години, які передували кожному епізоду';
+  @override
+  String episodeDoses(String when, String kind, DoseCounts doses) => doses
+              .total ==
+          0
+      ? '$when, $kind. Немає запланованих чи записаних доз.'
+      : '$when, $kind. Прийнято: ${doses.taken}. Із запізненням: ${doses.late}. Не прийнято: ${doses.skipped}. Без позначки: ${doses.open}.';
+  @override
+  String get showAllEpisodes => 'Показати всі епізоди';
+  @override
+  String episodesMissingForCharts(int count) =>
+      'Скільки ще епізодів потрібно, щоб побачити інші графіки: $count.';
 
   @override
   String interval(Duration d) {
