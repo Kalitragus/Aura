@@ -108,6 +108,15 @@ class NarrativeStringsEs extends NarrativeStrings {
   }
 
   @override
+  String seizureDuration(SeizureDuration d) => switch (d) {
+        SeizureDuration.under30s => 'La crisis duró menos de 30 segundos.',
+        SeizureDuration.from30sTo2m =>
+          'La crisis duró entre 30 segundos y 2 minutos.',
+        SeizureDuration.from2To5m => 'La crisis duró entre 2 y 5 minutos.',
+        SeizureDuration.over5m => 'La crisis duró más de 5 minutos.',
+      };
+
+  @override
   String after(List<String> clauses) => 'Después, ${joinList(clauses)}.';
 
   @override

@@ -246,3 +246,14 @@ scelte, **senza modello**, con modelli di frase. È in Dart puro e deterministic
 - Revisione MedGemma (en/uk/ar) su 1.331 testi: 650 OK, 343 segnalazioni, 338 senza risposta leggibile. Di 343 segnalazioni, 247 riproponevano la stessa frase o l'italiano; le altre 96 sono state lette una per una. Una sola fondata: in inglese «Do not hold back their movements» è diventata «Do not restrain their movements».
 - Ritraduzione in italiano con TranslateGemma di primo soccorso, SOS e report (ar, uk, fr, es; 620 testi): nessuna istruzione di sicurezza rovesciata. Le differenze sospette sono state confrontate col testo originale: erano errori del modello, tranne «Orari» dei farmaci in arabo, ora «أوقات الجرعات» (orari delle dosi) invece di «المواعيد» (anche «appuntamenti»).
 - PDF: in arabo colonne e titolo partono da destra; le note in arabo dentro gli altri report usano il font arabo come base (come ripiego le lettere uscivano staccate); in inglese la data ha il mese in lettere (`4 Dec 2026`), perché 12/4/2026 è ambiguo.
+
+## 12. Nuovo aspetto: «Tre domande, poi riposa» (2026-12-24)
+
+- Direzione A scelta dal proprietario, con le figure della B come risposte per il corpo. Critica e tavole in `.impeccable/critique/`.
+- Un tocco registra l'orario e l'app dice subito che è già salvato. Seguono poche domande essenziali (crisi: sensi, corpo, coscienza, durata; aura: tipo, durata, confusione), poi la pausa «Per ora basta così». Il resto è facoltativo e si riprende dal Diario.
+- «Basta così» è in ogni domanda. L'ora si corregge con 5/15/30 minuti fa, un'ora fa o giorno e ora.
+- **Durata della crisi**: quattro fasce (`SeizureDuration`), mostrate in riepilogo, racconto, report e PDF. Il cronometro del testimone prevale sulla stima. La durata non entra nel classificatore ILAE. L'aura aveva già le sue fasce.
+- La proposta ILAE compare solo dopo le domande facoltative o riaprendo dal Diario; testo e disclaimer invariati.
+- Figure vettoriali nel codice (`lib/ui/widgets/pictogram.dart`), con i colori del tema. MedGemma, senza testo accanto, non ne riconosce alcune (scatto, irrigidito poi scosse, sensi, dosi): la figura non sostituisce mai il testo.
+- SOS è nella barra in alto. I pulsanti usano il Noto Sans incluso, non più Roboto dalla rete.
+- Verifiche: `flutter analyze` pulito, 272 test (anche 360×640 con testo a 1,8 in sei lingue), foto dal browser in chiaro, scuro, testo al 160% e arabo. Non ancora provato su un telefono Android.

@@ -32,7 +32,7 @@ class WitnessScreen extends StatefulWidget {
 
 class _WitnessScreenState extends State<WitnessScreen> {
   /// Bozza salvata all'apertura; il suo `startedAt` è l'inizio cronometrato.
-  late SeizureEvent _event;
+  late final SeizureEvent _event;
   late final Timer _ticker;
   Duration _elapsed = Duration.zero;
   bool _stopped = false;
@@ -74,25 +74,10 @@ class _WitnessScreenState extends State<WitnessScreen> {
   bool get _overThreshold => _elapsed >= WitnessScreen.callThreshold;
 
   /// Il cronometro è partito tardi: sposta l'inizio indietro di 30 secondi.
-  /// `startedAt` è immutabile: si sostituisce la bozza (stesso id) e si salva.
   void _startedEarlier() {
-    final e = _event;
-    final moved = SeizureEvent(
-      id: e.id,
-      kind: e.kind,
-      startedAt: e.startedAt.subtract(const Duration(seconds: 30)),
-      status: e.status,
-      descriptorKeys: e.descriptorKeys,
-      endedAt: e.endedAt,
-      note: e.note,
-      reporter: e.reporter,
-      contextKeys: e.contextKeys,
-    );
-    eventRepository.update(moved);
-    setState(() {
-      _event = moved;
-      _elapsed = DateTime.now().difference(moved.startedAt);
-    });
+    eventRepository.moveStart(
+        _event, _event.startedAt.subtract(const Duration(seconds: 30)));
+    setState(() => _elapsed = DateTime.now().difference(_event.startedAt));
   }
 
   /// [failure] è la frase intera da mostrare se il telefono non si apre.

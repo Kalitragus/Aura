@@ -1030,6 +1030,90 @@ abstract class AppLocalizations {
   /// **'Non ricordo / salta'**
   String get captureSkip;
 
+  /// Conferma mostrata subito dopo il tocco: la crisi o l'aura (femminile) è registrata a quell'ora.
+  ///
+  /// In it, this message translates to:
+  /// **'Registrata alle {time}'**
+  String captureRegisteredAt(String time);
+
+  /// Sotto la conferma: rassicura che non serve fare altro.
+  ///
+  /// In it, this message translates to:
+  /// **'È già salvata. Puoi chiudere quando vuoi.'**
+  String get captureAlreadySaved;
+
+  /// Pulsante per correggere l'ora dell'evento se la registrazione è avvenuta dopo.
+  ///
+  /// In it, this message translates to:
+  /// **'È successo prima? Cambia ora'**
+  String get captureChangeTime;
+
+  /// Pulsante che apre le poche domande essenziali.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Rispondi a 1 domanda} other{Rispondi a {count} domande}}'**
+  String captureAnswerQuestions(int count);
+
+  /// Pulsante sempre visibile: chiude il flusso, tutto resta salvato.
+  ///
+  /// In it, this message translates to:
+  /// **'Basta così'**
+  String get captureEnoughNow;
+
+  /// Titolo della pausa dopo le domande essenziali.
+  ///
+  /// In it, this message translates to:
+  /// **'Per ora basta così'**
+  String get capturePauseTitle;
+
+  /// Testo della pausa dopo le domande essenziali.
+  ///
+  /// In it, this message translates to:
+  /// **'È tutto salvato. Puoi riposare e aggiungere il resto più tardi.'**
+  String get capturePauseBody;
+
+  /// Pulsante per proseguire con le domande facoltative.
+  ///
+  /// In it, this message translates to:
+  /// **'Continua con altre domande'**
+  String get captureMoreQuestions;
+
+  /// Pulsante che mostra le altre risposte possibili alla stessa domanda.
+  ///
+  /// In it, this message translates to:
+  /// **'Altre risposte'**
+  String get captureMoreAnswers;
+
+  /// Titolo del pannello per correggere l'ora dell'evento.
+  ///
+  /// In it, this message translates to:
+  /// **'Quando è successo?'**
+  String get captureWhenTitle;
+
+  /// Scelta rapida dell'ora: 5, 15 o 30 minuti fa.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 minuto fa} other{{count} minuti fa}}'**
+  String captureMinutesAgo(int count);
+
+  /// Scelta rapida dell'ora: un'ora fa.
+  ///
+  /// In it, this message translates to:
+  /// **'Un\'ora fa'**
+  String get captureHourAgo;
+
+  /// Apre calendario e orologio per scegliere un momento preciso.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli giorno e ora'**
+  String get captureChooseDateTime;
+
+  /// Messaggio breve dopo il salvataggio.
+  ///
+  /// In it, this message translates to:
+  /// **'Registrazione salvata'**
+  String get captureSavedMessage;
+
   /// Etichetta del campo di testo libero per chi ha avuto l'evento.
   ///
   /// In it, this message translates to:

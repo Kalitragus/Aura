@@ -80,6 +80,11 @@ void main() {
         startedAt: DateTime(2026, 12, 5, 21),
         status: EventStatus.completed,
       ),
+      SeizureEvent(
+        id: '3',
+        startedAt: DateTime(2026, 12, 6, 9),
+        durationBand: SeizureDuration.from2To5m,
+      ),
     ];
     final bytes = await buildReportPdf(
       events,

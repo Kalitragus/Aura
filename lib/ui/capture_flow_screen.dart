@@ -8,12 +8,16 @@ import '../data/event_repository.dart';
 import '../engine/event_narrator.dart';
 import '../engine/seizure_classifier.dart';
 import '../engine/text_matcher.dart';
+import '../i18n/intl_format.dart';
 import '../model/descriptor.dart';
 import '../model/seizure_event.dart';
 import 'dialogs.dart';
 import 'l10n.dart';
 import 'widgets/big_choice_chip.dart';
+import 'widgets/event_time_sheet.dart';
 import 'widgets/info_banner.dart';
+import 'widgets/pictogram.dart';
+import 'widgets/sos_button.dart';
 
 /// Tipo di passo del flusso guidato.
 enum _StepKind {
@@ -25,6 +29,9 @@ enum _StepKind {
 
   /// Fattori di contesto ("Cosa c'era prima?").
   context,
+
+  /// Durata della crisi, a fasce ([SeizureDuration]).
+  duration,
 }
 
 /// Identifica un passo del flusso: titolo e domande vengono dall'ARB.
@@ -40,6 +47,7 @@ enum _StepId {
   awareness,
   after,
   auraDuration,
+  seizureDuration,
   confusion,
 }
 
@@ -65,7 +73,9 @@ class _Step {
         _StepId.body => l.captureStepBodyTitle,
         _StepId.awareness => l.captureStepAwarenessTitle,
         _StepId.after => l.captureStepAfterTitle,
-        _StepId.auraDuration => l.captureStepAuraDurationTitle,
+        _StepId.auraDuration ||
+        _StepId.seizureDuration =>
+          l.captureStepAuraDurationTitle,
         _StepId.confusion => l.captureStepConfusionTitle,
       };
 
@@ -97,7 +107,9 @@ class _Step {
             ? l.captureStepAwarenessWitnessQuestion
             : l.captureStepAwarenessQuestion,
         _StepId.after => l.captureStepAfterQuestion,
-        _StepId.auraDuration => l.captureStepAuraDurationQuestion,
+        _StepId.auraDuration ||
+        _StepId.seizureDuration =>
+          l.captureStepAuraDurationQuestion,
         _StepId.confusion => witness
             ? l.captureStepConfusionWitnessQuestion
             : l.captureStepConfusionQuestion,
@@ -124,21 +136,33 @@ const _auraDuration =
 const _confusion =
     _Step(_StepId.confusion, _StepKind.descriptors, family: 'Confusione');
 
-/// Chi ha avuto la crisi parte dai ricordi "di prima"; il testimone parte da
-/// ciò che ha visto (corpo, presenza, dopo) e lascia per ultimo ciò che può
-/// sapere solo per sentito dire.
-const _seizureSelf = [
-  _freeText, _mood, _meds, _context, _senses, _body, _awareness, _after, //
-];
-const _seizureWitness = [
-  _freeText, _body, _awareness, _after, _senses, _mood, _meds, _context, //
-];
-const _auraSelf = [
-  _freeText, _mood, _meds, _context, _auraType, _auraDuration, _confusion, //
-];
-const _auraWitness = [
-  _freeText, _auraType, _auraDuration, _confusion, _mood, _meds, _context, //
-];
+const _seizureDuration = _Step(_StepId.seizureDuration, _StepKind.duration);
+
+/// Domande essenziali: ciò che rischia di svanire dalla memoria. Dopo queste
+/// c'è la pausa ("Per ora basta così") e tutto il resto è facoltativo.
+/// Il testimone parte da ciò che ha visto.
+const _seizureSelfCore = [_senses, _body, _awareness, _seizureDuration];
+const _seizureWitnessCore = [_body, _awareness, _seizureDuration, _after];
+const _auraCore = [_auraType, _auraDuration, _confusion];
+
+/// Domande di dopo, anche ore più tardi: scrivere viene per ultimo.
+const _seizureSelfLater = [_after, _mood, _meds, _context, _freeText];
+const _seizureWitnessLater = [_senses, _mood, _meds, _context, _freeText];
+const _auraLater = [_mood, _meds, _context, _freeText];
+
+/// Una pagina del flusso.
+enum _PageKind { recorded, question, pause, review }
+
+class _Page {
+  const _Page(this.kind, {this.step, this.number = 0, this.total = 0});
+
+  final _PageKind kind;
+  final _Step? step;
+
+  /// "Domanda [number] di [total]", contate dentro il proprio gruppo.
+  final int number;
+  final int total;
+}
 
 const _singleChoiceFamilies = {
   'Farmaci',
@@ -152,6 +176,7 @@ class CaptureFlowScreen extends StatefulWidget {
     super.key,
     required this.event,
     this.startAtReview = false,
+    this.justCaptured = false,
   });
 
   final SeizureEvent event;
@@ -159,6 +184,10 @@ class CaptureFlowScreen extends StatefulWidget {
   /// Se true si apre direttamente sulla pagina finale (proposta), saltando le
   /// domande. Usato per riaprire un evento già completato.
   final bool startAtReview;
+
+  /// Se true la prima pagina conferma l'orario appena registrato. Una bozza
+  /// riaperta parte invece dalla prima domanda senza risposta.
+  final bool justCaptured;
 
   @override
   State<CaptureFlowScreen> createState() => _CaptureFlowScreenState();
@@ -176,26 +205,63 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
   bool get _witness => _event.reporter == Reporter.witness;
   bool get _isAura => _event.kind == EventKind.aura;
 
-  List<_Step> get _steps {
-    final base = switch ((_isAura, _witness)) {
-      (false, false) => _seizureSelf,
-      (false, true) => _seizureWitness,
-      (true, false) => _auraSelf,
-      (true, true) => _auraWitness,
-    };
-    final steps = <_Step>[];
-    for (final step in base) {
-      steps.add(step);
-      if (step.family == 'Farmaci' && _hasMissedMedication) {
-        steps.add(_missedDoses);
-      }
-    }
-    return steps;
+  /// Le domande essenziali. La durata non si chiede se è già cronometrata.
+  List<_Step> get _core => [
+        for (final step in switch ((_isAura, _witness)) {
+          (true, _) => _auraCore,
+          (false, false) => _seizureSelfCore,
+          (false, true) => _seizureWitnessCore,
+        })
+          if (step.kind != _StepKind.duration || _event.duration == null) step,
+      ];
+
+  List<_Step> get _later => [
+        for (final step in switch ((_isAura, _witness)) {
+          (true, _) => _auraLater,
+          (false, false) => _seizureSelfLater,
+          (false, true) => _seizureWitnessLater,
+        }) ...[
+          step,
+          if (step.family == 'Farmaci' && _hasMissedMedication) _missedDoses,
+        ],
+      ];
+
+  List<_Page> get _pages {
+    Iterable<_Page> questions(List<_Step> steps) => [
+          for (final (i, step) in steps.indexed)
+            _Page(_PageKind.question,
+                step: step, number: i + 1, total: steps.length),
+        ];
+    return [
+      if (widget.justCaptured) const _Page(_PageKind.recorded),
+      ...questions(_core),
+      const _Page(_PageKind.pause),
+      ...questions(_later),
+      const _Page(_PageKind.review),
+    ];
   }
 
-  late int _step = widget.startAtReview ? _steps.length : 0;
+  late int _index = _initialIndex();
 
-  bool get _isReview => _step >= _steps.length;
+  int _initialIndex() {
+    final pages = _pages;
+    if (widget.startAtReview) return pages.length - 1;
+    if (widget.justCaptured) return 0;
+    final open = pages.indexWhere(
+        (p) => p.kind == _PageKind.question && !_isAnswered(p.step!));
+    return open == -1 ? pages.length - 1 : open;
+  }
+
+  bool _isAnswered(_Step step) => switch (step.kind) {
+        _StepKind.freeText => (_event.note ?? '').trim().isNotEmpty,
+        _StepKind.context => _event.contextKeys.isNotEmpty,
+        _StepKind.duration => _event.durationBand != null,
+        _StepKind.descriptors => _event.descriptorKeys
+            .any((k) => descriptorByKey[k]?.family == step.family),
+      };
+
+  /// Domande in cui la persona ha chiesto di vedere tutte le risposte.
+  final Set<_StepId> _expanded = {};
 
   bool get _hasMissedMedication =>
       _event.descriptorKeys.any(_isMissedMedicationKey);
@@ -265,22 +331,37 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
 
   // Ogni passo salva la bozza: se la persona chiude l'app a metà, quello
   // che ha già indicato resta (cifrato) nel diario.
-  void _next() {
+  void _next() => _goTo(_index + 1);
+
+  void _back() => _goTo(_index - 1);
+
+  void _goTo(int index) {
     FocusScope.of(context).unfocus();
-    setState(() => _step++);
+    setState(() => _index = index);
     eventRepository.update(_event);
   }
 
-  void _back() {
-    FocusScope.of(context).unfocus();
-    setState(() => _step--);
-    eventRepository.update(_event);
-  }
+  /// "Basta così": tutto resta salvato fra le registrazioni da completare.
+  void _enough() => _close();
 
   void _save() {
     _event.status = EventStatus.completed;
+    _close();
+  }
+
+  void _close() {
+    _noteSave?.cancel();
     eventRepository.update(_event);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(content: Text(context.l10n.captureSavedMessage)),
+    );
     Navigator.of(context).popUntil((r) => r.isFirst);
+  }
+
+  Future<void> _changeTime() async {
+    final picked = await showEventTimeSheet(context, _event.startedAt);
+    if (picked == null || !mounted) return;
+    setState(() => eventRepository.moveStart(_event, picked));
   }
 
   Future<void> _delete() async {
@@ -295,117 +376,261 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final steps = _steps;
-    final progress = (_step / steps.length).clamp(0.0, 1.0);
-    final l10n = context.l10n;
-    final title = _isReview
-        ? (_isAura ? l10n.captureAuraReviewTitle : l10n.captureReviewTitle)
-        : steps[_step].title(l10n);
+    final pages = _pages;
+    final page = pages[_index];
     // Il tasto indietro di sistema torna alla domanda precedente invece di
     // chiudere tutto il flusso. Un evento riaperto sul riepilogo si chiude.
-    final canPop = _step == 0 || (widget.startAtReview && _isReview);
+    final canPop =
+        _index == 0 || (widget.startAtReview && page.kind == _PageKind.review);
     return PopScope(
       canPop: canPop,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && _step > 0) _back();
+        if (!didPop && _index > 0) _back();
       },
-      child: _buildScaffold(context, steps, progress, title),
+      child: Scaffold(
+        appBar: AppBar(
+          // Con il testo molto grande si stringe invece di essere tagliato.
+          title: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(_titleOf(page)),
+          ),
+          actions: const [SosButton()],
+          bottom: page.kind != _PageKind.question
+              ? null
+              : PreferredSize(
+                  preferredSize: const Size.fromHeight(6),
+                  // Il numero della domanda è già scritto nel titolo.
+                  child: ExcludeSemantics(
+                    child: LinearProgressIndicator(
+                      value: page.number / page.total,
+                      minHeight: 6,
+                    ),
+                  ),
+                ),
+        ),
+        body: SafeArea(
+          child: switch (page.kind) {
+            _PageKind.recorded => _buildRecorded(context),
+            _PageKind.question =>
+              _buildStep(context, page, isLast: _index == pages.length - 2),
+            _PageKind.pause => _buildPause(context),
+            _PageKind.review =>
+              _isAura ? _buildAuraReview(context) : _buildReview(context),
+          },
+        ),
+      ),
     );
   }
 
-  Widget _buildScaffold(
-    BuildContext context,
-    List<_Step> steps,
-    double progress,
-    String title,
-  ) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(title),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(6),
-          child: Semantics(
-            label: _isReview
-                ? context.l10n.captureFinalSummarySemantic
-                : context.l10n.captureProgress(_step + 1, steps.length),
-            child: LinearProgressIndicator(
-              value: _isReview ? 1 : progress,
-              minHeight: 6,
-            ),
-          ),
+  String _titleOf(_Page page) {
+    final l10n = context.l10n;
+    return switch (page.kind) {
+      _PageKind.question => l10n.captureProgress(page.number, page.total),
+      _PageKind.review =>
+        _isAura ? l10n.captureAuraReviewTitle : l10n.captureReviewTitle,
+      // Queste due pagine hanno già il loro titolo grande.
+      _PageKind.recorded || _PageKind.pause => '',
+    };
+  }
+
+  // ------------------------------------------------------- conferma e pausa
+
+  Widget _buildRecorded(BuildContext context) {
+    final l10n = context.l10n;
+    final locale = localeTagOf(context);
+    final start = _event.startedAt;
+    final now = DateTime.now();
+    final today = DateUtils.isSameDay(start, now);
+    return _MessagePage(
+      figure: Icon(
+        Icons.check_circle,
+        size: 96,
+        color: Theme.of(context).colorScheme.primary,
+      ),
+      title: l10n.captureRegisteredAt(formatTime(start, locale)),
+      body: today
+          ? l10n.captureAlreadySaved
+          : '${formatDate(start, locale)}\n${l10n.captureAlreadySaved}',
+      extra: TextButton.icon(
+        onPressed: _changeTime,
+        icon: const Icon(Icons.history),
+        label: Text(l10n.captureChangeTime, textAlign: TextAlign.center),
+      ),
+      actions: [
+        FilledButton(
+          onPressed: _next,
+          child: Text(l10n.captureAnswerQuestions(_core.length),
+              textAlign: TextAlign.center),
         ),
-      ),
-      body: SafeArea(
-        child: _isReview
-            ? (_isAura ? _buildAuraReview(context) : _buildReview(context))
-            : _buildStep(context, steps[_step], steps.length),
-      ),
+        OutlinedButton(
+          onPressed: _enough,
+          child: Text(l10n.captureEnoughNow),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPause(BuildContext context) {
+    final l10n = context.l10n;
+    return _MessagePage(
+      figure: const PictogramView(Pictogram.rest, size: 136),
+      title: l10n.capturePauseTitle,
+      body: l10n.capturePauseBody,
+      actions: [
+        FilledButton(
+          onPressed: _enough,
+          child: Text(l10n.captureEnoughNow),
+        ),
+        OutlinedButton(
+          onPressed: _next,
+          child: Text(l10n.captureMoreQuestions, textAlign: TextAlign.center),
+        ),
+      ],
     );
   }
 
   // ------------------------------------------------------------------ passi
 
-  Widget _buildStep(BuildContext context, _Step step, int total) {
+  Widget _buildStep(BuildContext context, _Page page, {required bool isLast}) {
     final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final step = page.step!;
     final content = switch (step.kind) {
       _StepKind.freeText => _buildFreeText(context),
-      _StepKind.descriptors => _buildDescriptorChoices(step),
+      _StepKind.descriptors => step.family == 'Corpo'
+          ? _buildBodyChoices(step)
+          : _buildDescriptorChoices(step),
       _StepKind.context => _buildContextChoices(),
+      _StepKind.duration => _buildDurationChoices(),
     };
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: ListView(
-              children: [
-                if (step.kind == _StepKind.descriptors)
-                  _StepIllustration(family: step.family),
-                if (step.kind == _StepKind.descriptors)
-                  const SizedBox(height: 12),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    step.question(context.l10n, witness: _witness),
-                    style: theme.textTheme.headlineSmall,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(_helperTextFor(step), style: theme.textTheme.bodyLarge),
-                const SizedBox(height: 20),
-                content,
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          _StepButtons(
-            canGoBack: _step > 0,
-            isLast: _step == total - 1,
-            lastLabel: _isAura
-                ? context.l10n.captureSeeSummary
-                : context.l10n.captureSeeProposal,
-            onBack: _back,
-            onSkip: _next,
-            onNext: _next,
-          ),
-        ],
+    // Con il testo molto grande lo spazio serve alle risposte.
+    final largeText = MediaQuery.textScalerOf(context).scale(1) >= 1.4;
+    final figure = largeText ? null : _pictogramFor(step);
+    final question = Semantics(
+      header: true,
+      child: Text(
+        step.question(l10n, witness: _witness),
+        style: theme.textTheme.headlineSmall
+            ?.copyWith(fontWeight: FontWeight.w700),
       ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: ListView(
+            // Ogni domanda riparte dall'alto.
+            key: ValueKey(step.id),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 20, 16),
+            children: [
+              if (figure == null)
+                question
+              else
+                Row(
+                  children: [
+                    Expanded(child: question),
+                    const SizedBox(width: 12),
+                    PictogramView(figure, size: 72),
+                  ],
+                ),
+              const SizedBox(height: 8),
+              if (_helperTextFor(step) case final helper when helper.isNotEmpty)
+                Text(helper, style: theme.textTheme.bodyLarge),
+              const SizedBox(height: 16),
+              content,
+            ],
+          ),
+        ),
+        _StepButtons(
+          enoughLabel: l10n.captureEnoughNow,
+          // Un solo pulsante per proseguire: senza risposta dice già
+          // "Non ricordo / salta", così non c'è da scegliere quale toccare.
+          nextLabel: isLast
+              ? (_isAura ? l10n.captureSeeSummary : l10n.captureSeeProposal)
+              : _isAnswered(step)
+                  ? l10n.captureNext
+                  : l10n.captureSkip,
+          onEnough: _enough,
+          onNext: _next,
+        ),
+      ],
     );
   }
 
+  Widget _buildDurationChoices() => _ChoiceColumn(
+        children: [
+          for (final d in SeizureDuration.values)
+            BigChoiceChip(
+              label: context.domain.seizureDurationLabel(d),
+              selected: _event.durationBand == d,
+              onTap: () => setState(() =>
+                  _event.durationBand = _event.durationBand == d ? null : d),
+            ),
+        ],
+      );
+
+  /// Le risposte sul corpo si riconoscono dalla figura; il testo resta sempre.
+  Widget _buildBodyChoices(_Step step) {
+    final tiles = [
+      for (final d in _descriptorsFor(step.family))
+        PictogramChoice(
+          pictogram: Pictogram.forBodyAnswer(d.key) ?? Pictogram.body,
+          label: _label(d.key),
+          selected: _event.descriptorKeys.contains(d.key),
+          onTap: () => _toggle(d.key),
+        ),
+    ];
+    // Due colonne quando le parole ci stanno, altrimenti una.
+    return LayoutBuilder(builder: (context, constraints) {
+      final wide =
+          constraints.maxWidth / MediaQuery.textScalerOf(context).scale(1);
+      if (wide < 250) return _ChoiceColumn(children: tiles);
+      return Column(
+        children: [
+          for (var i = 0; i < tiles.length; i += 2)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: tiles[i]),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: i + 1 < tiles.length
+                          ? tiles[i + 1]
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+    });
+  }
+
   Widget _buildDescriptorChoices(_Step step) {
-    return Wrap(
-      spacing: 10,
-      runSpacing: 10,
+    final all = _descriptorsFor(step.family);
+    // Fino a sei risposte si vedono tutte; di più, quattro alla volta. Quelle
+    // già scelte non si nascondono mai.
+    final collapsed = all.length > 6 && !_expanded.contains(step.id);
+    return _ChoiceColumn(
       children: [
-        for (final d in _descriptorsFor(step.family))
-          BigChoiceChip(
-            label: _label(d.key),
-            selected: _event.descriptorKeys.contains(d.key),
-            onTap: () => _singleChoiceFamilies.contains(step.family)
-                ? _selectOnlyInFamily(d)
-                : _toggle(d.key),
+        for (final (i, d) in all.indexed)
+          if (!collapsed || i < 4 || _event.descriptorKeys.contains(d.key))
+            BigChoiceChip(
+              label: _label(d.key),
+              selected: _event.descriptorKeys.contains(d.key),
+              onTap: () => _singleChoiceFamilies.contains(step.family)
+                  ? _selectOnlyInFamily(d)
+                  : _toggle(d.key),
+            ),
+        if (collapsed)
+          OutlinedButton.icon(
+            onPressed: () => setState(() => _expanded.add(step.id)),
+            icon: const Icon(Icons.expand_more),
+            label: Text(context.l10n.captureMoreAnswers),
           ),
       ],
     );
@@ -453,7 +678,9 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
     // Le famiglie che il flusso di questo evento non chiede (es. "Corpo" per
     // un'aura) non vengono suggerite: finirebbero in dati non mostrati. Il
     // filtro va al matcher, così il limite di risultati vale dopo il filtro.
-    final allowedFamilies = {for (final s in _steps) s.family};
+    final allowedFamilies = {
+      for (final s in [..._core, ..._later]) s.family,
+    };
     final suggestions = text.trim().isEmpty
         ? const <MatchSuggestion>[]
         : _matcher.match(text, families: allowedFamilies);
@@ -681,6 +908,11 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
               : l10n.captureNarrativeCopy),
         ),
       ),
+      if (_event.durationBand case final band? when duration == null) ...[
+        const SizedBox(height: 24),
+        _reviewLine(context, l10n.reportFieldDuration,
+            context.domain.seizureDurationLabel(band)),
+      ],
       if (_witness || duration != null) ...[
         const SizedBox(height: 24),
         if (_witness)
@@ -735,9 +967,18 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
     final error = Theme.of(context).colorScheme.error;
     return [
       OutlinedButton.icon(
-        onPressed: _back,
+        // Dalla prima domanda: da lì si rivedono tutte.
+        onPressed: () =>
+            _goTo(_pages.indexWhere((p) => p.kind == _PageKind.question)),
         icon: const Icon(Icons.edit),
         label: Text(context.l10n.captureBackToEdit),
+      ),
+      const SizedBox(height: 12),
+      OutlinedButton.icon(
+        onPressed: _changeTime,
+        icon: const Icon(Icons.history),
+        label:
+            Text(context.l10n.captureChangeTime, textAlign: TextAlign.center),
       ),
       const SizedBox(height: 12),
       FilledButton.icon(
@@ -802,7 +1043,6 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
       if (descriptor.family == 'Farmaci' && !_hasMissedMedication) {
         _event.descriptorKeys.removeAll(missedDoseKeys);
       }
-      if (_step > _steps.length) _step = _steps.length;
     });
   }
 
@@ -815,10 +1055,14 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
             : l10n.captureHelperFreeText;
       case _StepKind.context:
         return l10n.captureHelperContext;
+      case _StepKind.duration:
+        // Una risposta sola: "tocca tutto ciò che riconosci" non vale qui.
+        return '';
       case _StepKind.descriptors:
         break;
     }
     // Le famiglie sono chiavi italiane stabili, non testo mostrato.
+    if (step.family == 'Durata aura') return '';
     if (step.family == 'Farmaci') return l10n.captureHelperMeds;
     if (step.family == 'Dosi saltate') return l10n.captureHelperMissedDoses;
     if (_witness) {
@@ -846,56 +1090,134 @@ String formatDuration(AppLocalizations l, Duration d) {
   return l.captureDurationMinutesSeconds(m, s);
 }
 
+/// Barra in fondo a ogni domanda: uscire o proseguire, sempre negli stessi
+/// posti. Per tornare indietro c'è la freccia in alto.
 class _StepButtons extends StatelessWidget {
   const _StepButtons({
-    required this.canGoBack,
-    required this.isLast,
-    required this.lastLabel,
-    required this.onBack,
-    required this.onSkip,
+    required this.enoughLabel,
+    required this.nextLabel,
+    required this.onEnough,
     required this.onNext,
   });
 
-  final bool canGoBack;
-  final bool isLast;
-  final String lastLabel;
-  final VoidCallback onBack;
-  final VoidCallback onSkip;
+  final String enoughLabel;
+  final String nextLabel;
+  final VoidCallback onEnough;
   final VoidCallback onNext;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        FilledButton(
-          onPressed: onNext,
-          child: Text(isLast ? lastLabel : l10n.captureNext),
-        ),
-        const SizedBox(height: 8),
-        Row(
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 16),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (canGoBack) ...[
-              Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: onBack,
-                  icon: const Icon(Icons.arrow_back),
-                  label: Text(l10n.captureBack),
-                ),
-              ),
-              const SizedBox(width: 12),
-            ],
             Expanded(
+              flex: 2,
               child: OutlinedButton(
-                onPressed: onSkip,
-                child: Text(
-                  l10n.captureSkip,
-                  textAlign: TextAlign.center,
-                ),
+                style: _compact,
+                onPressed: onEnough,
+                child: Text(enoughLabel, textAlign: TextAlign.center),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              flex: 3,
+              child: FilledButton(
+                style: _compact,
+                onPressed: onNext,
+                child: Text(nextLabel, textAlign: TextAlign.center),
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  static const _compact = ButtonStyle(
+    padding: WidgetStatePropertyAll(
+        EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
+  );
+}
+
+/// Risposte una sotto l'altra, tutte larghe uguali.
+class _ChoiceColumn extends StatelessWidget {
+  const _ChoiceColumn({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final child in children)
+            Padding(padding: const EdgeInsets.only(bottom: 10), child: child),
+        ],
+      );
+}
+
+/// Pagina con un solo messaggio (orario registrato, pausa) e due pulsanti.
+class _MessagePage extends StatelessWidget {
+  const _MessagePage({
+    required this.figure,
+    required this.title,
+    required this.body,
+    required this.actions,
+    this.extra,
+  });
+
+  final Widget figure;
+  final String title;
+  final String body;
+  final Widget? extra;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              child: Column(
+                children: [
+                  ExcludeSemantics(child: figure),
+                  const SizedBox(height: 20),
+                  Semantics(
+                    header: true,
+                    liveRegion: true,
+                    child: Text(
+                      title,
+                      textAlign: TextAlign.center,
+                      style: text.headlineMedium
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(body,
+                      textAlign: TextAlign.center, style: text.titleLarge),
+                  if (extra != null) ...[const SizedBox(height: 20), extra!],
+                ],
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, a) in actions.indexed) ...[
+                if (i > 0) const SizedBox(height: 12),
+                a,
+              ],
+            ],
+          ),
         ),
       ],
     );
@@ -944,41 +1266,16 @@ class _Bullet extends StatelessWidget {
       );
 }
 
-class _StepIllustration extends StatelessWidget {
-  const _StepIllustration({required this.family});
-
-  final String family;
-
-  @override
-  Widget build(BuildContext context) {
-    final asset = _illustrationForFamily(family);
-    if (asset == null) return const SizedBox.shrink();
-    // Decorativa: la domanda è già nel testo.
-    return ExcludeSemantics(
-      child: SizedBox(
-        height: 104,
-        child: Center(
-          child: Image.asset(
-            asset,
-            height: 104,
-            fit: BoxFit.contain,
-            filterQuality: FilterQuality.medium,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-String? _illustrationForFamily(String family) => switch (family) {
-      "Stato d'animo" => 'assets/illustrations/mood.png',
-      'Farmaci' => 'assets/illustrations/medication.png',
-      'Dosi saltate' => 'assets/illustrations/missed_dose.png',
-      'Sensi / preavviso' => 'assets/illustrations/aura.png',
-      'Durata aura' => 'assets/illustrations/duration.png',
-      'Confusione' => 'assets/illustrations/unknown.png',
-      'Corpo' => 'assets/illustrations/body.png',
-      'Coscienza' => 'assets/illustrations/awareness.png',
-      'Dopo' => 'assets/illustrations/after.png',
-      _ => null,
+/// Figura accanto alla domanda. Per il corpo non c'è: le figure sono le
+/// risposte.
+Pictogram? _pictogramFor(_Step step) => switch (step.id) {
+      _StepId.mood => Pictogram.mood,
+      _StepId.meds => Pictogram.medication,
+      _StepId.missedDoses => Pictogram.missedDoses,
+      _StepId.senses || _StepId.auraType => Pictogram.senses,
+      _StepId.auraDuration || _StepId.seizureDuration => Pictogram.duration,
+      _StepId.confusion => Pictogram.confusion,
+      _StepId.awareness => Pictogram.awareness,
+      _StepId.after => Pictogram.rest,
+      _StepId.body || _StepId.context || _StepId.freeText => null,
     };

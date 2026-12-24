@@ -15,6 +15,7 @@ import '../services/shared_pdf_cleanup.dart';
 import 'capture_flow_screen.dart';
 import 'dialogs.dart';
 import 'l10n.dart';
+import 'widgets/pictogram.dart';
 import 'settings_screen.dart' show effectiveReportLanguage, reportLanguageNames;
 
 /// Elenco cronologico leggibile pensato per il medico: ogni evento con la
@@ -403,6 +404,8 @@ class _ReportItem extends StatelessWidget {
     final timed = event.duration;
     final durationParts = [
       if (timed != null) texts.timedDuration(timed),
+      if (timed == null && event.durationBand != null)
+        domain.seizureDurationLabel(event.durationBand!),
       ..._labelsForFamily(event, 'Durata aura', domain),
     ];
     final note = event.note?.trim() ?? '';
@@ -544,13 +547,7 @@ class _Summary extends StatelessWidget {
       padding: const EdgeInsetsDirectional.all(16),
       child: Column(
         children: [
-          Image.asset(
-            'assets/illustrations/report.png',
-            height: 72,
-            fit: BoxFit.contain,
-            filterQuality: FilterQuality.medium,
-            excludeFromSemantics: true,
-          ),
+          const PictogramView(Pictogram.report, size: 72),
           const SizedBox(height: 8),
           Row(
             children: [

@@ -752,6 +752,77 @@
   "@captureSkip": {
     "description": "Pulsante per saltare una domanda: chi ha avuto una crisi spesso non ricorda."
   },
+  "captureRegisteredAt": "Registrata alle {time}",
+  "@captureRegisteredAt": {
+    "description": "Conferma mostrata subito dopo il tocco: la crisi o l'aura (femminile) è registrata a quell'ora.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "captureAlreadySaved": "È già salvata. Puoi chiudere quando vuoi.",
+  "@captureAlreadySaved": {
+    "description": "Sotto la conferma: rassicura che non serve fare altro."
+  },
+  "captureChangeTime": "È successo prima? Cambia ora",
+  "@captureChangeTime": {
+    "description": "Pulsante per correggere l'ora dell'evento se la registrazione è avvenuta dopo."
+  },
+  "captureAnswerQuestions": "{count, plural, =1{Rispondi a 1 domanda} other{Rispondi a {count} domande}}",
+  "@captureAnswerQuestions": {
+    "description": "Pulsante che apre le poche domande essenziali.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "captureEnoughNow": "Basta così",
+  "@captureEnoughNow": {
+    "description": "Pulsante sempre visibile: chiude il flusso, tutto resta salvato."
+  },
+  "capturePauseTitle": "Per ora basta così",
+  "@capturePauseTitle": {
+    "description": "Titolo della pausa dopo le domande essenziali."
+  },
+  "capturePauseBody": "È tutto salvato. Puoi riposare e aggiungere il resto più tardi.",
+  "@capturePauseBody": {
+    "description": "Testo della pausa dopo le domande essenziali."
+  },
+  "captureMoreQuestions": "Continua con altre domande",
+  "@captureMoreQuestions": {
+    "description": "Pulsante per proseguire con le domande facoltative."
+  },
+  "captureMoreAnswers": "Altre risposte",
+  "@captureMoreAnswers": {
+    "description": "Pulsante che mostra le altre risposte possibili alla stessa domanda."
+  },
+  "captureWhenTitle": "Quando è successo?",
+  "@captureWhenTitle": {
+    "description": "Titolo del pannello per correggere l'ora dell'evento."
+  },
+  "captureMinutesAgo": "{count, plural, =1{1 minuto fa} other{{count} minuti fa}}",
+  "@captureMinutesAgo": {
+    "description": "Scelta rapida dell'ora: 5, 15 o 30 minuti fa.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "captureHourAgo": "Un'ora fa",
+  "@captureHourAgo": {
+    "description": "Scelta rapida dell'ora: un'ora fa."
+  },
+  "captureChooseDateTime": "Scegli giorno e ora",
+  "@captureChooseDateTime": {
+    "description": "Apre calendario e orologio per scegliere un momento preciso."
+  },
+  "captureSavedMessage": "Registrazione salvata",
+  "@captureSavedMessage": {
+    "description": "Messaggio breve dopo il salvataggio."
+  },
   "captureNoteLabel": "Cosa ricordi",
   "@captureNoteLabel": {
     "description": "Etichetta del campo di testo libero per chi ha avuto l'evento."

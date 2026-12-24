@@ -10,6 +10,7 @@ library;
 
 import '../engine/seizure_classifier.dart' show ConfidenceLevel;
 import '../model/ilae.dart';
+import '../model/seizure_event.dart';
 import 'domain_strings.dart';
 
 const Map<String, String> _descriptorLabels = {
@@ -1170,6 +1171,14 @@ class DomainStringsEs extends DomainStrings {
   }
 
   /// Concorda con «nivel de confianza».
+  @override
+  String seizureDurationLabel(SeizureDuration d) => switch (d) {
+        SeizureDuration.under30s => 'Menos de 30 segundos',
+        SeizureDuration.from30sTo2m => '30 segundos - 2 minutos',
+        SeizureDuration.from2To5m => '2-5 minutos',
+        SeizureDuration.over5m => 'Más de 5 minutos',
+      };
+
   @override
   String confidenceLabel(ConfidenceLevel level) => switch (level) {
         ConfidenceLevel.none => 'ninguno',

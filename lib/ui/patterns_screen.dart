@@ -7,6 +7,7 @@ import '../engine/pattern_analyzer.dart';
 import '../services/report_pdf.dart';
 import 'dialogs.dart';
 import 'l10n.dart';
+import 'widgets/sos_button.dart';
 
 /// Scheda **Andamento**: statistiche *descrittive* dei dati dell'utente
 /// (frequenze, fasce orarie, giorni, intervallo mediano, associazioni con
@@ -29,7 +30,10 @@ class _PatternsScreenState extends State<PatternsScreen> {
     final l = context.l10n;
     final locale = intlLocale(localeTagOf(context));
     return Scaffold(
-      appBar: AppBar(title: Text(l.patternsTitle)),
+      appBar: AppBar(
+        title: Text(l.patternsTitle),
+        actions: const [SosButton()],
+      ),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: Listenable.merge([eventRepository, careRepository]),

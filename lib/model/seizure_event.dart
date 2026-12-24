@@ -25,6 +25,11 @@ enum EventStatus {
   completed,
 }
 
+/// Durata della crisi indicata a memoria, a fasce. È contesto per il medico:
+/// non entra mai nel classificatore ILAE. (Per l'aura esiste già la famiglia
+/// di descrittori "Durata aura".)
+enum SeizureDuration { under30s, from30sTo2m, from2To5m, over5m }
+
 class SeizureEvent {
   final String id;
 
@@ -32,10 +37,14 @@ class SeizureEvent {
   final EventKind kind;
 
   /// Timestamp di cattura (auto). È l'unico dato obbligatorio: basta un tap.
-  final DateTime startedAt;
+  /// Si corregge con `EventRepository.moveStart` se l'evento è di prima.
+  DateTime startedAt;
 
   /// Fine, se il testimone ha cronometrato la durata.
   DateTime? endedAt;
+
+  /// Durata stimata a memoria. Null = non indicata.
+  SeizureDuration? durationBand;
 
   EventStatus status;
 
@@ -59,6 +68,7 @@ class SeizureEvent {
     this.status = EventStatus.draft,
     Set<String>? descriptorKeys,
     this.endedAt,
+    this.durationBand,
     this.note,
     this.reporter = Reporter.self,
     Set<String>? contextKeys,
@@ -74,6 +84,7 @@ class SeizureEvent {
         'kind': kind.name,
         'startedAt': startedAt.toIso8601String(),
         'endedAt': endedAt?.toIso8601String(),
+        'durationBand': durationBand?.name,
         'status': status.name,
         'descriptorKeys': descriptorKeys.toList(),
         'note': note,
@@ -90,6 +101,7 @@ class SeizureEvent {
         endedAt: j['endedAt'] == null
             ? null
             : DateTime.parse(j['endedAt'] as String),
+        durationBand: SeizureDuration.values.asNameMap()[j['durationBand']],
         status: EventStatus.values.byName(j['status'] as String),
         descriptorKeys:
             (j['descriptorKeys'] as List).map((e) => e as String).toSet(),

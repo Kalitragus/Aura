@@ -167,6 +167,10 @@ class EventNarrator {
 
     final d = e.duration;
     if (d != null && d > Duration.zero) add(strings.duration(e.kind, d));
+    // La misura del cronometro prevale sulla stima a memoria.
+    if (d == null && e.durationBand != null) {
+      add(strings.seizureDuration(e.durationBand!));
+    }
 
     // Confusione: le voci graduate prevalgono su quella generica.
     final graded = _confusionKeys.any(keys.contains);

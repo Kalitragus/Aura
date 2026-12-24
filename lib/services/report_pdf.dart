@@ -162,6 +162,8 @@ Future<Uint8List> buildReportPdf(
     final timed = e.duration;
     final durationParts = [
       if (timed != null) s.timedDuration(timed),
+      if (timed == null && e.durationBand != null)
+        ds.seizureDurationLabel(e.durationBand!),
       ..._labelsForFamily(e, 'Durata aura', ds),
     ];
     final clinical = _clinicalLabels(e, ds);

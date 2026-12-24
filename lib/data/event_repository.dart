@@ -115,6 +115,19 @@ class EventRepository extends ChangeNotifier {
     touch();
   }
 
+  /// Corregge l'inizio di un evento registrato in ritardo. Una durata già
+  /// cronometrata resta la stessa; un inizio nel futuro diventa "adesso".
+  void moveStart(SeizureEvent event, DateTime start) {
+    final now = _clock();
+    final to = start.isAfter(now) ? now : start;
+    final measured = event.duration;
+    event.startedAt = to;
+    if (measured != null) event.endedAt = to.add(measured);
+    if (!_events.any((e) => e.id == event.id)) _events.add(event);
+    _events.sort((a, b) => a.startedAt.compareTo(b.startedAt));
+    touch();
+  }
+
   void remove(SeizureEvent e) {
     _events.remove(e);
     notifyListeners();

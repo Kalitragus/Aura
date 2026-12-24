@@ -35,6 +35,9 @@ abstract class NarrativeStrings {
   /// "È durata circa ..."
   String duration(EventKind kind, Duration d);
 
+  /// Durata indicata a memoria, a fasce: "La crisi è durata tra ..."
+  String seizureDuration(SeizureDuration d);
+
   /// "Dopo ..."
   String after(List<String> clauses);
 

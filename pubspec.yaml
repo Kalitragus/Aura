@@ -42,7 +42,6 @@ flutter:
   generate: true
   assets:
     - assets/icon/logo.png
-    - assets/illustrations/
     - assets/fonts/static/
   # Font Noto (OFL, assets/fonts/OFL.txt): tema dell'app (fontFamilyFallback)
   # e report PDF (lib/services/pdf_fonts.dart). Nessun font scaricato a

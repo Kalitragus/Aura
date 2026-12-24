@@ -14,6 +14,7 @@ library;
 
 import '../engine/seizure_classifier.dart' show ConfidenceLevel, ConflictCode;
 import '../model/ilae.dart';
+import '../model/seizure_event.dart';
 import 'domain_strings.dart';
 
 /// Етикетки описів у першій особі (або безособово).
@@ -802,6 +803,14 @@ class DomainStringsUk extends DomainStrings {
     final text = [...adjectives, 'напад', ...tail].join(' ');
     return text[0].toUpperCase() + text.substring(1);
   }
+
+  @override
+  String seizureDurationLabel(SeizureDuration d) => switch (d) {
+        SeizureDuration.under30s => 'Менше 30 секунд',
+        SeizureDuration.from30sTo2m => '30 секунд - 2 хвилини',
+        SeizureDuration.from2To5m => '2-5 хвилин',
+        SeizureDuration.over5m => 'Понад 5 хвилин',
+      };
 
   @override
   String confidenceLabel(ConfidenceLevel level) => switch (level) {

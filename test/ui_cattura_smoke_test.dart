@@ -77,7 +77,10 @@ void main() {
     );
     await tester.pumpWidget(_app(CaptureFlowScreen(event: event)));
     await tester.pump();
-    expect(find.text('Descrivi a parole tue cosa hai visto'), findsOneWidget);
+    // Si parte da ciò che ha visto; la durata è già cronometrata, quindi
+    // le domande essenziali sono tre.
+    expect(find.text('Cosa ha fatto il corpo?'), findsOneWidget);
+    expect(find.text('Domanda 1 di 3'), findsOneWidget);
     expect(find.text('Non ricordo / salta'), findsOneWidget);
   });
 
@@ -132,8 +135,14 @@ void main() {
               locale: const Locale('ar')));
           await tester.pump();
           // Tutte le domande, fino al riepilogo.
-          for (var i = 0; i < 12; i++) {
-            final next = find.text(ar.captureNext);
+          for (var i = 0; i < 14; i++) {
+            final labels = [
+              ar.captureNext,
+              ar.captureSkip,
+              ar.captureMoreQuestions,
+            ];
+            final next = find.byWidgetPredicate(
+                (w) => w is Text && labels.contains(w.data));
             final last = find.text(kind == EventKind.aura
                 ? ar.captureSeeSummary
                 : ar.captureSeeProposal);

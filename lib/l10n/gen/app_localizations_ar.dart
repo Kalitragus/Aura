@@ -573,6 +573,71 @@ class AppLocalizationsAr extends AppLocalizations {
   String get captureSkip => 'لا أتذكر / تخطٍّ';
 
   @override
+  String captureRegisteredAt(String time) {
+    return 'تم التسجيل في $time';
+  }
+
+  @override
+  String get captureAlreadySaved => 'تم الحفظ. يمكنك الإغلاق متى شئت.';
+
+  @override
+  String get captureChangeTime => 'هل حدث ذلك قبل هذا الوقت؟ غيّر الوقت';
+
+  @override
+  String captureAnswerQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أجب عن $count سؤالاً',
+      few: 'أجب عن $count أسئلة',
+      two: 'أجب عن سؤالين ($count)',
+      one: 'أجب عن سؤال واحد ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get captureEnoughNow => 'يكفي الآن';
+
+  @override
+  String get capturePauseTitle => 'هذا يكفي الآن';
+
+  @override
+  String get capturePauseBody =>
+      'تم حفظ كل شيء. يمكنك أن ترتاح وتضيف الباقي لاحقاً.';
+
+  @override
+  String get captureMoreQuestions => 'المتابعة مع أسئلة أخرى';
+
+  @override
+  String get captureMoreAnswers => 'إجابات أخرى';
+
+  @override
+  String get captureWhenTitle => 'متى حدث ذلك؟';
+
+  @override
+  String captureMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قبل $count دقيقة',
+      few: 'قبل $count دقائق',
+      two: 'قبل دقيقتين ($count)',
+      one: 'قبل دقيقة واحدة ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get captureHourAgo => 'قبل ساعة';
+
+  @override
+  String get captureChooseDateTime => 'اختيار اليوم والوقت';
+
+  @override
+  String get captureSavedMessage => 'تم حفظ التسجيل';
+
+  @override
   String get captureNoteLabel => 'ما تتذكره';
 
   @override

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../i18n/intl_format.dart' show formatDateTime;
@@ -14,7 +15,9 @@ import 'checkin_screen.dart';
 import 'dialogs.dart';
 import 'l10n.dart';
 import 'medications_screen.dart';
+import 'theme/aura_theme.dart';
 import 'widgets/info_banner.dart';
+import 'widgets/sos_button.dart';
 import 'witness_screen.dart';
 
 /// Scheda "Oggi": il gesto primario (registrare) in alto ed enorme, poi
@@ -84,8 +87,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // rimandabile: si apre il flusso guidato, ma si può uscire quando si vuole
     // e l'evento resta come bozza da completare.
     final event = eventRepository.quickCapture(kind: kind);
+    unawaited(HapticFeedback.mediumImpact());
     await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => CaptureFlowScreen(event: event)),
+      MaterialPageRoute(
+        builder: (_) => CaptureFlowScreen(event: event, justCaptured: true),
+      ),
     );
   }
 
@@ -98,31 +104,32 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         title: Row(
           children: [
             ExcludeSemantics(
-              child: Image.asset('assets/icon/logo.png', height: 32),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset('assets/icon/logo.png', height: 36),
+              ),
             ),
             const SizedBox(width: 8),
-            Text(l10n.homeTitle),
+            Flexible(child: Text(l10n.homeTitle, maxLines: 2)),
           ],
         ),
         centerTitle: false,
+        actions: const [SosButton()],
       ),
       body: SafeArea(
         child: ListView(
-          // Spazio in fondo per il pulsante SOS flottante.
-          padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 112),
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 20, 24),
           children: [
             _CaptureButton(
               label: l10n.homeSeizureButton,
-              icon: Icons.bolt,
-              height: 96,
+              height: 144,
               primary: true,
               onPressed: () => _quickCapture(context, EventKind.seizure),
             ),
             const SizedBox(height: 12),
             _CaptureButton(
               label: l10n.homeAuraButton,
-              icon: Icons.auto_awesome,
-              height: 80,
+              height: 112,
               primary: false,
               onPressed: () => _quickCapture(context, EventKind.aura),
             ),
@@ -161,14 +168,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 class _CaptureButton extends StatelessWidget {
   const _CaptureButton({
     required this.label,
-    required this.icon,
     required this.height,
     required this.primary,
     required this.onPressed,
   });
 
   final String label;
-  final IconData icon;
   final double height;
   final bool primary;
   final VoidCallback onPressed;
@@ -177,17 +182,16 @@ class _CaptureButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = FilledButton.styleFrom(
       minimumSize: Size.fromHeight(height),
-      textStyle: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+      textStyle: const TextStyle(
+        fontFamily: 'NotoSans',
+        fontFamilyFallback: auraFontFallback,
+        fontSize: 28,
+        height: 1.2,
+        fontWeight: FontWeight.w700,
+      ),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
     );
-    final child = Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(icon, size: 34),
-        const SizedBox(width: 12),
-        Flexible(child: Text(label, textAlign: TextAlign.center)),
-      ],
-    );
+    final child = Text(label, textAlign: TextAlign.center);
     return Semantics(
       hint: context.l10n.homeCaptureSemanticHint,
       child: primary

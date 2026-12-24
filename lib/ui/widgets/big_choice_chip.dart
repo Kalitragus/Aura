@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'pictogram.dart';
+
 /// Chip grande, ad alto contatto, adatto a dita imprecise. Lo stato
 /// selezionato è sempre doppio: icona (cerchio vuoto / spunta) + peso del
 /// testo, mai il solo colore. Per lo screen reader è un toggle con stato.
@@ -32,13 +34,13 @@ class BigChoiceChip extends StatelessWidget {
       hint: semanticHint,
       excludeSemantics: true,
       label: label,
+      onTap: onTap,
       child: Material(
-        color:
-            selected ? scheme.primaryContainer : scheme.surfaceContainerHighest,
+        color: selected ? scheme.primaryContainer : scheme.surfaceContainerLow,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-            color: selected ? scheme.primary : scheme.outlineVariant,
+            color: selected ? scheme.primary : scheme.outline,
             width: selected ? 2 : 1,
           ),
         ),
@@ -65,7 +67,7 @@ class BigChoiceChip extends StatelessWidget {
                   child: Text(
                     label,
                     style: TextStyle(
-                      fontSize: 17,
+                      fontSize: 18,
                       fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
                       color: selected
                           ? scheme.onPrimaryContainer
@@ -75,6 +77,86 @@ class BigChoiceChip extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Risposta con figura e testo. Come [BigChoiceChip], lo stato selezionato è
+/// doppio: bordo e spunta, mai il solo colore.
+class PictogramChoice extends StatelessWidget {
+  const PictogramChoice({
+    super.key,
+    required this.pictogram,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final Pictogram pictogram;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      toggled: selected,
+      excludeSemantics: true,
+      label: label,
+      onTap: onTap,
+      child: Material(
+        color: selected ? scheme.primaryContainer : scheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: selected ? scheme.primary : scheme.outline,
+            width: selected ? 3 : 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  children: [
+                    PictogramView(
+                      pictogram,
+                      color: selected ? scheme.onPrimaryContainer : null,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 16,
+                        height: 1.3,
+                        fontWeight:
+                            selected ? FontWeight.w700 : FontWeight.w500,
+                        color: selected
+                            ? scheme.onPrimaryContainer
+                            : scheme.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (selected)
+                PositionedDirectional(
+                  top: 8,
+                  end: 8,
+                  child:
+                      Icon(Icons.check_circle, size: 28, color: scheme.primary),
+                ),
+            ],
           ),
         ),
       ),

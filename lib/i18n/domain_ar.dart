@@ -13,6 +13,7 @@ library;
 
 import '../engine/seizure_classifier.dart' show ConfidenceLevel;
 import '../model/ilae.dart';
+import '../model/seizure_event.dart';
 import 'domain_strings.dart';
 
 /// Etichette in prima persona (forma senza genere).
@@ -491,6 +492,14 @@ class DomainStringsAr extends DomainStrings {
     };
     return 'نوبة $onset$motor$awareness';
   }
+
+  @override
+  String seizureDurationLabel(SeizureDuration d) => switch (d) {
+        SeizureDuration.under30s => 'أقل من 30 ثانية',
+        SeizureDuration.from30sTo2m => 'من 30 ثانية إلى 2 دقيقة',
+        SeizureDuration.from2To5m => 'من 2 إلى 5 دقائق',
+        SeizureDuration.over5m => 'أكثر من 5 دقائق',
+      };
 
   @override
   String confidenceLabel(ConfidenceLevel level) => switch (level) {

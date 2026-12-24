@@ -8,6 +8,7 @@ import '../data/descriptor_catalog.dart';
 import '../engine/seizure_classifier.dart'
     show ConfidenceLevel, ConfidenceLevelLabel, conflictLabelsIt;
 import '../model/ilae.dart';
+import '../model/seizure_event.dart';
 import 'domain_strings.dart';
 
 /// Etichette in terza persona per il testimone. Il catalogo è scritto in
@@ -83,6 +84,14 @@ class DomainStringsIt extends DomainStrings {
 
   @override
   String clinicalLabel(IlaeClass c) => c.clinicalLabel;
+
+  @override
+  String seizureDurationLabel(SeizureDuration d) => switch (d) {
+        SeizureDuration.under30s => 'Meno di 30 secondi',
+        SeizureDuration.from30sTo2m => '30 secondi - 2 minuti',
+        SeizureDuration.from2To5m => '2-5 minuti',
+        SeizureDuration.over5m => 'Oltre 5 minuti',
+      };
 
   @override
   String confidenceLabel(ConfidenceLevel level) => level.label;

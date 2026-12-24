@@ -20,10 +20,7 @@ class InfoBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final (bg, fg) = switch (tone) {
-      InfoTone.neutral => (
-          scheme.tertiaryContainer,
-          scheme.onTertiaryContainer
-        ),
+      InfoTone.neutral => (scheme.primaryContainer, scheme.onPrimaryContainer),
       InfoTone.calm => (scheme.secondaryContainer, scheme.onSecondaryContainer),
       InfoTone.alert => (scheme.errorContainer, scheme.onErrorContainer),
     };

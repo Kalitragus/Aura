@@ -588,6 +588,68 @@ class AppLocalizationsEs extends AppLocalizations {
   String get captureSkip => 'No recuerdo / saltar';
 
   @override
+  String captureRegisteredAt(String time) {
+    return 'Registrada a las $time';
+  }
+
+  @override
+  String get captureAlreadySaved =>
+      'Ya está guardada. Puedes cerrar cuando quieras.';
+
+  @override
+  String get captureChangeTime => '¿Fue antes? Cambia la hora';
+
+  @override
+  String captureAnswerQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Responder $count preguntas',
+      one: 'Responder $count pregunta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get captureEnoughNow => 'Es suficiente';
+
+  @override
+  String get capturePauseTitle => 'Por ahora es suficiente';
+
+  @override
+  String get capturePauseBody =>
+      'Todo está guardado. Puedes descansar y agregar el resto más tarde.';
+
+  @override
+  String get captureMoreQuestions => 'Continuar con más preguntas';
+
+  @override
+  String get captureMoreAnswers => 'Más respuestas';
+
+  @override
+  String get captureWhenTitle => '¿Cuándo pasó?';
+
+  @override
+  String captureMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hace $count minutos',
+      one: 'Hace $count minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get captureHourAgo => 'Hace una hora';
+
+  @override
+  String get captureChooseDateTime => 'Elegir día y hora';
+
+  @override
+  String get captureSavedMessage => 'Registro guardado';
+
+  @override
   String get captureNoteLabel => 'Lo que recuerdas';
 
   @override

@@ -71,7 +71,7 @@ void main() {
       expect(stopped, hasLength(1));
       expect(stopped.single.endedAt, isNotNull);
       expect(stopped.single.startedAt, moved.startedAt);
-      expect(find.text('Descrivi a parole tue cosa hai visto'), findsOneWidget);
+      expect(find.text('Cosa ha fatto il corpo?'), findsOneWidget);
 
       await tester.pumpWidget(const SizedBox());
       await tester.pump();
@@ -103,29 +103,42 @@ void main() {
       await tester.tap(find.text('apri'));
       await tester.pumpAndSettle();
 
-      await tester.enterText(find.byType(TextField), 'odore strano');
+      await tester.tap(find.text('Sensazione di déjà-vu'));
+      await tester.pump();
       await tester.tap(find.text('Avanti'));
       await tester.pumpAndSettle();
-      expect(find.text('Descrivi a parole tue cosa ricordi'), findsNothing);
+      expect(find.text('Cosa ha fatto il corpo?'), findsOneWidget);
 
       // Indietro di sistema: si torna alla domanda precedente.
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('Descrivi a parole tue cosa ricordi'), findsOneWidget);
+      expect(find.text('Hai sentito qualcosa poco prima?'), findsOneWidget);
 
-      // Testo nuovo non ancora salvato, poi indietro dalla prima domanda:
-      // il flusso si chiude e salva.
-      await tester.enterText(find.byType(TextField), 'odore strano, poi buio');
+      // Indietro dalla prima domanda: il flusso si chiude e salva.
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.text('apri'), findsOneWidget);
       final saved = eventRepository.events.firstWhere((e) => e.id == 'pop1');
-      expect(saved.note, 'odore strano, poi buio');
+      expect(saved.descriptorKeys, {'deja_vu'});
     });
 
     testWidgets('il testo libero si salva da solo dopo una breve pausa',
         (tester) async {
-      final event = SeizureEvent(id: 'note1', startedAt: DateTime(2026, 12, 2));
+      final event = SeizureEvent(
+        id: 'note1',
+        startedAt: DateTime(2026, 12, 2),
+        // Tutto il resto ha già risposta: la bozza riapre sul testo libero.
+        durationBand: SeizureDuration.under30s,
+        contextKeys: {'stress'},
+        descriptorKeys: {
+          'deja_vu',
+          'stiffening',
+          'fainted',
+          'deep_sleep',
+          'mood_calm',
+          'meds_taken_regularly',
+        },
+      );
       await tester.pumpWidget(L10nApp(home: CaptureFlowScreen(event: event)));
       await tester.enterText(find.byType(TextField), 'scosse al braccio');
       expect(eventRepository.events.any((e) => e.id == 'note1'), isFalse);
@@ -141,13 +154,20 @@ void main() {
       tester.view.physicalSize = const Size(800, 1800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      final event = SeizureEvent(id: 'meds1', startedAt: DateTime(2026, 12, 3));
+      final event = SeizureEvent(
+        id: 'meds1',
+        startedAt: DateTime(2026, 12, 3),
+        // La bozza riapre dalla prima domanda senza risposta: i farmaci.
+        durationBand: SeizureDuration.under30s,
+        descriptorKeys: {
+          'deja_vu',
+          'stiffening',
+          'fainted',
+          'deep_sleep',
+          'mood_calm',
+        },
+      );
       await tester.pumpWidget(L10nApp(home: CaptureFlowScreen(event: event)));
-      // A parole tue → Stato d'animo → Farmaci.
-      await tester.tap(find.text('Avanti'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Avanti'));
-      await tester.pumpAndSettle();
       final missed = find.text('Sì, oggi / ultima dose prevista');
       await tester.ensureVisible(missed);
       await tester.tap(missed);

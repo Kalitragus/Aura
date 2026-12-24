@@ -36,6 +36,10 @@ class AuraTheme {
       brightness: brightness,
       contrastLevel: highContrast ? 1.0 : 0.0,
     );
+    if (!isDark && !highContrast) {
+      // `fromSeed` spegne il viola: qui si usa proprio il colore simbolo.
+      scheme = scheme.copyWith(primary: seed, onPrimary: Colors.white);
+    }
     if (highContrast) {
       // Superfici pure e testo pieno: il massimo contrasto possibile.
       scheme = scheme.copyWith(
@@ -48,8 +52,18 @@ class AuraTheme {
 
     final borderWidth = highContrast ? 2.5 : 1.5;
     final radius = BorderRadius.circular(18);
-    const bigLabel = TextStyle(fontSize: 20, fontWeight: FontWeight.w600);
-    const label = TextStyle(fontSize: 18, fontWeight: FontWeight.w600);
+    const bigLabel = TextStyle(
+      fontFamily: 'NotoSans',
+      fontFamilyFallback: auraFontFallback,
+      fontSize: 20,
+      fontWeight: FontWeight.w600,
+    );
+    const label = TextStyle(
+      fontFamily: 'NotoSans',
+      fontFamilyFallback: auraFontFallback,
+      fontSize: 18,
+      fontWeight: FontWeight.w600,
+    );
 
     final base = ThemeData(
       colorScheme: scheme,
@@ -64,6 +78,7 @@ class AuraTheme {
     );
 
     return base.copyWith(
+      appBarTheme: const AppBarTheme(centerTitle: false),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(64, primaryTarget),
@@ -120,7 +135,10 @@ class AuraTheme {
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
+            fontFamily: 'NotoSans',
+            fontFamilyFallback: auraFontFallback,
             fontSize: 15,
+            letterSpacing: 0,
             color: scheme.onSurface,
             fontWeight: states.contains(WidgetState.selected)
                 ? FontWeight.w700
@@ -139,7 +157,11 @@ class AuraTheme {
         margin: EdgeInsets.zero,
       ),
       chipTheme: base.chipTheme.copyWith(
-        labelStyle: const TextStyle(fontSize: 17),
+        labelStyle: const TextStyle(
+          fontFamily: 'NotoSans',
+          fontFamilyFallback: auraFontFallback,
+          fontSize: 17,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         side: highContrast
             ? BorderSide(color: scheme.onSurface, width: borderWidth)

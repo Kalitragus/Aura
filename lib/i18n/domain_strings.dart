@@ -17,6 +17,7 @@ library;
 
 import '../engine/seizure_classifier.dart' show ConfidenceLevel;
 import '../model/ilae.dart';
+import '../model/seizure_event.dart';
 import 'domain_ar.dart';
 import 'domain_en.dart';
 import 'domain_es.dart';
@@ -47,6 +48,9 @@ abstract class DomainStrings {
   String clinicalLabel(IlaeClass c);
 
   String confidenceLabel(ConfidenceLevel level);
+
+  /// Fascia di durata indicata a memoria (la stima, non il cronometro).
+  String seizureDurationLabel(SeizureDuration d);
 
   /// Frase per un conflitto del classificatore (codici in [ConflictCode],
   /// es. 'awareness_both', 'onset_both'). Codice sconosciuto → il codice.

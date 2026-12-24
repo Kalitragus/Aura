@@ -12,6 +12,7 @@ library;
 
 import '../engine/seizure_classifier.dart' show ConfidenceLevel;
 import '../model/ilae.dart';
+import '../model/seizure_event.dart';
 import 'domain_strings.dart';
 
 /// First-person labels (the patient writing about themselves).
@@ -974,6 +975,14 @@ class DomainStringsEn extends DomainStrings {
     };
     return '$onset$motor seizure$awareness';
   }
+
+  @override
+  String seizureDurationLabel(SeizureDuration d) => switch (d) {
+        SeizureDuration.under30s => 'Less than 30 seconds',
+        SeizureDuration.from30sTo2m => '30 seconds - 2 minutes',
+        SeizureDuration.from2To5m => '2-5 minutes',
+        SeizureDuration.over5m => 'Over 5 minutes',
+      };
 
   @override
   String confidenceLabel(ConfidenceLevel level) => switch (level) {

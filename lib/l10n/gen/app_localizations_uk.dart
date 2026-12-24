@@ -576,6 +576,71 @@ class AppLocalizationsUk extends AppLocalizations {
   String get captureSkip => 'Не пам\'ятаю / пропустити';
 
   @override
+  String captureRegisteredAt(String time) {
+    return 'Записано о $time';
+  }
+
+  @override
+  String get captureAlreadySaved => 'Уже збережено. Можна закрити будь-коли.';
+
+  @override
+  String get captureChangeTime => 'Це сталося раніше? Змініть час';
+
+  @override
+  String captureAnswerQuestions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Відповісти на $count питання',
+      many: 'Відповісти на $count питань',
+      few: 'Відповісти на $count питання',
+      one: 'Відповісти на $count питання',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get captureEnoughNow => 'Досить';
+
+  @override
+  String get capturePauseTitle => 'Поки що досить';
+
+  @override
+  String get capturePauseBody =>
+      'Усе збережено. Можна відпочити й додати решту пізніше.';
+
+  @override
+  String get captureMoreQuestions => 'Продовжити з іншими питаннями';
+
+  @override
+  String get captureMoreAnswers => 'Інші відповіді';
+
+  @override
+  String get captureWhenTitle => 'Коли це сталося?';
+
+  @override
+  String captureMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count хвилини тому',
+      many: '$count хвилин тому',
+      few: '$count хвилини тому',
+      one: '$count хвилину тому',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get captureHourAgo => 'Годину тому';
+
+  @override
+  String get captureChooseDateTime => 'Вибрати день і час';
+
+  @override
+  String get captureSavedMessage => 'Запис збережено';
+
+  @override
   String get captureNoteLabel => 'Що ви пам\'ятаєте';
 
   @override

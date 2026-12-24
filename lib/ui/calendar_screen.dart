@@ -13,6 +13,7 @@ import 'capture_flow_screen.dart';
 import 'dialogs.dart';
 import 'l10n.dart';
 import 'report_screen.dart';
+import 'widgets/sos_button.dart';
 
 /// Scheda **Diario**: calendario del mese con i giorni segnati (crisi, aura,
 /// check-in, ciascuno con un simbolo diverso: l'informazione non è affidata al
@@ -58,6 +59,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               MaterialPageRoute(builder: (_) => const ReportScreen()),
             ),
           ),
+          const SosButton(),
         ],
       ),
       body: SafeArea(

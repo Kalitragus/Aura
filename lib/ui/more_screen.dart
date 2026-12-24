@@ -5,6 +5,7 @@ import 'l10n.dart';
 import 'medications_screen.dart';
 import 'report_screen.dart';
 import 'settings_screen.dart';
+import 'widgets/sos_button.dart';
 
 /// Scheda **Altro**: poche voci, grandi e ben distinte.
 class MoreScreen extends StatelessWidget {
@@ -16,7 +17,10 @@ class MoreScreen extends StatelessWidget {
     void open(Widget screen) =>
         Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
     return Scaffold(
-      appBar: AppBar(title: Text(l.moreTitle)),
+      appBar: AppBar(
+        title: Text(l.moreTitle),
+        actions: const [SosButton()],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsetsDirectional.all(12),
