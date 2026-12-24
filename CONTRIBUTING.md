@@ -4,7 +4,7 @@ Grazie per l'interesse. Lo scopo di questo progetto è che diventi uno strumento
 per chi convive con l'epilessia: i contributi sono benvenuti, soprattutto da chi ha
 esperienza clinica, di accessibilità, o diretta della condizione.
 
-Prima di aprire una pull request, leggi [CLAUDE.md](CLAUDE.md): descrive l'architettura e
+Prima di aprire una pull request, leggi [docs/ARCHITETTURA.md](docs/ARCHITETTURA.md): descrive l'architettura e
 il motivo di ogni scelta. Qui ci sono solo i vincoli.
 
 ## Regola zero: nessun dato clinico reale nel repository
@@ -49,7 +49,7 @@ il codice.
 ```sh
 flutter pub get
 flutter analyze    # deve restare pulito: zero warning prima di committare
-flutter test       # i test del motore devono passare
+flutter test       # tutti i test devono passare
 ```
 
 - `engine/` e `model/ilae.dart` sono **Dart puro**, senza dipendenze da Flutter: vanno
@@ -69,6 +69,16 @@ Se sei neurologo, epilettologo o professionista sanitario e noti un errore nella
 tassonomia ILAE, nella terminologia o nel modo in cui una proposta viene presentata:
 **apri una issue anche senza scrivere codice.** È il tipo di contributo più utile e più
 difficile da ottenere. Indica, se puoi, la fonte di riferimento.
+
+## Traduzioni
+
+Aura parla italiano, inglese, arabo, ucraino, francese e spagnolo. Le traduzioni non sono
+ancora state riviste da sanitari madrelingua: se lo sei, la rilettura del **primo soccorso** e
+del **report** è un aiuto prezioso, soprattutto in arabo e ucraino.
+
+- L'italiano si modifica nei frammenti `lib/l10n/src/*_it.arb`, poi
+  `dart run tool/merge_arb.dart` e `flutter gen-l10n`.
+- Nei testi medici numeri, dosi e negazioni devono restare identici in tutte le lingue.
 
 ## Licenza dei contributi
 

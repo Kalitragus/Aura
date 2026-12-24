@@ -1,7 +1,7 @@
 # Rifacimento Aura v2 — specifica per il team di agenti
 
 Branch: `rifacimento`. Backup completo della v1: `../aura-backup-2026-12-22`.
-I principi di `CLAUDE.md` e `README.md` restano **non negoziabili**: dati solo
+I principi di `ARCHITETTURA.md` e `README.md` restano **non negoziabili**: dati solo
 on-device e cifrati, nessuna rete/telemetria, mai diagnosi ("proposta automatica,
 da confermare col medico"), una domanda per schermata, "Non ricordo / salta"
 ovunque, target touch grandi.

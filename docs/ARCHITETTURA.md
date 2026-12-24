@@ -1,41 +1,8 @@
-# CLAUDE.md
+# Architettura di Aura
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## Cos'è
-
-Aura è un **diario delle crisi epilettiche e delle aure** in Flutter. Il suo scopo non è
-archiviare dati, ma ottimizzare **la registrazione subito dopo l'evento**, quando la
-persona è confusa o ricorda solo frammenti. Due principi guidano ogni scelta di design
-(vedi `README.md`):
-
-1. **Registrazione post-evento assistita** — flusso guidato (una domanda per schermata,
-   "Non ricordo / salta" ovunque, quick-capture in un tap), mai un form da compilare da
-   lucidi. La home distingue crisi e aura: l'aura ha un riepilogo autonomo con umore,
-   tipo, durata e confusione.
-2. **Tassonomia in linguaggio naturale** — l'utente descrive in parole sue; il sistema
-   *traduce* verso la classificazione clinica **ILAE 2017** (*International League Against
-   Epilepsy*, ed. 2017: lo standard dei tipi di crisi — esordio focale/generalizzato,
-   coscienza conservata/compromessa, componente motoria/non-motoria). Sempre una *proposta
-   da confermare col medico*, **mai una diagnosi**.
-
-## Comandi
-
-```sh
-flutter pub get                     # dipendenze
-flutter analyze                     # lint (deve restare pulito prima di committare)
-flutter test                        # test del motore
-flutter test --plain-name "assenza" # un singolo test/gruppo per sottostringa del nome
-
-flutter run -d chrome               # dev nel browser
-flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080  # preview da telefono su LAN
-flutter build apk --release         # APK → build/app/outputs/flutter-apk/app-release.apk
-
-dart run flutter_launcher_icons     # rigenera icona app + favicon da assets/icon/logo.png
-```
-
-Non c'è toolchain iOS configurata (solo Android + web/macos per il preview). Non esiste un
-backend: l'app è 100% locale/offline.
+Per chi vuole leggere o modificare il codice. I vincoli per i contributi stanno in
+[CONTRIBUTING.md](../CONTRIBUTING.md), le motivazioni del progetto nel
+[README](../README.md).
 
 ## Architettura (il quadro d'insieme)
 
@@ -90,11 +57,21 @@ Punti chiave da capire prima di modificare:
   vecchio `events_v1` in chiaro verso `events_v2_encrypted`. Viene caricato in `main()`
   prima di `runApp`. Ogni mutazione chiama `notifyListeners()` + `_persist()`.
 
-- **UI**: `home_screen` (quick-capture + accesso a calendario/report) → `capture_flow_screen`
-  (flusso guidato; `startAtReview: true` riapre un evento completato sulla pagina finale)
-  → `calendar_screen` / `report_screen` (entrambi leggono lo stesso repository; il report
-  genera il PDF via `services/report_pdf.dart`). L'eliminazione passa sempre da
+- **UI**: `app_shell` (Oggi, Diario, Andamento, Altro) → `capture_flow_screen`, il flusso
+  guidato: conferma dell'ora, domande essenziali, pausa («Per ora basta così»), domande
+  facoltative, proposta. `startAtReview: true` riapre un evento completato sulla pagina
+  finale; una bozza riparte dalla prima domanda senza risposta. `report_screen` genera il PDF
+  via `services/report_pdf.dart`. L'eliminazione passa sempre da
   `dialogs.dart::confirmDeleteEvent` (conferma obbligatoria).
+
+- **La durata della crisi** (`SeizureDuration`, quattro fasce) è un dato per il medico: compare
+  in riepilogo, racconto, report e PDF e **non** entra nel classificatore. Se il testimone ha
+  cronometrato la crisi, il cronometro prevale sulla stima.
+
+- **Lingue**: italiano, inglese, arabo (da destra a sinistra), ucraino, francese, spagnolo. I
+  testi delle schermate stanno in `lib/l10n/`; `app_it.arb` è **generato** dai frammenti in
+  `lib/l10n/src/` con `tool/merge_arb.dart`: si modificano i frammenti, non il file finale. I
+  testi del motore, del racconto e del report stanno in `lib/i18n/`.
 
 ## Convenzioni
 
@@ -103,12 +80,6 @@ Punti chiave da capire prima di modificare:
   reintrodurre storage in chiaro per eventi, note o descrittori clinici.
 - **Disclaimer non violabile**: mai presentare la categoria ILAE come diagnosi; sempre
   "proposta automatica, da confermare col medico".
-- **Identità git anonimizzata**: i commit usano `Kalitragus <Kalitragus@users.noreply.github.com>`
-  (config locale del repo). Non reintrodurre nome/email reali in commit o file. Remote:
-  repo GitHub **pubblico** `Kalitragus/Aura` — il progetto è aperto ai contributi perché
-  l'obiettivo è che ne nasca uno strumento migliore per chi convive con l'epilessia.
-  Essendo pubblico: nessun dato clinico reale, nessun export, nessuna credenziale nel
-  repo (vedi `.gitignore`), e nessun segreto nei messaggi di commit.
 - **Licenza AGPL-3.0**: il codice è libero ma copyleft forte — chi lo distribuisce o lo
   offre come servizio di rete deve pubblicare il sorgente completo sotto la stessa
   licenza. I vincoli per chi contribuisce stanno in `CONTRIBUTING.md`.

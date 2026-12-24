@@ -62,51 +62,52 @@ della crisi.
 
 ## Funzionalità
 
-- **Quick-capture** in un tap dalla home (data/ora automatiche, dettagli rimandabili).
-- **Registrazione aura separata** dalla crisi: umore, tipo di aura, durata a scaglioni
-  e confusione/presenza, senza forzare una diagnosi.
-- **Contesto farmaci** opzionale e non colpevolizzante: se l'utente ricorda una dose
-  saltata o ritardata, può indicare quando e quante dosi.
-- **Flusso guidato** in linguaggio quotidiano: stato d'animo → preavviso/aura → corpo →
-  coscienza → dopo. Chip grandi, "Non ricordo / salta" su ogni schermata.
-- **Proposta clinica** con livello di confidenza (bassa/media/alta), alternative,
-  contraddizioni da chiarire col medico e avviso "non è una diagnosi".
-- **Calendario** mensile (in italiano) con i giorni segnati e gli episodi del giorno;
-  salto rapido a *oggi*.
-- **Elenco/report** leggibile per il medico: data a sinistra, descrizione completa a
-  destra (stato d'animo, sintomi, categoria proposta).
-- **Export PDF** condivisibile (email, ecc.) con tabella cronologica e disclaimer.
-- **Eliminazione con conferma** (cestino) da elenco, calendario e pagina evento.
-- **Persistenza locale cifrata on-device**: gli eventi sopravvivono alla chiusura
-  dell'app e il JSON non resta salvato in chiaro.
-- Palette **viola** — colore della consapevolezza sull'epilessia.
+**Subito dopo la crisi**
+
+- **Un tocco** dalla home salva data e ora. L'app dice subito che è già salvato; l'ora si può
+  correggere.
+- **Poche domande essenziali**, una per schermata: per la crisi sensazioni, corpo (con figure),
+  coscienza e durata; per l'aura tipo, durata e confusione. «Non ricordo / salta» e «Basta
+  così» sono in ogni domanda.
+- **Pausa**: si può riposare, oppure fissare due parole prima che il ricordo svanisca. Il resto
+  è facoltativo e si completa anche ore dopo.
+- **SOS** sempre in alto, con le indicazioni di primo soccorso e i contatti.
+- **Modalità testimone** per chi assiste, con cronometro.
+
+**Nel tempo**
+
+- **Proposta ILAE 2017** con livello di confidenza, alternative e contraddizioni da chiarire
+  col medico. Non è mai una diagnosi.
+- **Diario** con calendario, **andamento**, check-in quotidiano, **farmaci** e promemoria locali.
+- **Report** leggibile ed **export PDF** per il medico, con la durata delle crisi.
+
+**Per tutti**
+
+- Sei lingue: italiano, inglese, arabo, ucraino, francese, spagnolo. Le traduzioni **non sono
+  ancora state riviste da un sanitario madrelingua**.
+- Testo ingrandibile, tema chiaro e scuro, alto contrasto, pulsanti grandi.
+
+## Installare l'app su Android
+
+Scarica l'APK dall'ultima [release](https://github.com/Kalitragus/Aura/releases) e aprilo sul
+telefono. Può servire autorizzare l'installazione da fonti esterne. È una versione
+sperimentale. Se hai già Aura, installa la nuova versione **sopra** quella vecchia, senza
+disinstallarla: disinstallando si perde il diario.
 
 ## Struttura del repository
 
 ```
 lib/
-  main.dart                     # entry point, tema (viola, accessibilità), avvio + load
-  model/
-    ilae.dart                   # enum/classi ILAE 2017 (semplificato) + etichette cliniche
-    descriptor.dart             # descrittore in linguaggio naturale + hint pesati
-    seizure_event.dart          # evento crisi/aura (+ serializzazione JSON)
-  data/
-    descriptor_catalog.dart     # tabella statica curata: parole → spinte cliniche
-    event_repository.dart       # store in memoria + persistenza cifrata
-  engine/
-    seizure_classifier.dart     # media pesata → classe + confidenza + alternative (Dart puro)
-  services/
-    encrypted_event_store.dart  # cifratura AES-GCM + migrazione storage v1
-    report_pdf.dart             # generazione del PDF per il medico
-  ui/
-    home_screen.dart            # quick-capture crisi/aura + eventi recenti
-    capture_flow_screen.dart    # flussi guidati + proposta/riepilogo
-    calendar_screen.dart        # calendario mensile + episodi del giorno
-    report_screen.dart          # elenco leggibile + export PDF
-    dialogs.dart                # conferma eliminazione
-test/
-  seizure_classifier_test.dart  # test del motore di traduzione
-assets/icon/logo.png            # logo (icona app + favicon web generate da qui)
+  main.dart     # avvio, tema, lingue
+  model/        # eventi, descrittori, tipi ILAE, farmaci
+  data/         # catalogo dei descrittori e archivi (cifrati)
+  engine/       # classificatore, racconto, andamento, ricerca nel testo (Dart puro)
+  services/     # cifratura, PDF, promemoria, chiamate di emergenza
+  ui/           # schermate, tema, figure
+  l10n/         # testi delle schermate, sei lingue
+  i18n/         # testi di motore, racconto e report, sei lingue
+test/           # motore, archivi, schermate, traduzioni
+docs/           # architettura e note di progetto
 ```
 
 Il **catalogo dei descrittori** si estende in `data/descriptor_catalog.dart`, non altrove
@@ -119,7 +120,7 @@ isolamento, separato dalla UI.
 # prerequisito: Flutter (include il Dart SDK)
 flutter pub get
 
-# test del solo motore (veloce, nessun device)
+# tutti i test (nessun device)
 flutter test
 
 # eseguire l'app in sviluppo nel browser
@@ -145,27 +146,14 @@ nel secure storage della piattaforma (Android Keystore su Android). Se l'app tro
 di una versione precedente salvati in chiaro, li migra automaticamente al nuovo formato
 cifrato.
 
-## Stato e roadmap
+## Stato e prossimi passi
 
-Fatto:
+La versione attuale è una **pre-release sperimentale**, non validata da un neurologo.
 
-- [x] Motore di traduzione linguaggio → ILAE (Dart puro, testato)
-- [x] Flusso di registrazione guidato assistito + stato d'animo
-- [x] Registrazione aura autonoma con tipo, durata e confusione
-- [x] Contesto farmaci saltati/ritardati nel flusso guidato
-- [x] Calendario mensile + elenco/report leggibile
-- [x] Export PDF per il medico
-- [x] Eliminazione con conferma
-- [x] Persistenza locale on-device
-- [x] Cifratura a riposo degli eventi salvati
-- [x] Icona app + favicon + palette viola
-
-Prossimi passi:
-
-- [ ] Input vocale nel flusso guidato ("racconta cosa ricordi")
-- [ ] Diario farmaci + promemoria
-- [ ] Modalità testimone (per chi assiste alla crisi)
-- [ ] Contesto automatico (sonno, ciclo, trigger) per l'analisi dei pattern
+- [ ] Revisione dei testi medici e delle traduzioni da parte di sanitari madrelingua
+- [ ] Prove con persone che convivono con l'epilessia e con chi le assiste
+- [ ] Prove su telefoni Android diversi
+- [ ] Valutare l'aggiornamento 2025 della classificazione ILAE
 
 ## Licenza
 
@@ -180,12 +168,15 @@ tornare alle persone con epilessia, non diventare un'app chiusa a pagamento.
 Distribuito **SENZA ALCUNA GARANZIA**, senza nemmeno la garanzia implicita di
 commerciabilità o idoneità a un fine particolare.
 
+I font Noto Sans inclusi hanno la loro licenza, la SIL Open Font License
+([assets/fonts/OFL.txt](assets/fonts/OFL.txt)).
+
 ## Per chi contribuisce
 
 Lo scopo del progetto è che ne nasca uno strumento migliore per chi convive con
 l'epilessia. Fork e pull request sono benvenuti — vedi [CONTRIBUTING.md](CONTRIBUTING.md)
 per i vincoli non negoziabili (nessuna rete, nessuna telemetria, nessun dato in chiaro,
-mai una diagnosi) e [CLAUDE.md](CLAUDE.md) per l'architettura in dettaglio.
+mai una diagnosi) e [docs/ARCHITETTURA.md](docs/ARCHITETTURA.md) per l'architettura in dettaglio.
 
 Una regola sopra le altre: **non aprire issue o pull request contenenti dati clinici
 reali**, tuoi o di altri. Per segnalare un bug usa dati inventati.

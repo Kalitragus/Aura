@@ -3,7 +3,7 @@ description: >-
   Diario locale per crisi epilettiche e aure, ottimizzato per registrazione
   assistita post-evento e tassonomia in linguaggio naturale verso ILAE.
 publish_to: none
-version: 0.0.1
+version: 0.1.0+2
 
 environment:
   sdk: ^3.4.0

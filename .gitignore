@@ -67,10 +67,16 @@ backups/
 *.pdf
 !assets/**/*.pdf
 
-# File locali degli assistenti AI (CLAUDE.md è invece documentato e versionato
-# di proposito: vedi la sezione "Per chi contribuisce" nel README)
+# File locali degli assistenti AI: restano sul computer di chi sviluppa.
+# L'architettura per chi contribuisce è in docs/ARCHITETTURA.md.
+CLAUDE.md
+AGENTS.md
+.impeccable/
 .claude/
 .cursor/
 .cursorrules
 .aider*
 .mcp.json
+
+# Immagini di lavoro, non usate dal progetto
+/ChatGPT Image*.png
