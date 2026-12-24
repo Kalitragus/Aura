@@ -786,9 +786,13 @@
   "@capturePauseTitle": {
     "description": "Titolo della pausa dopo le domande essenziali."
   },
-  "capturePauseBody": "È tutto salvato. Puoi riposare e aggiungere il resto più tardi.",
+  "capturePauseBody": "Se ricordi altro, scrivilo ora. Se sei stanco, riposa: è tutto salvato.",
   "@capturePauseBody": {
     "description": "Testo della pausa dopo le domande essenziali."
+  },
+  "captureWriteNow": "Scrivi due parole adesso",
+  "@captureWriteNow": {
+    "description": "Pulsante facoltativo della pausa: apre solo il campo di testo, per fissare un ricordo prima di riposare."
   },
   "captureMoreQuestions": "Continua con altre domande",
   "@captureMoreQuestions": {

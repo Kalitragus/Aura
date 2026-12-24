@@ -607,7 +607,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get capturePauseBody =>
-      'Усе збережено. Можна відпочити й додати решту пізніше.';
+      'Якщо згадаєте ще щось, запишіть зараз. Якщо втомилися, відпочиньте: усе збережено.';
+
+  @override
+  String get captureWriteNow => 'Написати кілька слів зараз';
 
   @override
   String get captureMoreQuestions => 'Продовжити з іншими питаннями';

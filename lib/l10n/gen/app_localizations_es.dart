@@ -618,7 +618,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get capturePauseBody =>
-      'Todo está guardado. Puedes descansar y agregar el resto más tarde.';
+      'Si recuerdas algo más, escríbelo ahora. Si sientes cansancio, descansa: todo está guardado.';
+
+  @override
+  String get captureWriteNow => 'Escribe unas palabras ahora';
 
   @override
   String get captureMoreQuestions => 'Continuar con más preguntas';

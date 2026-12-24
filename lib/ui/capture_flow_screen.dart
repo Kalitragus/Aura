@@ -270,6 +270,9 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
   Timer? _noteSave;
   static const _noteSaveDelay = Duration(milliseconds: 800);
 
+  /// Nella pausa la persona ha scelto di scrivere subito due parole.
+  bool _writingNow = false;
+
   /// L'evento è stato eliminato: non va più salvato.
   bool _deleted = false;
 
@@ -337,7 +340,10 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
 
   void _goTo(int index) {
     FocusScope.of(context).unfocus();
-    setState(() => _index = index);
+    setState(() {
+      _index = index;
+      _writingNow = false;
+    });
     eventRepository.update(_event);
   }
 
@@ -385,7 +391,9 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
     return PopScope(
       canPop: canPop,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && _index > 0) _back();
+        if (didPop || _index == 0) return;
+        // Da "due parole" si torna alla pausa, non all'ultima domanda.
+        _writingNow ? _goTo(_index) : _back();
       },
       child: Scaffold(
         appBar: AppBar(
@@ -413,7 +421,8 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
             _PageKind.recorded => _buildRecorded(context),
             _PageKind.question =>
               _buildStep(context, page, isLast: _index == pages.length - 2),
-            _PageKind.pause => _buildPause(context),
+            _PageKind.pause =>
+              _writingNow ? _buildWriteNow(context) : _buildPause(context),
             _PageKind.review =>
               _isAura ? _buildAuraReview(context) : _buildReview(context),
           },
@@ -473,7 +482,10 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
   Widget _buildPause(BuildContext context) {
     final l10n = context.l10n;
     return _MessagePage(
-      figure: const PictogramView(Pictogram.rest, size: 136),
+      // Con il testo molto grande lo spazio serve alle parole.
+      figure: MediaQuery.textScalerOf(context).scale(1) >= 1.4
+          ? null
+          : const PictogramView(Pictogram.rest, size: 136),
       title: l10n.capturePauseTitle,
       body: l10n.capturePauseBody,
       actions: [
@@ -482,8 +494,49 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
           child: Text(l10n.captureEnoughNow),
         ),
         OutlinedButton(
+          onPressed: () => setState(() => _writingNow = true),
+          child: Text(l10n.captureWriteNow, textAlign: TextAlign.center),
+        ),
+        TextButton(
           onPressed: _next,
           child: Text(l10n.captureMoreQuestions, textAlign: TextAlign.center),
+        ),
+      ],
+    );
+  }
+
+  /// Solo il campo di testo, senza suggerimenti: fissa un ricordo che potrebbe
+  /// svanire. È la stessa nota dell'ultima domanda, dove si può completare.
+  Widget _buildWriteNow(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 20, 20, 16),
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  _freeText.question(l10n, witness: _witness),
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineSmall
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
+              ),
+              const SizedBox(height: 16),
+              _buildNoteField(context, autofocus: true),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 16),
+          child: FilledButton(
+            onPressed: _enough,
+            child: Text(l10n.captureEnoughNow),
+          ),
         ),
       ],
     );
@@ -671,6 +724,32 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
     );
   }
 
+  Widget _buildNoteField(BuildContext context, {bool autofocus = false}) {
+    final l10n = context.l10n;
+    return TextField(
+      controller: _noteController,
+      autofocus: autofocus,
+      onChanged: _onNoteChanged,
+      minLines: 4,
+      maxLines: 10,
+      keyboardType: TextInputType.multiline,
+      textCapitalization: TextCapitalization.sentences,
+      style: Theme.of(context).textTheme.bodyLarge,
+      decoration: InputDecoration(
+        labelText:
+            _witness ? l10n.captureWitnessNoteLabel : l10n.captureNoteLabel,
+        hintText: _witness ? l10n.captureWitnessNoteHint : l10n.captureNoteHint,
+        helperText: l10n.captureDictateHelper,
+        helperMaxLines: 2,
+        alignLabelWithHint: true,
+        prefixIcon: const Padding(
+          padding: EdgeInsetsDirectional.only(bottom: 60),
+          child: Icon(Icons.keyboard_voice_outlined),
+        ),
+      ),
+    );
+  }
+
   Widget _buildFreeText(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
@@ -691,28 +770,7 @@ class _CaptureFlowScreenState extends State<CaptureFlowScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
-          controller: _noteController,
-          onChanged: _onNoteChanged,
-          minLines: 4,
-          maxLines: 10,
-          keyboardType: TextInputType.multiline,
-          textCapitalization: TextCapitalization.sentences,
-          style: theme.textTheme.bodyLarge,
-          decoration: InputDecoration(
-            labelText:
-                _witness ? l10n.captureWitnessNoteLabel : l10n.captureNoteLabel,
-            hintText:
-                _witness ? l10n.captureWitnessNoteHint : l10n.captureNoteHint,
-            helperText: l10n.captureDictateHelper,
-            helperMaxLines: 2,
-            alignLabelWithHint: true,
-            prefixIcon: const Padding(
-              padding: EdgeInsetsDirectional.only(bottom: 60),
-              child: Icon(Icons.keyboard_voice_outlined),
-            ),
-          ),
-        ),
+        _buildNoteField(context),
         if (suggestions.isNotEmpty || contextHits.isNotEmpty) ...[
           const SizedBox(height: 20),
           Semantics(
@@ -1168,7 +1226,7 @@ class _MessagePage extends StatelessWidget {
     this.extra,
   });
 
-  final Widget figure;
+  final Widget? figure;
   final String title;
   final String body;
   final Widget? extra;
@@ -1186,8 +1244,10 @@ class _MessagePage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
               child: Column(
                 children: [
-                  ExcludeSemantics(child: figure),
-                  const SizedBox(height: 20),
+                  if (figure != null) ...[
+                    ExcludeSemantics(child: figure!),
+                    const SizedBox(height: 20),
+                  ],
                   Semantics(
                     header: true,
                     liveRegion: true,

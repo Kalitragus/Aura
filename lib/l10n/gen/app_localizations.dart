@@ -1069,8 +1069,14 @@ abstract class AppLocalizations {
   /// Testo della pausa dopo le domande essenziali.
   ///
   /// In it, this message translates to:
-  /// **'È tutto salvato. Puoi riposare e aggiungere il resto più tardi.'**
+  /// **'Se ricordi altro, scrivilo ora. Se sei stanco, riposa: è tutto salvato.'**
   String get capturePauseBody;
+
+  /// Pulsante facoltativo della pausa: apre solo il campo di testo, per fissare un ricordo prima di riposare.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi due parole adesso'**
+  String get captureWriteNow;
 
   /// Pulsante per proseguire con le domande facoltative.
   ///

@@ -111,6 +111,42 @@ void main() {
     await tester.pump();
   });
 
+  testWidgets('pausa: due parole subito, salvate e ritrovate nella bozza',
+      (tester) async {
+    _phone(tester);
+    final event = SeizureEvent(id: 'parole', startedAt: DateTime(2026, 12, 1));
+    Future<void> open() async {
+      await tester.pumpWidget(
+          L10nApp(home: CaptureFlowScreen(key: UniqueKey(), event: event)));
+      await tester.pump();
+      for (var i = 0; i < 4; i++) {
+        await _tap(tester, 'Non ricordo / salta');
+      }
+    }
+
+    await open();
+    await _tap(tester, 'Scrivi due parole adesso');
+    // Solo il campo, già pronto per scrivere o dettare.
+    expect(tester.widget<TextField>(find.byType(TextField)).autofocus, isTrue);
+    await tester.enterText(find.byType(TextField), 'luce strana in cucina');
+    await tester.pump();
+    expect(event.note, 'luce strana in cucina');
+
+    // Indietro torna alla pausa, non all'ultima domanda.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Per ora basta così'), findsOneWidget);
+
+    // Riaprendo, la nota è ancora lì e la bozza resta da completare.
+    await open();
+    await _tap(tester, 'Scrivi due parole adesso');
+    expect(find.text('luce strana in cucina'), findsOneWidget);
+    expect(event.isDraft, isTrue);
+    await _tap(tester, 'Basta così');
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  });
+
   testWidgets('aura: la durata c\'è già, nessuna seconda domanda',
       (tester) async {
     _phone(tester);
@@ -233,12 +269,22 @@ void main() {
             l.captureAnswerQuestions(kind == EventKind.aura ? 3 : 4),
             for (var i = 0; i < (kind == EventKind.aura ? 3 : 4); i++)
               l.captureSkip,
-            l.captureMoreQuestions,
+            l.captureWriteNow,
           ]) {
             expect(tester.takeException(), isNull);
             await tester.tap(find.text(label));
             await tester.pumpAndSettle();
           }
+          // Con la tastiera aperta "Basta così" resta visibile e toccabile.
+          tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          expect(find.text(l.captureEnoughNow).hitTestable(), findsOneWidget);
+          tester.view.viewInsets = FakeViewPadding.zero;
+          await tester.binding.handlePopRoute();
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(l.captureMoreQuestions));
+          await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox());
           await tester.pump();

@@ -604,7 +604,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get capturePauseBody =>
-      'تم حفظ كل شيء. يمكنك أن ترتاح وتضيف الباقي لاحقاً.';
+      'إذا تذكرت شيئاً آخر، فاكتبه الآن. وإذا شعرت بالتعب، فاسترح: كل شيء محفوظ.';
+
+  @override
+  String get captureWriteNow => 'اكتب بضع كلمات الآن';
 
   @override
   String get captureMoreQuestions => 'المتابعة مع أسئلة أخرى';
