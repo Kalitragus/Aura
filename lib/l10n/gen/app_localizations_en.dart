@@ -72,7 +72,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstAidDontTitle => 'What not to do';
 
   @override
-  String get firstAidDont1 => 'Do not hold back their movements.';
+  String get firstAidDont1 => 'Do not restrain their movements.';
 
   @override
   String get firstAidDont2 =>
@@ -622,7 +622,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get captureNarrativeCopied => 'Account copied into your own words.';
+  String get captureNarrativeCopied => 'Account copied to \"Your words\".';
 
   @override
   String get captureNotEnoughDetails =>
@@ -691,11 +691,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Composed from the answers given, without interpreting them.';
 
   @override
-  String get captureNarrativeCopy => 'Copy into your own words to correct it';
+  String get captureNarrativeCopy => 'Copy to \"Your words\" to correct it';
 
   @override
   String get captureNarrativeAlreadyCopied =>
-      'Already copied into your own words';
+      'Already copied to \"Your words\"';
 
   @override
   String get captureRecordedByWitness => 'Recorded by a witness';
@@ -888,22 +888,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarGoToday => 'Go to today';
 
   @override
-  String get calendarOpenReport => 'PDF list and report for the doctor';
+  String get calendarOpenReport => 'List and PDF report for the doctor';
 
   @override
   String get calendarMonthFormat => 'Month';
 
   @override
-  String get calendarNoEventsDay => 'No episode recorded on this day.';
+  String get calendarNoEventsDay => 'No episodes recorded on this day.';
 
   @override
-  String get calendarLegendSeizure => 'Crisis';
+  String get calendarLegendSeizure => 'Seizure';
 
   @override
   String get calendarLegendAura => 'Aura';
 
   @override
-  String get calendarLegendCheckIn => 'Check-in effettuato';
+  String get calendarLegendCheckIn => 'Check-in done';
 
   @override
   String calendarDayHeader(String date, int count) {
@@ -918,29 +918,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get calendarCheckInTitle => 'Check-in del giorno';
+  String get calendarCheckInTitle => 'Check-in for the day';
 
   @override
-  String get calendarCheckInNoDetails => 'Effettuato, senza dettagli.';
+  String get calendarCheckInNoDetails => 'Done, with no details.';
 
   @override
-  String get calendarSleepQuality0 => 'Sleep: very bad.';
+  String get calendarSleepQuality0 => 'Sleep: terrible.';
 
   @override
-  String get calendarSleepQuality1 => 'Sleep: insufficient.';
+  String get calendarSleepQuality1 => 'Sleep: poor.';
 
   @override
-  String get calendarSleepQuality2 => 'Sleep: okay.';
+  String get calendarSleepQuality2 => 'Sleep: so-so.';
 
   @override
   String get calendarSleepQuality3 => 'Sleep: good.';
 
   @override
-  String get calendarSleepQuality4 => 'Sleep: good.';
+  String get calendarSleepQuality4 => 'Sleep: excellent.';
 
   @override
   String calendarSleepHours(String hours) {
-    return 'Sleep hours: $hours.';
+    return 'Hours of sleep: $hours.';
   }
 
   @override
@@ -950,7 +950,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String calendarNote(String note) {
-    return 'Nota: $note';
+    return 'Note: $note';
   }
 
   @override
@@ -961,18 +961,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String calendarProposal(String label) {
-    return 'Proposal to be confirmed by a physician: $label.';
+    return 'Suggestion to be confirmed by a physician: $label.';
   }
 
   @override
-  String get calendarSeizureDraft => 'Crisis to be completed.';
+  String get calendarSeizureDraft => 'Seizure to be completed.';
 
   @override
-  String get calendarRecordedBySelf => 'Registrato da te.';
+  String get calendarRecordedBySelf => 'Recorded by you.';
 
   @override
   String calendarSeizureAt(String time) {
-    return 'Crisis at $time';
+    return 'Seizure at $time';
   }
 
   @override
@@ -981,141 +981,102 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get calendarDeleteEpisode => 'Elimina questo episodio';
+  String get calendarDeleteEpisode => 'Delete this episode';
 
   @override
-  String get patternsTitle => 'Andamento';
+  String get patternsTitle => 'Patterns';
 
   @override
-  String get patternsPeriodLabel => 'Periodo mostrato';
+  String get patternsPeriodLabel => 'Period shown';
 
   @override
-  String get patternsEmptyTitle => 'Sono necessarie ulteriori registrazioni';
+  String get patternsEmptyTitle => 'A few more entries are needed';
 
   @override
   String get patternsEmptyBody =>
-      'To demonstrate a trend, more episodes and some morning check-ins are needed during this period. Continue using the diary when you feel the need: every piece of information helps in the consultation with the doctor.';
+      'To show a pattern, more episodes and a few morning check-ins are needed in this period. Keep using the diary whenever you feel up to it: every piece of information helps when you talk to your doctor.';
 
   @override
   String patternsSoFar(int seizures, int auras) {
-    String _temp0 = intl.Intl.pluralLogic(
-      seizures,
-      locale: localeName,
-      other: 'Crisis: $seizures.',
-      one: 'Crisis: $seizures.',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      auras,
-      locale: localeName,
-      other: 'Aure: $auras.',
-      one: 'Aure: $auras.',
-    );
-    return 'So far in the period. $_temp0 $_temp1';
+    return 'So far in this period. Seizures: $seizures. Auras: $auras.';
   }
 
   @override
-  String get patternsChartMonthTitle => 'Crises and seizures per month';
+  String get patternsChartMonthTitle => 'Seizures and auras by month';
 
   @override
-  String get patternsChartMonthSummary =>
-      'Epileptic seizures and aura occurrences per month.';
+  String get patternsChartMonthSummary => 'Seizures and auras by month.';
 
   @override
-  String get patternsChartDayPartTitle => 'Fascia oraria';
+  String get patternsChartDayPartTitle => 'Time of day';
 
   @override
-  String get patternsChartDayPartSummary => 'Episodes per hour.';
+  String get patternsChartDayPartSummary => 'Episodes by time of day.';
 
   @override
-  String get patternsChartWeekdayTitle => 'Jour de la semaine';
+  String get patternsChartWeekdayTitle => 'Day of the week';
 
   @override
-  String get patternsChartWeekdaySummary =>
-      'Number of episodes per day of the week.';
+  String get patternsChartWeekdaySummary => 'Episodes by day of the week.';
 
   @override
   String patternsChartItem(String label, int seizures, int auras) {
-    String _temp0 = intl.Intl.pluralLogic(
-      seizures,
-      locale: localeName,
-      other: 'Crisis: $seizures.',
-      one: 'Crisis: $seizures.',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      auras,
-      locale: localeName,
-      other: 'Aure: $auras.',
-      one: 'Aure: $auras.',
-    );
-    return '$label. $_temp0 $_temp1';
+    return '$label. Seizures: $seizures. Auras: $auras.';
   }
 
   @override
-  String get patternsLegendSeizures => 'Crisis (barra llena)';
+  String get patternsLegendSeizures => 'Seizures (solid bar)';
 
   @override
-  String get patternsLegendAuras => 'Aure (linea)';
+  String get patternsLegendAuras => 'Auras (striped bar)';
 
   @override
-  String get patternsFactorsTitle =>
-      'Factors influencing check-in on days with seizures';
+  String get patternsFactorsTitle => 'Check-in factors on days with episodes';
 
   @override
-  String get patternsTherapyTitle => 'Therapy';
+  String get patternsTherapyTitle => 'Treatment';
 
   @override
-  String get patternsStatSeizures => 'Crisis';
+  String get patternsStatSeizures => 'Seizures';
 
   @override
   String patternsStatSeizuresSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Crisis during the period: $count.',
-      one: 'Crisis during the period: $count.',
-    );
-    return '$_temp0';
+    return 'Seizures in the period: $count.';
   }
 
   @override
-  String get patternsStatAuras => 'Aure';
+  String get patternsStatAuras => 'Auras';
 
   @override
   String patternsStatAurasSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Aure nel periodo: $count.',
-      one: 'Aure nel periodo: $count.',
-    );
-    return '$_temp0';
+    return 'Auras in the period: $count.';
   }
 
   @override
   String get patternsMedianLabel =>
-      'Mean time between seizures (excluding aura episodes)';
+      'Median interval between seizures (auras excluded)';
 
   @override
   String get patternsMedianNone =>
-      'Average interval between seizures: cannot be calculated, at least two seizures are required.';
+      'Median interval between seizures: cannot be calculated, at least two seizures are needed.';
 
   @override
   String patternsMedianSemantics(String interval) {
-    return 'Average interval between seizures, excluding aura episodes: $interval.';
+    return 'Median interval between seizures, auras excluded: $interval.';
   }
 
   @override
-  String get medsTitle => 'Medications';
+  String get medsTitle => 'Medication';
 
   @override
   String get medsAdd => 'Add medication';
 
   @override
   String get medsIntro =>
-      'This list is intended for reminders and reporting purposes. Do not change medication dosages or schedules without consulting with your doctor.';
+      'This list is used for the reminders and for the report. Do not change the doses or times of your treatment without talking to your doctor.';
 
   @override
-  String get medsTherapyHeader => 'Therapy';
+  String get medsTherapyHeader => 'Treatment';
 
   @override
   String get medsEmpty =>
@@ -1127,113 +1088,88 @@ class AppLocalizationsEn extends AppLocalizations {
       days,
       locale: localeName,
       other: 'Last $days days',
-      one: 'Last $days days',
+      one: 'Last day',
     );
     return '$_temp0';
   }
 
   @override
   String get medsHistoryIntro =>
-      'Tap on a day to view or correct the entries. Also, marking doses not taken helps the doctor to adjust the treatment.';
+      'Tap a day to view or correct the doses. Marking the doses not taken also helps the doctor adjust the treatment.';
 
   @override
-  String get medsNoLogs => 'No medications recorded yet.';
+  String get medsNoLogs => 'No doses recorded yet.';
 
   @override
   String medsDose(String dose) {
-    return 'Dosis: $dose';
+    return 'Dose: $dose';
   }
 
   @override
-  String get medsNoTimes => 'No time set.';
+  String get medsNoTimes => 'No times set.';
 
   @override
   String medsTimes(String times) {
-    return 'Schedules: $times';
+    return 'Times: $times';
   }
 
   @override
-  String get medsStatusActive => 'In therapy';
+  String get medsStatusActive => 'Current';
 
   @override
   String get medsStatusSuspended => 'Suspended';
 
   @override
   String medsEditTooltip(String name) {
-    return 'Modifier $name';
+    return 'Edit $name';
   }
 
   @override
   String medsDeleteTooltip(String name) {
-    return 'Supprimer $name';
+    return 'Delete $name';
   }
 
   @override
   String medsDeleteTitle(String name) {
-    return 'Remove $name?';
+    return 'Delete $name?';
   }
 
   @override
   String get medsDeleteMessage =>
-      'The medication is removed from the therapy and reminders. The already recorded intakes remain in the history, with their name. If you only want to stop it for a period, turn off \"Active\".';
+      'The medication is removed from the treatment and from the reminders. Doses already recorded stay in the history, under its name. If you only want to pause it for a while, turn off \"Active\".';
 
   @override
   String get medsSwitchActive => 'Active';
 
   @override
   String get medsActiveSubtitle =>
-      'Receive reminders and compare against today\'s doses.';
+      'Gets reminders and appears in today\'s doses.';
 
   @override
-  String get medsSuspendedSubtitle =>
-      'Do not set reminders until you reactivate them.';
+  String get medsSuspendedSubtitle => 'No reminders until you turn it back on.';
 
   @override
   String medsSummaryTaken(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Prescriptions: $count.',
-      one: 'Prescriptions: $count.',
-    );
-    return '$_temp0';
+    return 'Taken: $count.';
   }
 
   @override
   String medsSummaryLate(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Delayed: $count.',
-      one: 'Delayed: $count.',
-    );
-    return '$_temp0';
+    return 'Late: $count.';
   }
 
   @override
   String medsSummarySkipped(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Not taken: $count.',
-      one: 'Not taken: $count.',
-    );
-    return '$_temp0';
+    return 'Not taken: $count.';
   }
 
   @override
   String medsSummaryOpen(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'To be indicated: $count.',
-      one: 'To be indicated: $count.',
-    );
-    return '$_temp0';
+    return 'To be marked: $count.';
   }
 
   @override
-  String get medsToday => 'Aujourd\'hui';
+  String get medsToday => 'Today';
 
   @override
   String medsDoseLine(String time, String name) {
@@ -1246,54 +1182,54 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get medsDoseScheduled => 'Planned';
+  String get medsDoseScheduled => 'Scheduled';
 
   @override
-  String get medsDoseNotIndicated => 'Not yet indicated';
+  String get medsDoseNotIndicated => 'Not marked yet';
 
   @override
-  String get medsTimePickerHelp => 'Dosage time';
+  String get medsTimePickerHelp => 'Dose time';
 
   @override
-  String get medsNameRequired => 'Écrire le nom du médicament';
+  String get medsNameRequired => 'Enter the name of the medication';
 
   @override
-  String get medsNew => 'Nouveau médicament';
+  String get medsNew => 'New medication';
 
   @override
-  String get medsEdit => 'Modifier médicament';
+  String get medsEdit => 'Edit medication';
 
   @override
-  String get medsNameLabel => 'Nom du médicament';
+  String get medsNameLabel => 'Name of the medication';
 
   @override
-  String get medsDoseLabel => 'Dose (as you write it)';
+  String get medsDoseLabel => 'Dose (the way you write it)';
 
   @override
-  String get medsDoseHint => 'Es. 500 mg, 1 comprimido';
+  String get medsDoseHint => 'E.g. 500 mg, 1 tablet';
 
   @override
-  String get medsTimesHeader => 'Horarios';
+  String get medsTimesHeader => 'Times';
 
   @override
   String get medsNoTimesEditor =>
-      'No time. Without times, reminders do not arrive.';
+      'No times. Without times, no reminders are sent.';
 
   @override
   String medsChangeTime(String time) {
-    return 'Cambiar horario $time';
+    return 'Change time $time';
   }
 
   @override
   String medsRemoveTime(String time) {
-    return 'Eliminar horario $time';
+    return 'Remove time $time';
   }
 
   @override
-  String get medsAddTime => 'Añadir horario';
+  String get medsAddTime => 'Add time';
 
   @override
-  String get medsActiveNow => 'In therapy now';
+  String get medsActiveNow => 'Currently taking';
 
   @override
   String get medsActiveNowSubtitle => 'Turn off to mark it as suspended.';
@@ -1306,17 +1242,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactsCallsNote =>
-      'The calls and messages are only initiated when you manually trigger them: the app does not send notifications on its own.';
+      'Calls and messages start only when you tap them: the app does not alert anyone on its own.';
 
   @override
   String get contactsHeader => 'Emergency contacts';
 
   @override
-  String get contactsEmpty =>
-      'No contact. Add a person to call in case of need.';
+  String get contactsEmpty => 'No contacts. Add someone to call if needed.';
 
   @override
-  String get contactsAdd => 'Añadir contacto';
+  String get contactsAdd => 'Add contact';
 
   @override
   String contactsCall(String name) {
@@ -1325,21 +1260,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactsCallFailed =>
-      'It was not possible to initiate the call. Check the number.';
+      'The call could not be started. Check the number.';
 
   @override
   String contactsEditTooltip(String name) {
-    return 'Modificar $name';
+    return 'Edit $name';
   }
 
   @override
   String contactsDeleteTooltip(String name) {
-    return 'Eliminar $name';
+    return 'Delete $name';
   }
 
   @override
   String contactsDeleteTitle(String name) {
-    return 'Eliminar $name?';
+    return 'Delete $name?';
   }
 
   @override
@@ -1347,22 +1282,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'The contact will no longer appear on the SOS screen.';
 
   @override
-  String get contactsNew => 'Nuevo contacto';
+  String get contactsNew => 'New contact';
 
   @override
-  String get contactsEdit => 'Modificar contacto';
+  String get contactsEdit => 'Edit contact';
 
   @override
   String get contactsNameLabel => 'Name';
 
   @override
-  String get contactsPhoneLabel => 'Phone number';
+  String get contactsPhoneLabel => 'Phone';
 
   @override
   String get contactsRelationLabel => 'Relationship (optional)';
 
   @override
-  String get contactsRelationHint => 'e.g., sister, colleague, neighbor';
+  String get contactsRelationHint => 'E.g. sister, colleague, neighbor';
 
   @override
   String get contactsNameRequired => 'Enter a name';
@@ -1372,18 +1307,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contactsInstructionsHeader =>
-      'Instructions for those who assist me';
+      'Instructions for the person helping me';
 
   @override
   String get contactsInstructionsIntro =>
-      'Appears on the SOS screen and when a witness uses the app. Write only what you have agreed with your doctor.';
+      'They appear on the SOS screen and when a witness uses the app. Write only what you have agreed with your doctor.';
 
   @override
   String get contactsInstructionsHint =>
-      'I have an emergency treatment prescribed, and I know where it is located; who to notify; what helps me when I recover.';
+      'E.g.: I have a prescribed emergency medication and where it is kept; who to notify; what helps me while I recover.';
 
   @override
-  String get contactsInstructionsSaved => 'Saved instructions.';
+  String get contactsInstructionsSaved => 'Instructions saved.';
 
   @override
   String get contactsInstructionsSave => 'Save instructions';
@@ -1395,52 +1330,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppearance => 'Appearance';
 
   @override
-  String get settingsThemeSystem => 'Como el teléfono';
+  String get settingsThemeSystem => 'Same as phone';
 
   @override
-  String get settingsThemeLight => 'Claro';
+  String get settingsThemeLight => 'Light';
 
   @override
-  String get settingsThemeDark => 'Oscuro';
+  String get settingsThemeDark => 'Dark';
 
   @override
-  String get settingsHighContrast => 'Alto contraste';
+  String get settingsHighContrast => 'High contrast';
 
   @override
   String get settingsHighContrastSubtitle =>
-      'Colores más nítidos, bordes más evidentes.';
+      'Sharper colors, more visible borders.';
 
   @override
   String settingsTextSize(String percent) {
-    return 'Tamaño del texto: $percent';
+    return 'Text size: $percent';
   }
 
   @override
-  String get settingsPreview => 'Vista previa';
+  String get settingsPreview => 'Preview';
 
   @override
-  String get settingsPreviewQuestion => '¿Cómo te sientes ahora?';
+  String get settingsPreviewQuestion => 'How do you feel right now?';
 
   @override
-  String get settingsPreviewSkip => 'Siempre puedes responder \"No recuerdo\".';
+  String get settingsPreviewSkip =>
+      'You can always answer \"I don\'t remember\".';
 
   @override
-  String get settingsReminders => 'Recordatorios';
+  String get settingsReminders => 'Reminders';
 
   @override
   String get settingsRemindersIntro =>
-      'Notifications only on the phone. The text is neutral: no names of medications or the word \"seizure\" appear.';
+      'Notifications on the phone only. The text is neutral: no medication names and no mention of the word \"seizure\".';
 
   @override
   String get settingsNotificationsDenied =>
-      'Notifications are not permitted for Aura. You can enable them from the phone\'s settings and then try again here.';
+      'Notifications are not allowed for Aura. You can turn them on in the phone\'s settings and then try again here.';
 
   @override
   String get settingsMorningCheckIn => 'Morning check-in';
 
   @override
   String get settingsMorningCheckInSubtitle =>
-      'A reminder to indicate how the night went.';
+      'A reminder to note how the night went.';
 
   @override
   String get settingsCheckInTime => 'Check-in time';
@@ -1450,26 +1386,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsMedRemindersSubtitle =>
-      'At the times entered in the \"Medications\" section, for medications being taken.';
+      'At the times entered in Medication, for the medication you are currently taking.';
 
   @override
   String get settingsPrivacy => 'Privacy';
 
   @override
   String get settingsPrivacyLocal =>
-      'The diary, medications, check-ins, and contacts are only stored on this phone, saved in encrypted form.';
+      'The diary, medication, check-ins and contacts stay on this phone only, saved in encrypted form.';
 
   @override
   String get settingsPrivacyOffline =>
-      'The app does not use the internet: it has no servers, accounts, or usage statistics, and it does not send your data to anyone.';
+      'The app does not use the internet: it has no servers, accounts or usage statistics, and it does not send your data to anyone.';
 
   @override
   String get settingsPrivacySos =>
-      'The SOS button calls or prepares a message for your contacts only when you touch it. No automatic sending.';
+      'The SOS button calls your contacts or prepares a message for them only when you tap it. Nothing is sent automatically.';
 
   @override
   String get settingsPrivacyPdf =>
-      'You, the physician, share the PDF with the patient and their caregiver as you see fit, at the time and with the person you choose. Once shared, it is no longer encrypted: the recipient can read it.';
+      'You are the one who shares the PDF for the doctor, when and with whom you want. Once shared, it is no longer encrypted: whoever receives it can read it.';
 
   @override
   String get settingsLanguage => 'Language';
@@ -1478,27 +1414,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppLanguage => 'App language';
 
   @override
-  String get settingsReportLanguage => 'Language for the medical report';
+  String get settingsReportLanguage => 'Language of the report for the doctor';
 
   @override
-  String get settingsReportBengaliUnavailable =>
-      'The report in Bengali is not available: choose another language for the doctor';
+  String get moreTitle => 'More';
 
   @override
-  String get moreTitle => 'Other';
+  String get moreMeds => 'Medication';
 
   @override
-  String get moreMeds => 'Medications';
-
-  @override
-  String get moreMedsSubtitle => 'Treatment, schedule, and medications';
+  String get moreMedsSubtitle => 'Treatment, times and doses taken';
 
   @override
   String get moreContacts => 'Contacts & SOS';
 
   @override
   String get moreContactsSubtitle =>
-      'Who to call and instructions for those who assist you';
+      'Who to call and instructions for the person helping you';
 
   @override
   String get moreReport => 'Report for the doctor';
@@ -1519,11 +1451,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportExportTooltip => 'Export PDF for the doctor';
 
   @override
-  String get reportNothingToExport => 'Nothing to export at this time.';
+  String get reportNothingToExport => 'Nothing to export in this period.';
 
   @override
-  String get reportPdfFailed =>
-      'It was not possible to create the PDF. Try again.';
+  String get reportPdfFailed => 'The PDF could not be created. Try again.';
 
   @override
   String get reportPeriodLabel => 'Report period';
@@ -1532,52 +1463,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportPeriodAll => 'All';
 
   @override
-  String get reportPdfLanguage => 'PDF language for the doctor';
+  String get reportPdfLanguage => 'Language of the PDF for the doctor';
 
   @override
   String get reportCreatePdf => 'Create the PDF for the doctor';
 
   @override
-  String get reportNoEvents => 'No events recorded during this period.';
+  String get reportNoEvents => 'No events recorded in this period.';
 
   @override
-  String get reportCareTitle => 'Treatment and medications';
+  String get reportCareTitle => 'Treatment and doses';
 
   @override
   String get reportNoMeds =>
-      'No medication entered. You can add them from Other, Medications.';
+      'No medication entered. You can add it from More, Medication.';
 
   @override
   String reportDose(String dose) {
-    return 'Dosis: $dose';
+    return 'Dose: $dose';
   }
 
   @override
   String reportTimes(String times) {
-    return 'Schedules: $times';
+    return 'Times: $times';
   }
 
   @override
-  String get reportMedActive => 'In therapy.';
+  String get reportMedActive => 'Current.';
 
   @override
   String get reportMedSuspended => 'Suspended.';
 
   @override
-  String get reportPatternsTitle => 'Status';
+  String get reportPatternsTitle => 'Patterns';
 
   @override
   String get reportPatternsNotEnough =>
-      'Insufficient data yet to describe a trend during this period.';
+      'Not enough data yet to describe a pattern in this period.';
 
   @override
   String get reportDraft => 'Draft to complete';
 
   @override
-  String get reportInsufficient => 'Insufficient details';
+  String get reportInsufficient => 'Not enough details';
 
   @override
-  String get reportFieldSeparator => ':';
+  String get reportFieldSeparator => ': ';
 
   @override
   String get reportFieldReporter => 'Recorded by';
@@ -1589,16 +1520,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportReporterSelf => 'the person themselves';
 
   @override
-  String get reportFieldContext => 'Contextual factors';
+  String get reportFieldContext => 'Context factors';
 
   @override
   String get reportFieldMood => 'Mood';
 
   @override
-  String get reportFieldMeds => 'Medications';
+  String get reportFieldMeds => 'Medication';
 
   @override
-  String get reportFieldMissedDoses => 'Dose not taken';
+  String get reportFieldMissedDoses => 'Doses not taken';
 
   @override
   String get reportFieldDuration => 'Duration';

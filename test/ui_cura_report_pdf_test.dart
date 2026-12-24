@@ -7,6 +7,7 @@ import 'package:aura/services/report_pdf.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   const s = ReportStringsIt();
 
   group('report: testi condivisi', () {
@@ -42,6 +43,12 @@ void main() {
     test('intlLocale non lancia senza dati di locale caricati', () {
       expect(() => formatDate(DateTime(2026, 1, 2), 'ar'), returnsNormally);
       expect(intlLocale('zz'), 'en_US');
+    });
+
+    test('inglese: mese in lettere, nessuna data ambigua', () {
+      expect(formatDate(DateTime(2026, 12, 4), 'en'), '4 Dec 2026');
+      expect(formatDateTime(DateTime(2026, 12, 4, 6, 30), 'en'),
+          '4 Dec 2026 06:30');
     });
 
     test('lingua del PDF sconosciuta: ripiega sull\'italiano', () {
@@ -104,21 +111,23 @@ void main() {
         id: '1',
         startedAt: DateTime(2026, 12, 1, 7, 30),
         descriptorKeys: {'fainted', 'aware_no_control', 'stiffening'},
-        note: 'فقدت الوعي — 我晕倒了 — Я знепритомніла',
+        note: 'فقدت الوعي — Я знепритомніла — mal au cœur, ¿qué pasó?',
       ),
     ];
 
     test('lingue che richiedono i font Noto', () {
       expect(pdfNeedsUnicodeFonts('ar'), isTrue);
-      expect(pdfNeedsUnicodeFonts('zh'), isTrue);
+      expect(pdfNeedsUnicodeFonts('fr'), isTrue);
+      expect(pdfNeedsUnicodeFonts('es'), isTrue);
       expect(pdfNeedsUnicodeFonts('uk'), isTrue);
       expect(pdfNeedsUnicodeFonts('it'), isFalse);
       expect(pdfFontAssetsFor('ar').base, PdfFontAssets.notoSansArabic);
-      expect(pdfFontAssetsFor('zh').fallback, [PdfFontAssets.notoSansSC]);
+      expect(pdfFontAssetsFor('fr').base, PdfFontAssets.notoSans);
+      expect(pdfFontAssetsFor('es').base, PdfFontAssets.notoSans);
       expect(pdfFontAssetsFor('uk').base, PdfFontAssets.notoSans);
     });
 
-    for (final lang in ['ar', 'zh', 'uk']) {
+    for (final lang in ['ar', 'uk', 'fr', 'es']) {
       test('$lang: i font variabili si caricano e il PDF si genera', () async {
         final fonts = await loadPdfFonts(lang, load: fromDisk);
         final bytes = await buildReportPdf(
@@ -134,10 +143,23 @@ void main() {
       });
     }
 
-    test('bengalese: il PDF si genera in italiano coi font standard', () async {
-      final bytes = await buildReportPdf(events, languageCode: 'bn');
+    test('lingua tolta (bn): il PDF si genera in italiano coi font standard',
+        () async {
+      final bytes = await buildReportPdf(
+          [SeizureEvent(id: '1', startedAt: DateTime(2026, 12, 1), note: 'è')],
+          languageCode: 'bn');
       expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
       expect(String.fromCharCodes(bytes), isNot(contains('/FontFile2')));
+    });
+
+    test('italiano: note in altri alfabeti non spariscono (font Noto)',
+        () async {
+      expect(pdfSafeLosesText('mal au cœur'), isTrue);
+      expect(pdfSafeLosesText('فقدت الوعي'), isTrue);
+      expect(pdfSafeLosesText('Я'), isTrue);
+      expect(pdfSafeLosesText('è — “ok” … 🙂'), isFalse);
+      final bytes = await buildReportPdf(events);
+      expect(String.fromCharCodes(bytes), contains('/FontFile2'));
     });
   });
 }

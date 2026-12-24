@@ -57,15 +57,16 @@ List<String> contextLabelList(Iterable<String> keys,
 ///
 /// [from]/[to] limitano eventi e assunzioni (null = nessun limite).
 ///
-/// Lingua: [languageCode] passa da [resolveReportLanguage] (il bengalese non
-/// è una lingua del PDF → italiano). Testi del report da [reportStringsFor],
+/// Lingua: [languageCode] passa da [resolveReportLanguage] (codice
+/// sconosciuto → italiano). Testi del report da [reportStringsFor],
 /// etichette di descrittori/fattori, categoria ILAE, confidenza e conflitti
 /// da `domainStringsFor`, racconto da [narrativeStringsFor]: tutti nella
 /// lingua del report.
 ///
 /// Font: senza [font] si usano i font standard del PDF (solo Latin-1, i
 /// caratteri fuori vengono sostituiti da [pdfSafe]). Per le lingue che ne
-/// hanno bisogno ([pdfNeedsUnicodeFonts]: arabo, ucraino, cinese) i font Noto
+/// hanno bisogno ([pdfNeedsUnicodeFonts]: arabo, ucraino, francese,
+/// spagnolo) i font Noto
 /// vengono caricati dagli asset con [loadPdfFonts] se non sono passati:
 /// mai font scaricati a runtime.
 Future<Uint8List> buildReportPdf(
@@ -81,7 +82,14 @@ Future<Uint8List> buildReportPdf(
   List<pw.Font> fontFallback = const [],
 }) async {
   final lang = resolveReportLanguage(languageCode);
-  if (font == null && pdfNeedsUnicodeFonts(lang)) {
+  // Anche un report in italiano può contenere note in arabo, cirillico o con
+  // «œ»: coi font standard quei caratteri sparirebbero in silenzio.
+  final freeText = [
+    for (final e in events) e.note ?? '',
+    for (final m in medications) ...[m.name, m.doseLabel],
+  ];
+  if (font == null &&
+      (pdfNeedsUnicodeFonts(lang) || freeText.any(pdfSafeLosesText))) {
     final f = await loadPdfFonts(lang);
     font = f.base;
     boldFont ??= f.bold;
@@ -118,7 +126,23 @@ Future<Uint8List> buildReportPdf(
   }
 
   final narrator = EventNarrator(narrativeStringsFor(lang));
-  final rows = <List<String>>[];
+  // Testo libero in arabo dentro un report da sinistra a destra: serve la
+  // direzione giusta, e il font arabo come base (non come ripiego), altrimenti
+  // le lettere escono staccate.
+  Object cell(String v) => !standardFonts && !s.isRtl && _hasArabic(v)
+      ? pw.Text(v,
+          style: pw.TextStyle(
+            fontSize: 8,
+            font: fontFallback.firstOrNull,
+            fontFallback: [if (font != null) font],
+          ),
+          textDirection: pw.TextDirection.rtl)
+      : safe(v);
+  // Il pacchetto pdf dispone sempre le colonne da sinistra: in arabo la prima
+  // (data, farmaco) deve stare a destra.
+  List<T> columns<T>(Iterable<T> v) =>
+      s.isRtl ? v.toList().reversed.toList() : v.toList();
+  final rows = <List<Object>>[];
   for (final e in sorted) {
     final r = classifier.classify(e.descriptorKeys);
     final String category;
@@ -149,7 +173,10 @@ Future<Uint8List> buildReportPdf(
       e.reporter == Reporter.witness ? s.yes : s.no,
       e.contextKeys.isEmpty
           ? s.empty
-          : s.joinList(contextLabelList(e.contextKeys, lang)),
+          : s.joinList([
+              for (final k in e.contextKeys)
+                ds.contextLabel(k, witness: e.reporter == Reporter.witness)
+            ]),
       familyLabels(e, "Stato d'animo"),
       familyLabels(e, 'Farmaci'),
       familyLabels(e, 'Dosi saltate'),
@@ -158,7 +185,7 @@ Future<Uint8List> buildReportPdf(
       clinical.isEmpty ? s.empty : s.joinList(clinical),
       note.isEmpty ? s.empty : note,
       e.isDraft ? s.statusDraft : s.statusCompleted,
-    ].map(safe).toList());
+    ].map(cell).toList());
   }
 
   final now = DateTime.now();
@@ -297,7 +324,14 @@ Future<Uint8List> buildReportPdf(
             text(s.pageFooter(context.pageNumber, context.pagesCount), size: 8),
       ),
       build: (context) => [
-        pw.Header(level: 0, child: text(s.title, size: 20, bold: true)),
+        pw.Header(
+          level: 0,
+          // A tutta larghezza: in arabo il titolo parte da destra.
+          child: pw.SizedBox(
+            width: double.infinity,
+            child: text(s.title, size: 20, bold: true),
+          ),
+        ),
         text(s.generatedOn(formatDateTime(now, loc), periodLabel),
             color: PdfColors.grey700),
         pw.SizedBox(height: 8),
@@ -318,12 +352,16 @@ Future<Uint8List> buildReportPdf(
           text(s.therapyNone)
         else
           pw.TableHelper.fromTextArray(
-            headers: [s.colMedication, s.colDose, s.colTimes, s.colStatus]
-                .map(safe)
-                .toList(),
+            context: context,
+            headers: columns([
+              s.colMedication,
+              s.colDose,
+              s.colTimes,
+              s.colStatus
+            ].map(safe)),
             data: [
               for (final m in medications)
-                [
+                columns([
                   m.name,
                   m.doseLabel.trim().isEmpty ? s.empty : m.doseLabel.trim(),
                   m.times.isEmpty
@@ -331,7 +369,7 @@ Future<Uint8List> buildReportPdf(
                       : s.joinList(_sortedTimes(m.times)
                           .map((t) => formatDayTime(t, loc))),
                   m.active ? s.medActive : s.medSuspended,
-                ].map(safe).toList(),
+                ].map(cell)),
             ],
             headerStyle:
                 const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 9),
@@ -355,8 +393,9 @@ Future<Uint8List> buildReportPdf(
           text(s.eventsNone)
         else
           pw.TableHelper.fromTextArray(
-            headers: s.eventColumns.map(safe).toList(),
-            data: rows,
+            context: context,
+            headers: columns(s.eventColumns.map(safe)),
+            data: rows.map(columns).toList(),
             headerStyle:
                 const pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 8),
             cellStyle: const pw.TextStyle(fontSize: 8),
@@ -365,21 +404,7 @@ Future<Uint8List> buildReportPdf(
             headerAlignment: cellAlign,
             tableDirection: direction,
             headerDirection: direction,
-            columnWidths: const {
-              0: pw.FlexColumnWidth(1.3),
-              1: pw.FlexColumnWidth(0.7),
-              2: pw.FlexColumnWidth(1.8),
-              3: pw.FlexColumnWidth(0.8),
-              4: pw.FlexColumnWidth(1.4),
-              5: pw.FlexColumnWidth(1.0),
-              6: pw.FlexColumnWidth(1.1),
-              7: pw.FlexColumnWidth(0.9),
-              8: pw.FlexColumnWidth(1.0),
-              9: pw.FlexColumnWidth(0.9),
-              10: pw.FlexColumnWidth(1.8),
-              11: pw.FlexColumnWidth(1.4),
-              12: pw.FlexColumnWidth(0.7),
-            },
+            columnWidths: columns(_eventColumnWidths(lang)).asMap(),
           ),
 
         // ------------------------------------------- racconto degli episodi
@@ -402,32 +427,60 @@ Future<Uint8List> buildReportPdf(
   return doc.save();
 }
 
+/// Equivalenti Latin-1 usati da [pdfSafe].
+const _latin1Fallback = {
+  0x2014: '-', // trattino lungo
+  0x2013: '-', // trattino medio
+  0x2018: "'", 0x2019: "'", // apostrofi tipografici
+  0x201C: '"', 0x201D: '"', // virgolette tipografiche
+  0x2026: '...', // puntini
+  0x2022: '-', // pallino
+  0x2264: '<=', 0x2265: '>=',
+  0x2192: '->',
+  0x00A0: ' ',
+  0x202F: ' ', // spazio stretto (separatori intl)
+};
+
 /// I font standard del PDF coprono solo Latin-1: i caratteri fuori (trattini
 /// lunghi, apostrofi tipografici, emoji delle note) sparirebbero in silenzio.
 /// Li sostituiamo con equivalenti leggibili. Non serve con font Unicode.
 String pdfSafe(String s) {
-  const map = {
-    0x2014: '-', // trattino lungo
-    0x2013: '-', // trattino medio
-    0x2018: "'", 0x2019: "'", // apostrofi tipografici
-    0x201C: '"', 0x201D: '"', // virgolette tipografiche
-    0x2026: '...', // puntini
-    0x2022: '-', // pallino
-    0x2264: '<=', 0x2265: '>=',
-    0x2192: '->',
-    0x00A0: ' ',
-    0x202F: ' ', // spazio stretto (separatori intl)
-  };
   final out = StringBuffer();
   for (final r in s.runes) {
     if (r <= 0xFF && r != 0xA0) {
       out.writeCharCode(r);
     } else {
-      out.write(map[r] ?? '');
+      out.write(_latin1Fallback[r] ?? '');
     }
   }
   return out.toString();
 }
+
+/// Vero se [pdfSafe] perderebbe lettere di [s] (altri alfabeti, «œ»…). Emoji e
+/// simboli non contano: non li ha nemmeno il font Noto Sans.
+bool pdfSafeLosesText(String s) => s.runes.any((r) =>
+    r > 0xFF &&
+    !_latin1Fallback.containsKey(r) &&
+    (r < 0x2000 || (r >= 0xFB50 && r <= 0xFEFC)));
+
+/// Larghezze della tabella eventi, nell'ordine di `eventColumns`. Scelte perché
+/// le parole lunghe («Chronométrée», «Medicamentos», «Неприйняті») non si
+/// spezzino.
+List<pw.TableColumnWidth> _eventColumnWidths(String lang) => [
+      for (final w in lang == 'uk'
+          ? const [
+              1.05, 0.8, 1.6, 0.95, 1.35, 1.2, 1.15, //
+              1.25, 1.4, 1.45, 1.5, 1.05, 1.15,
+            ]
+          : const [
+              1.05, 0.75, 1.8, 1.02, 1.3, 1.05, 1.35, //
+              0.9, 1.35, 1.15, 1.65, 1.25, 0.9,
+            ])
+        pw.FlexColumnWidth(w),
+    ];
+
+bool _hasArabic(String v) => v.runes
+    .any((r) => (r >= 0x600 && r <= 0x6FF) || (r >= 0x750 && r <= 0x77F));
 
 List<DayTime> _sortedTimes(List<DayTime> times) => [...times]
   ..sort((a, b) => (a.hour * 60 + a.minute).compareTo(b.hour * 60 + b.minute));

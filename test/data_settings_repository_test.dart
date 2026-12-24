@@ -85,20 +85,22 @@ void main() {
       var notified = 0;
       repo.addListener(() => notified++);
       repo.setLanguage('ar');
-      repo.setReportLanguage('zh');
+      repo.setReportLanguage('fr');
       expect(notified, 2);
       await repo.flush();
 
       final reloaded = newRepo(MemorySecureKeyStore(keys.values));
       await reloaded.load();
       expect(reloaded.settings.languageCode, 'ar');
-      expect(reloaded.settings.reportLanguageCode, 'zh');
+      expect(reloaded.settings.reportLanguageCode, 'fr');
 
-      // Il bengalese c'è nell'app ma non nel PDF: il report resta italiano.
-      repo.setLanguage('bn');
-      repo.setReportLanguage('bn');
-      expect(repo.settings.languageCode, 'bn');
-      expect(repo.settings.reportLanguageCode, 'it');
+      // Lingue tolte (cinese, bengalese): chi le aveva scelte torna ai default.
+      for (final removed in ['zh', 'bn']) {
+        repo.setLanguage(removed);
+        repo.setReportLanguage(removed);
+        expect(repo.settings.languageCode, isNull);
+        expect(repo.settings.reportLanguageCode, 'it');
+      }
 
       // Codici sconosciuti: app → lingua di sistema, report → italiano.
       repo.setLanguage('xx');

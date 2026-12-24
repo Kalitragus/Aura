@@ -185,7 +185,7 @@ void main() {
       expect(AuraApp.localeFor(AppSettings(languageCode: 'ar')),
           const Locale('ar'));
       expect(AuraApp.supportedLocales.map((l) => l.languageCode),
-          ['it', 'en', 'ar', 'uk', 'zh', 'bn']);
+          ['it', 'en', 'ar', 'uk', 'fr', 'es']);
     });
 
     testWidgets('localeTagOf e intl producono date in italiano',

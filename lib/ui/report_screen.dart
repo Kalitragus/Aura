@@ -66,7 +66,7 @@ class _ReportScreenState extends State<ReportScreen> {
     }
     final language = effectiveReportLanguage(settingsRepository.settings);
     try {
-      // Arabo, ucraino e cinese escono dal Latin-1 dei font standard del PDF:
+      // Arabo, ucraino, francese e spagnolo escono dal Latin-1 dei font standard del PDF:
       // si usano i font Noto inclusi negli asset (mai scaricati).
       final fonts =
           pdfNeedsUnicodeFonts(language) ? await loadPdfFonts(language) : null;
@@ -143,8 +143,7 @@ class _ReportScreenState extends State<ReportScreen> {
                 ),
                 const _Disclaimer(),
                 _Summary(events: events),
-                // Stessa impostazione di Impostazioni > Lingua del report: il
-                // bengalese non c'è (il PDF non compone le sue legature).
+                // Stessa impostazione di Impostazioni > Lingua del report.
                 Padding(
                   padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
                   child: DropdownButtonFormField<String>(

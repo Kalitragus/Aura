@@ -9,7 +9,7 @@ import 'package:pdf/widgets.dart' as pw;
 /// Il PDF usa **istanze statiche** Regular (wght 400) e Bold (wght 700),
 /// ricavate dai font variabili con fontTools `varLib.instancer`
 /// (2026-12-22): la libreria `pdf` dei variabili legge solo l'istanza
-/// predefinita (niente grassetto; per SC il Thin). Vedi RIFACIMENTO.md §10.
+/// predefinita (niente grassetto).
 abstract final class PdfFontAssets {
   static const notoSans = 'assets/fonts/static/NotoSans-Regular.ttf';
   static const notoSansBold = 'assets/fonts/static/NotoSans-Bold.ttf';
@@ -17,12 +17,6 @@ abstract final class PdfFontAssets {
       'assets/fonts/static/NotoSansArabic-Regular.ttf';
   static const notoSansArabicBold =
       'assets/fonts/static/NotoSansArabic-Bold.ttf';
-  static const notoSansSC = 'assets/fonts/static/NotoSansSC-Regular.ttf';
-  static const notoSansSCBold = 'assets/fonts/static/NotoSansSC-Bold.ttf';
-
-  /// Incluso per l'app; nel PDF il bengalese non c'è (legature non composte
-  /// dalla libreria `pdf`, vedi docs/RIFACIMENTO.md §8).
-  static const notoSansBengali = 'assets/fonts/NotoSansBengali-Variable.ttf';
 }
 
 /// Font di un PDF: base, grassetto e fallback per i caratteri mancanti.
@@ -35,10 +29,11 @@ class PdfFonts {
   final List<pw.Font> fallback;
 }
 
-/// Vero se la lingua del report esce dal Latin-1 dei font standard del PDF
-/// (arabo, ucraino, cinese): servono i font Noto.
+/// Vero se la lingua del report può uscire dal Latin-1 dei font standard del
+/// PDF: servono i font Noto. Arabo e ucraino per l'alfabeto; francese e
+/// spagnolo per œ, apostrofi e spazi tipografici, che andrebbero persi.
 bool pdfNeedsUnicodeFonts(String languageCode) =>
-    const {'ar', 'uk', 'zh'}.contains(languageCode);
+    const {'ar', 'uk', 'fr', 'es'}.contains(languageCode);
 
 /// Asset di base, grassetto e fallback per [languageCode].
 ({String base, String bold, List<String> fallback}) pdfFontAssetsFor(
@@ -49,16 +44,12 @@ bool pdfNeedsUnicodeFonts(String languageCode) =>
           bold: PdfFontAssets.notoSansArabicBold,
           fallback: const [PdfFontAssets.notoSans],
         ),
-      // Base NotoSans per latino e cifre, ideogrammi dal fallback SC.
-      'zh' => (
-          base: PdfFontAssets.notoSans,
-          bold: PdfFontAssets.notoSansBold,
-          fallback: const [PdfFontAssets.notoSansSC],
-        ),
       _ => (
           base: PdfFontAssets.notoSans,
           bold: PdfFontAssets.notoSansBold,
-          fallback: const <String>[],
+          // Note scritte in arabo in un report in un'altra lingua (frequente
+          // per chi usa l'app in francese).
+          fallback: const [PdfFontAssets.notoSansArabic],
         ),
     };
 

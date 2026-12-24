@@ -752,10 +752,6 @@
   "@settingsReportLanguage": {
     "description": "Etichetta del selettore della lingua del PDF per il medico, indipendente dalla lingua dell'app."
   },
-  "settingsReportBengaliUnavailable": "Il report in bengalese non è disponibile: scegli un'altra lingua per il medico",
-  "@settingsReportBengaliUnavailable": {
-    "description": "Nota: il PDF non può essere creato in bengalese."
-  },
   "moreTitle": "Altro",
   "@moreTitle": {
     "description": "Titolo della scheda Altro."

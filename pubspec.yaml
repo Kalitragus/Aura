@@ -46,8 +46,7 @@ flutter:
     - assets/fonts/static/
   # Font Noto (OFL, assets/fonts/OFL.txt): tema dell'app (fontFamilyFallback)
   # e report PDF (lib/services/pdf_fonts.dart). Nessun font scaricato a
-  # runtime. Si dichiarano i singoli file: NotoSansSC-subset-unicodes.txt
-  # non è un asset.
+  # runtime.
   fonts:
     - family: NotoSans
       fonts:
@@ -55,15 +54,6 @@ flutter:
     - family: NotoSansArabic
       fonts:
         - asset: assets/fonts/NotoSansArabic-Variable.ttf
-    - family: NotoSansBengali
-      fonts:
-        - asset: assets/fonts/NotoSansBengali-Variable.ttf
-    # SC: istanze statiche (sottoinsieme GB2312), servono anche al PDF.
-    - family: NotoSansSC
-      fonts:
-        - asset: assets/fonts/static/NotoSansSC-Regular.ttf
-        - asset: assets/fonts/static/NotoSansSC-Bold.ttf
-          weight: 700
 
 # Icona app (Android) + favicon/icone web generate dal logo.
 # Rigenera con: dart run flutter_launcher_icons

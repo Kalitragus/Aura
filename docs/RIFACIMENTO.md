@@ -138,6 +138,9 @@ Prima prova: "esordio focale" è diventato "Sudden onset" e il disclaimer è div
 - **i termini ILAE e il disclaimer NON si traducono col modello**: si usa il glossario fisso qui sotto;
 - ogni testo clinico tradotto va riletto, eventualmente con MedGemma, prima di finire nell'app o nel PDF.
 
+Francese e spagnolo hanno il loro glossario in `lib/l10n/glossary/glossary_{fr,es}.json`, con i termini delle traduzioni ufficiali ILAE:
+«conscience préservée / altération de la conscience», «conciencia preservada / alteración de la conciencia», «début / inicio» focale, generalizzato, sconosciuto.
+
 | Italiano | English (ILAE 2017) |
 |---|---|
 | esordio focale / generalizzato / sconosciuto | focal / generalized / unknown onset |
@@ -149,12 +152,13 @@ Prima prova: "esordio focale" è diventato "Sudden onset" e il disclaimer è div
 
 ## 8. Localizzazione (fase 4, dopo l'integrazione)
 
-Lingue: **italiano (base e riferimento)**, inglese `en`, arabo `ar` (RTL), ucraino `uk`, cinese semplificato `zh`, bengalese `bn`.
-Criterio: comunità extra-UE numerose, con immigrazione recente e italiano poco diffuso (Marocco ed Egitto → arabo; Ucraina; Cina; Bangladesh; l'inglese copre molte comunità africane e asiatiche). L'albanese è escluso: la comunità è numerosa ma conosce bene l'italiano.
+Lingue: **italiano (base e riferimento)**, inglese `en`, arabo `ar` (RTL), ucraino `uk`, francese `fr`, spagnolo `es`.
+Cinese e bengalese sono stati **tolti il 2026-12-24** su richiesta del proprietario, che ha scelto francese (Nord Africa) e spagnolo (Sud America). Chi li aveva selezionati torna alla lingua predefinita. I file restano nella storia di git (commit `efbfcf0`).
+Criterio: comunità extra-UE numerose, con immigrazione recente e italiano poco diffuso (Marocco ed Egitto → arabo; Marocco, Tunisia, Algeria → francese; Perù, Ecuador e altri → spagnolo; Ucraina; l'inglese copre molte comunità africane e asiatiche). L'albanese è escluso: la comunità è numerosa ma conosce bene l'italiano.
 
 - **Infrastruttura**: `flutter_localizations` + `gen-l10n`, `lib/l10n/app_it.arb` come template, la lingua segue il sistema con override nelle Impostazioni. RTL verificato su ogni schermata.
 - **Motore**: etichette e `synonyms` dei descrittori e dei fattori per lingua (le chiavi restano invariate). `DescriptorMatcher` riceve il `languageCode`. Classificazione e pesi NON cambiano per lingua.
-- **Report PDF**: lingua scelta indipendentemente dall'app (default italiano: il medico in Italia legge italiano), oppure bilingue. Lingue PDF: it, en, ar, uk, zh. **Bengalese escluso dal PDF** (deciso dal proprietario, 2026-12-22): la libreria `pdf` non compone le legature bengalesi. In app il bengalese c'è; chi lo usa genera il report in italiano. Font Noto (Arabic, SC) inclusi come asset: nessun font scaricato a runtime.
+- **Report PDF**: lingua scelta indipendentemente dall'app (default italiano: il medico in Italia legge italiano), oppure bilingue. Lingue PDF: tutte quelle dell'app. Font Noto (Sans, Arabic) inclusi come asset: nessun font scaricato a runtime. Se una nota o il nome di un farmaco contiene lettere fuori dai font standard (arabo, cirillico, «œ»), anche il report in italiano passa ai font Noto, altrimenti quelle lettere sparirebbero.
 - **Traduzione**:
   1. TranslateGemma locale con il glossario §7;
   2. termini ILAE, disclaimer e primo soccorso da glossario fisso;
@@ -178,10 +182,10 @@ Criterio: comunità extra-UE numerose, con immigrazione recente e italiano poco 
 - Ogni lingua è un file `domain_<lingua>.dart`, registrato in `domainStringsFor`. Le chiavi italiane (descrittori, fattori, famiglie) **non cambiano**.
 - Nelle schermate si usano `context.domain`, `context.care` (`ReportStrings`) e `context.narrative`.
 - Il report PDF usa `reportStringsFor`, `domainStringsFor` e `narrativeStringsFor` con la **lingua del report**, non quella dell'app.
-- Le altre lingue si aggiungono come `report_<lingua>.dart` e `narrative_<lingua>.dart` in `lib/i18n/`. Il bengalese non ha `report_bn`.
+- Le altre lingue si aggiungono come `report_<lingua>.dart` e `narrative_<lingua>.dart` in `lib/i18n/`.
 
 **Font**
-- Noto Sans, Arabic, Bengali e SC in `assets/fonts/`, dichiarati nel pubspec.
+- Noto Sans e Noto Sans Arabic in `assets/fonts/`, dichiarati nel pubspec.
 - Il PDF li carica dagli asset. Il tema usa `fontFamilyFallback`. Nessun download a runtime.
 
 ### 8.2 Testi medici: protocollo rafforzato (richiesta del proprietario, 2026-12-22)
@@ -191,7 +195,7 @@ Criterio: comunità extra-UE numerose, con immigrazione recente e italiano poco 
 1. **In italiano non si riformula.** L'estrazione nelle ARB e lo spostamento delle classi conservano il testo parola per parola. Le chiavi cliniche hanno nella description "TESTO CLINICO: tradurre letteralmente, non semplificare".
 2. **Bozza con TranslateGemma.** I termini del glossario §7 sono protetti da segnaposto e reinseriti dopo.
 3. **Retrotraduzione** in italiano con TranslateGemma. Si confronta il significato: deriva, frase più attenuata o più allarmante, istruzione persa.
-4. **Revisione con MedGemma, in inglese.** Per ogni testo clinico si danno l'originale italiano e la traduzione (o la sua retrotraduzione per ar, uk, zh e bn). Si chiede se sono conservati significato, urgenza, numeri e tempi (112, 5 minuti, dosi) e istruzioni di sicurezza (non mettere niente in bocca, mettere su un fianco dopo le scosse). MedGemma è una seconda opinione: i disaccordi vanno nel report, non si applicano in silenzio.
+4. **Revisione con MedGemma, in inglese.** Per ogni testo clinico si danno l'originale italiano e la traduzione (o la sua retrotraduzione per ar e uk). Si chiede se sono conservati significato, urgenza, numeri e tempi (112, 5 minuti, dosi) e istruzioni di sicurezza (non mettere niente in bocca, mettere su un fianco dopo le scosse). MedGemma è una seconda opinione: i disaccordi vanno nel report, non si applicano in silenzio.
 5. **Controllo automatico** (test): ogni numero presente nel testo clinico italiano (112, 5, 2, 10, 30…) deve comparire anche nella traduzione. Il disclaimer e le etichette ILAE devono coincidere col glossario.
 6. **Dichiarazione.** Ogni lingua ha l'elenco dei testi clinici con lo stato (confermato, dubbio, disaccordo). Prima di un uso reale servono un madrelingua sanitario e il neurologo.
 
@@ -221,11 +225,24 @@ scelte, **senza modello**, con modelli di frase. È in Dart puro e deterministic
   sequenza tonico-clonica. Le frasi su durata dell'aura e dosi sono state
   riscritte su sua indicazione e poi confermate.
 
-## 10. Font cinese ridotto (2026-12-22, autorizzato dal proprietario)
+## 10. Francese e spagnolo (2026-12-24)
 
-`assets/fonts/NotoSansSC-Variable.ttf` è un **sottoinsieme** del Noto Sans SC variabile: passa da 17,8 MB a 4,2 MB e conserva l'asse `wght`.
-- Fatto con fonttools 4.69.1 (`pyftsubset`, `--layout-features='*'`), installato in un ambiente isolato nello scratchpad.
-- Comprende 8.028 caratteri: tutti i caratteri cinesi GB2312 (6.763), latino, punteggiatura e forme a larghezza piena. L'elenco dei codici è in `assets/fonts/NotoSansSC-subset-unicodes.txt`.
-- L'originale intero è in `aura-backup-2026-12-22/fonts-originali/`.
-- Per la fase 4 serve un test: ogni carattere di `app_zh.arb` e dei testi di dominio zh deve essere presente nel font. Un carattere fuori da GB2312 va aggiunto rigenerando il sottoinsieme.
-- **Aggiornamento:** il PDF usa istanze statiche Regular e Bold (`assets/fonts/static/`, con `varLib.instancer`), perché dei font variabili la libreria `pdf` legge solo l'istanza predefinita: niente grassetto, e il cinese usciva Thin. Per il cinese le istanze statiche (2,5 MB ciascuna) sostituiscono anche nell'app il variabile ridotto. Quest'ultimo è stato spostato in `aura-backup-2026-12-22/fonts-originali/`.
+- **Francese** con «vous»; **spagnolo** latinoamericano neutro con «tú». Il 112 resta 112: si presume che chi usa l'app viva in Italia o nell'UE.
+- Le bozze di TranslateGemma sono servite solo da confronto. Sui testi clinici erano spesso sbagliate: «scosse» → «crises», «Proteggi la testa» → «Protégez votre tête», «Aura» → «Présence». I testi finali sono scritti e riletti a mano.
+- Prima persona: «(e)» in francese, «o/a» in spagnolo. Testimone: accordo con «la personne» / «la persona».
+- Lo spazio unificatore prima di «:» «;» «?» in francese è `\u00A0`.
+- I sinonimi del matcher sono parlati, con varianti regionali. In francese le espressioni negative sono elencate con e senza «ne».
+- Test: `test/l10n_fr_test.dart`, `test/l10n_es_test.dart` (ogni sinonimo propone la propria voce, negazioni, ILAE, disclaimer, racconto neutro).
+- Serve ancora la revisione di un madrelingua sanitario: l'avviso di traduzione automatica resta nell'app.
+- Revisione MedGemma (fr/es): lette tutte le 136 segnalazioni, nessun errore reale. Quasi sempre ripeteva la stessa frase o rimetteva l'italiano.
+
+## 11. Rifacimento delle schermate in inglese, ucraino e arabo (2026-12-24)
+
+- Le traduzioni automatiche delle schermate erano state accettate senza una rilettura completa. C'erano errori pericolosi nel primo soccorso: in ucraino «Durante le scosse» era «Durante i terremoti»; in arabo il titolo «Cosa non fare» era «Cosa fare». L'inglese conteneva frasi in spagnolo, francese e italiano.
+- Ucraino e arabo sono stati riscritti per intero dall'italiano, l'inglese dal Diario in poi. I termini sono quelli del report: «напад», «аура»; «نوبة», «أورة».
+- Report arabo: «episodi» comprende le aure, quindi è «نوبات أو أورات» e non solo «نوبات» (crisi).
+- `test/l10n_translations_test.dart` controlla che non restino parole di altre lingue o frasi non tradotte. Non può accorgersi di un significato sbagliato: serve sempre una rilettura.
+- MedGemma da sola non basta come controllo: sui testi brevi dà molti falsi allarmi.
+- Revisione MedGemma (en/uk/ar) su 1.331 testi: 650 OK, 343 segnalazioni, 338 senza risposta leggibile. Di 343 segnalazioni, 247 riproponevano la stessa frase o l'italiano; le altre 96 sono state lette una per una. Una sola fondata: in inglese «Do not hold back their movements» è diventata «Do not restrain their movements».
+- Ritraduzione in italiano con TranslateGemma di primo soccorso, SOS e report (ar, uk, fr, es; 620 testi): nessuna istruzione di sicurezza rovesciata. Le differenze sospette sono state confrontate col testo originale: erano errori del modello, tranne «Orari» dei farmaci in arabo, ora «أوقات الجرعات» (orari delle dosi) invece di «المواعيد» (anche «appuntamenti»).
+- PDF: in arabo colonne e titolo partono da destra; le note in arabo dentro gli altri report usano il font arabo come base (come ripiego le lettere uscivano staccate); in inglese la data ha il mese in lettere (`4 Dec 2026`), perché 12/4/2026 è ambiguo.

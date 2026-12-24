@@ -180,10 +180,10 @@ class AppSettings {
   /// Istruzioni per chi soccorre, mostrate nella schermata SOS/testimone.
   String emergencyInstructions;
 
-  /// Lingua dell'app ('it','en','ar','uk','zh','bn'); null = lingua di sistema.
+  /// Lingua dell'app ('it','en','ar','uk','fr','es'); null = lingua di sistema.
   String? languageCode;
 
-  /// Lingua del report PDF per il medico ('it','en','ar','uk','zh').
+  /// Lingua del report PDF per il medico ('it','en','ar','uk','fr','es').
   /// Indipendente dall'app: chi usa l'app in arabo può dare al medico il PDF in italiano.
   String reportLanguageCode;
 

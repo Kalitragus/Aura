@@ -13,19 +13,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get shellTabTodayTooltip =>
-      'Сьогодні: запис події, реєстрація та ліки';
+      'Сьогодні: записати подію, відмітка дня та ліки';
 
   @override
   String get shellTabDiary => 'Щоденник';
 
   @override
-  String get shellTabDiaryTooltip => 'Щоденник: всі події в календарі';
+  String get shellTabDiaryTooltip => 'Щоденник: усі події в календарі';
 
   @override
-  String get shellTabPatterns => 'Прогрес';
+  String get shellTabPatterns => 'Динаміка';
 
   @override
-  String get shellTabPatternsTooltip => 'Прогрес: підсумок ваших даних';
+  String get shellTabPatternsTooltip => 'Динаміка: підсумок ваших даних';
 
   @override
   String get shellTabMore => 'Інше';
@@ -38,100 +38,102 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get sosButtonTooltip =>
-      'SOS: зателефонуйте за допомогою або до ваших контактів';
+      'SOS: викликати допомогу або зателефонувати своїм контактам';
 
   @override
-  String get firstAidPersonalTitle => 'Особисті рекомендації';
+  String get firstAidPersonalTitle => 'Особисті вказівки';
 
   @override
   String get firstAidDoTitle => 'Що робити';
 
   @override
-  String get firstAidDo1 => 'Залишайтеся з людиною та дивіться на годинник.';
+  String get firstAidDo1 => 'Залишайтеся з людиною та засічіть час.';
 
   @override
-  String get firstAidDo2 => 'Захистіть голову за допомогою чогось м\'якого.';
+  String get firstAidDo2 => 'Захистіть голову людини чимось м\'яким.';
 
   @override
   String get firstAidDo3 =>
-      'Уникайте контактов з гострими або твердими предметами. Злегка розслабте м\'язи, які стискають шию.';
+      'Приберіть подалі тверді та гострі предмети. Послабте все, що стискає шию.';
 
   @override
   String get firstAidDo4 =>
-      'Під час землетрусів не рухайтеся, якщо це не є необхідним для вашої безпеки (наприклад, якщо ви знаходитесь на дорозі, біля води, поблизу вогню або на сходах).';
+      'Поки тривають судоми, не переміщуйте людину, якщо тільки вона не в небезпеці (дорога, вода, вогонь, сходи).';
 
   @override
   String get firstAidDo5 =>
-      'Лише після завершення судорог: поверніть її на бік (безпечна бокова позиція).';
+      'Лише коли судоми припиняться: поверніть людину на бік (стабільне бокове положення).';
 
   @override
   String get firstAidDo6 =>
-      'Зачекай, поки вона знову проснеться та стане в себе. Поговори з нею спокійно та перевір, чи не отримала вона травми.';
+      'Залишайтеся поруч, доки людина повністю не прокинеться й не зорієнтується. Говоріть спокійно та перевірте, чи немає травм.';
 
   @override
-  String get firstAidDontTitle => 'Що не робити';
+  String get firstAidDontTitle => 'Чого не робити';
 
   @override
-  String get firstAidDont1 => 'Не стримувати рухи.';
+  String get firstAidDont1 => 'Не стримуйте рухи людини.';
 
   @override
   String get firstAidDont2 =>
-      'Не вживати нічого в рот: ні пальці, ні предмети, ні воду чи їжу. Єдиний виняток: препарат для екстреної допомоги, призначений лікарем, якщо він зазначений у персональних даних і ви знаєте, як його застосовувати.';
+      'Нічого не кладіть людині до рота: ні пальців, ні предметів, ні води чи їжі. Єдиний виняток: препарат екстреної допомоги, призначений лікарем, якщо його зазначено в особистих вказівках і ви знаєте, як його дати.';
 
   @override
   String get firstAidDont3 =>
-      'Не давайте їсти чи пити, поки вона повністю не проснеться.';
+      'Не давайте пити чи їсти, доки людина повністю не прокинеться.';
 
   @override
-  String get firstAidCall112Title => 'Коли викликати 112';
+  String get firstAidCall112Title => 'Коли телефонувати 112';
 
   @override
-  String get firstAidCall1 => 'Криза триває більше 5 хвилин.';
+  String get firstAidCall1 => 'Напад триває більше 5 хвилин.';
 
   @override
-  String get firstAidCall2 => 'Один напад слідує за іншим, без перерви.';
+  String get firstAidCall2 =>
+      'Напади йдуть один за одним, і людина не приходить до тями між ними.';
 
   @override
   String get firstAidCall3 =>
-      'Утруднене дихання або відсутність пробудження після нападу.';
+      'Людина важко дихає або не прокидається після нападу.';
 
   @override
   String get firstAidCall4 =>
-      'Вона отримала травму, криза сталася у воді, або людина вагітна.';
+      'Людина травмувалася, напад стався у воді або людина вагітна.';
 
   @override
   String get firstAidRescuerFallback =>
-      'У цієї людини епілепсія. Якщо у неї відбувається приступ: захистіть голову, не намагайтеся її утримати, не кладіть їй нічого в рот; коли приступ закінчиться, поверніть її на бік. Зателефонуйте за номером 112, якщо приступ триває більше 5 хвилин.';
+      'У цієї людини епілепсія. Якщо стався напад: захистіть голову, не стримуйте рухи, нічого не кладіть до рота; коли судоми припиняться, поверніть людину на бік. Зателефонуйте 112, якщо напад триває більше 5 хвилин.';
 
   @override
   String get sosTitle => 'SOS';
 
   @override
-  String get sosIntro => 'Не починайте самостійно: виберіть, кого викликати.';
+  String get sosIntro =>
+      'Нічого не відбувається автоматично: ви самі обираєте, кому телефонувати.';
 
   @override
-  String get sosCall112 => 'Зателефонуйте за номером 112';
+  String get sosCall112 => 'Зателефонувати 112';
 
   @override
   String get sosCall112Failed =>
-      'Я не можу відкрити телефон. Зателефонуйте за номером 112 з іншого телефону.';
+      'Не вдається відкрити телефон. Зателефонуйте 112 з іншого телефону.';
 
   @override
-  String get sosRescuerHeading => 'Для кого ви викликаєте допомогу';
+  String get sosRescuerHeading => 'Для того, хто вам допомагає';
 
   @override
   String get sosRescuerIntro =>
-      'Ви можете показати цю сторінку тому, хто з вами.';
+      'Ви можете показати цю сторінку тому, хто поруч із вами.';
 
   @override
-  String get sosNoContactsTitle => 'Жодного екстреного контакту';
+  String get sosNoContactsTitle => 'Немає екстрених контактів';
 
   @override
   String get sosNoContactsBody =>
-      'Додайте людину, з якою потрібно зателефонувати або сповістити одним дотиком.';
+      'Додайте людину, якій можна зателефонувати або написати одним дотиком.';
 
   @override
-  String get sosAddContact => 'Додайте контакт';
+  String get sosAddContact => 'Додати контакт';
 
   @override
   String get sosContactsTitle => 'Ваші контакти';
@@ -142,16 +144,16 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get sosCallContact => 'Звернення';
+  String get sosCallContact => 'Зателефонувати';
 
   @override
   String sosCallContactSemantic(String name) {
-    return 'Звернення $name';
+    return 'Зателефонувати: $name';
   }
 
   @override
   String sosCallContactFailed(String name) {
-    return 'Я не можу відкрити телефон для $name.';
+    return 'Не вдається відкрити телефон для контакту $name.';
   }
 
   @override
@@ -159,100 +161,92 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String sosSmsSemantic(String name) {
-    return 'Напишіть SMS до $name: ви відправляєте його';
+    return 'Написати SMS контакту $name: надсилаєте його ви';
   }
 
   @override
   String sosSmsFailed(String name) {
-    return 'Я не можу відкрити повідомлення для $name.';
+    return 'Не вдається відкрити повідомлення для контакту $name.';
   }
 
   @override
   String get sosSmsBody =>
-      'Мені потрібна допомога. Чи можете ви зателефонувати мені або зв\'язатися зі мною? (повідомлення від Aura)';
+      'Мені потрібна допомога. Можеш зателефонувати мені або приїхати до мене? (повідомлення з Aura)';
 
   @override
-  String get sosGeneralInstructionsTitle => 'Загальні інструкції';
+  String get sosGeneralInstructionsTitle => 'Загальні вказівки';
 
   @override
-  String get sosPersonalInstructionsTitle => 'Індивідуальні інструкції';
+  String get sosPersonalInstructionsTitle => 'Особисті вказівки';
 
   @override
-  String get sosWriteInstructions => 'Напишіть свої інструкції';
+  String get sosWriteInstructions => 'Написати свої вказівки';
 
   @override
   String checkinTitle(String step) {
-    return 'Запис · $step';
+    return 'Відмітка дня · $step';
   }
 
   @override
   String checkinProgress(int n, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: 'Питання $n з $total',
-      many: 'Питання $n з $total',
-      few: 'Питання $n з $total',
-      one: 'Питання $n №$total',
-    );
-    return '$_temp0';
+    return 'Питання $n з $total';
   }
 
   @override
   String get checkinStepSleep => 'Сон';
 
   @override
-  String get checkinQuestionSleep => 'Як пройшов сон сьогодні?';
+  String get checkinQuestionSleep => 'Як вам спалося цієї ночі?';
 
   @override
   String get checkinStepHours => 'Години сну';
 
   @override
-  String get checkinQuestionHours => 'Скільки годин ви спали, приблизно?';
+  String get checkinQuestionHours => 'Скільки приблизно годин ви спали?';
 
   @override
   String get checkinStepCircumstances => 'Обставини';
 
   @override
   String get checkinQuestionCircumstances =>
-      'Чи є щось, що потрібно записати сьогодні або вчора ввечері?';
+      'Чи є що відмітити за сьогодні або вчорашній вечір?';
 
   @override
-  String get checkinStepNote => 'Запис';
+  String get checkinStepNote => 'Нотатка';
 
   @override
-  String get checkinQuestionNote => 'Ви хочете додати запис?';
+  String get checkinQuestionNote => 'Бажаєте додати нотатку?';
 
   @override
   String get checkinCircumstancesHelper =>
-      'Це обставини, які потрібно повідомити лікарю, можливо, не обов\'язково пов\'язані з причинами. Ви також можете пропустити.';
+      'Це обставини, про які варто розповісти лікарю, а не обов\'язково причини. Можна також пропустити.';
 
   @override
-  String get checkinSkipHelper => 'Ви також можете пропустити.';
+  String get checkinSkipHelper => 'Можна також пропустити.';
 
   @override
-  String get checkinSave => 'Зберегти';
+  String get checkinSave => 'Зберегти відмітку';
 
   @override
-  String get checkinNext => 'Avanti';
+  String get checkinNext => 'Далі';
 
   @override
   String get checkinBack => 'Назад';
 
   @override
-  String get checkinSkip => 'Я не знаю / пропустити';
+  String get checkinSkip => 'Не знаю / пропустити';
 
   @override
-  String get checkinSkipAndSave => 'Пропустити та зберегти';
+  String get checkinSkipAndSave => 'Пропустити й зберегти';
 
   @override
-  String get checkinSaved => 'Запис збережено.';
+  String get checkinSaved => 'Відмітку збережено.';
 
   @override
   String get checkinQualityTerrible => 'Дуже погано';
 
   @override
-  String get checkinQualityPoor => 'Недостатньо';
+  String get checkinQualityPoor => 'Погано';
 
   @override
   String get checkinQualitySoSo => 'Так собі';
@@ -270,71 +264,71 @@ class AppLocalizationsUk extends AppLocalizations {
   String get checkinHoursTenOrMore => '10 або більше';
 
   @override
-  String get checkinNoteLabel => 'Примітка (необов\'язкова)';
+  String get checkinNoteLabel => 'Нотатка (необов\'язково)';
 
   @override
   String get checkinDictateHelper =>
-      'Ви можете записати за допомогою мікрофона клавіатури.';
+      'Можна диктувати за допомогою мікрофона на клавіатурі.';
 
   @override
   String get homeTitle => 'Aura · Сьогодні';
 
   @override
-  String get homeSeizureButton => 'У мене була епілептична криза.';
+  String get homeSeizureButton => 'У мене був напад';
 
   @override
-  String get homeAuraButton => 'У мене була аура.';
+  String get homeAuraButton => 'У мене була аура';
 
   @override
   String get homeCaptureHint =>
-      'Один дотик записує час. Деталі ви можете додати пізніше.';
+      'Один дотик записує час. Подробиці можна додати пізніше.';
 
   @override
   String get homeCaptureSemanticHint =>
-      'Негайно запишіть час і відкрийте питання';
+      'Одразу записує час і відкриває запитання';
 
   @override
-  String get homeWitnessButton => 'Я спостерігаю за кризою';
+  String get homeWitnessButton => 'Я зараз бачу напад в іншої людини';
 
   @override
   String get homeUnreadableData =>
-      'Деякі збережені дані не читаються і зберігаються окремо.';
+      'Деякі збережені дані не вдалося прочитати, їх збережено окремо.';
 
   @override
-  String get homeUnreadableDismiss => 'Я зрозумів';
+  String get homeUnreadableDismiss => 'Зрозуміло';
 
   @override
   String homeDraftsTitle(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n реєстрацій, які необхідно завершити',
-      many: '$n записів, які потрібно заповнити',
-      few: '$n реєстрації, які потрібно завершити',
-      one: '$n реєстрація, яку потрібно завершити',
+      other: '$n записів потрібно завершити',
+      many: '$n записів потрібно завершити',
+      few: '$n записи потрібно завершити',
+      one: '$n запис потрібно завершити',
     );
     return '$_temp0';
   }
 
   @override
   String get homeDraftsBody =>
-      'Коли ви відчуваєте. Навіть просто час вже корисний.';
+      'Коли матимете сили. Навіть сам лише час уже корисний.';
 
   @override
-  String get homeCheckinTodo => 'Запис сьогодні: потрібно зробити';
+  String get homeCheckinTodo => 'Відмітка за сьогодні: ще не зроблено';
 
   @override
-  String get homeCheckinDone => 'Запис сьогодні: зроблено';
+  String get homeCheckinDone => 'Відмітка за сьогодні: зроблено';
 
   @override
   String get homeCheckinPrompt =>
-      'Як пройшла ніч? За кілька хвилин, і ви можете пропустити те, що вам невідомо.';
+      'Як минула ніч? Одна хвилина, і можна пропустити те, чого не знаєте.';
 
   @override
-  String get homeCheckinStart => 'Зробіть запис';
+  String get homeCheckinStart => 'Зробити відмітку';
 
   @override
-  String get homeCheckinEdit => 'Змінити запис';
+  String get homeCheckinEdit => 'Змінити відмітку';
 
   @override
   String homeCheckinSleep(String quality) {
@@ -343,15 +337,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String homeCheckinHours(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'Години сну: приблизно $hours',
-      many: 'Години сну: приблизно $hours',
-      few: 'Години сну: приблизно $hours',
-      one: 'Години сну: приблизно $hours',
-    );
-    return '$_temp0';
+    return 'Години сну: приблизно $hours';
   }
 
   @override
@@ -359,10 +345,10 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n випадків, що були зафіксовані',
-      many: '$n випадків, що були зафіксовані',
-      few: '$n випадки, що були зафіксовані',
-      one: '$n випадків, зафіксованих',
+      other: 'Відмічено $n обставин',
+      many: 'Відмічено $n обставин',
+      few: 'Відмічено $n обставини',
+      one: 'Відмічено $n обставину',
     );
     return '$_temp0';
   }
@@ -371,18 +357,18 @@ class AppLocalizationsUk extends AppLocalizations {
   String get homeCheckinRecorded => 'Записано.';
 
   @override
-  String get homeDosesTitle => 'Ліки сьогодні';
+  String get homeDosesTitle => 'Ліки на сьогодні';
 
   @override
   String get homeDosesNone =>
-      'Жодної дози сьогодні. Якщо хочете, ви можете ввести терапію та її час.';
+      'На сьогодні не заплановано жодної дози. За бажання можна внести лікування та час прийому.';
 
   @override
-  String get homeSetTherapy => 'Встановіть терапію';
+  String get homeSetTherapy => 'Внести лікування';
 
   @override
   String get homeDoseSkippedNote =>
-      'Segnarlo допомагає лікарю коригувати лікування. Щоб отримати наступну дозу, зверніться до лікаря або фармацевта.';
+      'Така позначка допомагає лікарю коригувати лікування. Щодо надолуження дози запитайте лікаря або фармацевта.';
 
   @override
   String homeDoseNameWithDose(String medication, String dose) {
@@ -391,7 +377,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String homeDoseTimeAndName(String time, String medication) {
-    return '$time $medication';
+    return '$time  $medication';
   }
 
   @override
@@ -399,56 +385,56 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String homeDoseChangeSemantic(String medication, String time) {
-    return 'Змінити стан $medication для $time';
+    return 'Змінити статус: $medication, $time';
   }
 
   @override
   String get homeRecentTitle => 'Останні події';
 
   @override
-  String get homeRecentEmpty => 'Жодна подія не завершена.';
+  String get homeRecentEmpty => 'Немає завершених записів.';
 
   @override
-  String get homeOpenDiary => 'Переглянути все в щоденнику';
+  String get homeOpenDiary => 'Переглянути все в Щоденнику';
 
   @override
   String homeEventSeizure(String date) {
-    return 'Криза · $date';
+    return 'Напад · $date';
   }
 
   @override
   String homeEventSeizureWitness(String date) {
-    return 'Криза (зафіксована свідком) · $date';
+    return 'Напад (записав свідок) · $date';
   }
 
   @override
   String homeEventAura(String date) {
-    return 'Aura · $date';
+    return 'Аура · $date';
   }
 
   @override
   String homeEventAuraWitness(String date) {
-    return 'Aura (запис свідка) · $date';
+    return 'Аура (записав свідок) · $date';
   }
 
   @override
-  String get homeEventDraft => 'Черновик: натисніть для завершення';
+  String get homeEventDraft => 'Чернетка: торкніться, щоб завершити';
 
   @override
   String homeEventDetails(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n пунктів, що були записані',
-      many: '$n пунктів, що були записані',
-      few: '$n деталі, що були записані',
-      one: '$n деталі, що були записані',
+      other: 'Записано $n подробиць',
+      many: 'Записано $n подробиць',
+      few: 'Записано $n подробиці',
+      one: 'Записано $n подробицю',
     );
     return '$_temp0';
   }
 
   @override
-  String get captureStepFreeTextTitle => 'У ваших словах';
+  String get captureStepFreeTextTitle => 'Своїми словами';
 
   @override
   String get captureStepFreeTextQuestion =>
@@ -462,79 +448,80 @@ class AppLocalizationsUk extends AppLocalizations {
   String get captureStepMoodTitle => 'Настрій';
 
   @override
-  String get captureStepMoodQuestion => 'Як ви почувалися раніше?';
+  String get captureStepMoodQuestion => 'Як ви почувалися перед цим?';
 
   @override
-  String get captureStepMoodWitnessQuestion => 'Яким був цей чоловік раніше?';
+  String get captureStepMoodWitnessQuestion => 'Якою була людина перед цим?';
 
   @override
   String get captureStepMedsTitle => 'Ліки';
 
   @override
   String get captureStepMedsQuestion =>
-      'В останні дні були випадки, коли дозу ліків було прийнято з затримкою або не було прийнято?';
+      'Чи була за останні дні доза, яку прийнято із запізненням або не прийнято?';
 
   @override
   String get captureStepMedsWitnessQuestion =>
-      'Чи були в останні дні випадки, коли дозу ліків було прийнято з запізненням або не було прийнято?';
+      'Чи знаєте ви, чи була за останні дні доза, яку прийнято із запізненням або не прийнято?';
 
   @override
-  String get captureStepMissedDosesTitle => 'Дозу не прийнято';
+  String get captureStepMissedDosesTitle => 'Неприйняті дози';
 
   @override
   String get captureStepMissedDosesQuestion =>
-      'Приблизно, скільки доз було пропущено або прийнято з затримкою?';
+      'Скільки приблизно доз не прийнято або прийнято із запізненням?';
 
   @override
   String get captureStepMissedDosesWitnessQuestion =>
-      'Приблизно, скільки доз було пропущено або прийнято з запізненням?';
+      'Чи знаєте ви, скільки приблизно доз не прийнято або прийнято із запізненням?';
 
   @override
-  String get captureStepContextTitle => 'Що було раніше';
+  String get captureStepContextTitle => 'Що було перед цим';
 
   @override
-  String get captureStepContextQuestion => 'Що було раніше?';
+  String get captureStepContextQuestion => 'Що було перед цим?';
 
   @override
   String get captureStepContextWitnessQuestion =>
-      'Що було раніше, наскільки ви знаєте?';
+      'Що було перед цим, наскільки вам відомо?';
 
   @override
-  String get captureStepSensesTitle => 'Раніше';
+  String get captureStepSensesTitle => 'Перед цим';
 
   @override
-  String get captureStepSensesQuestion => 'Чи чули ви щось незадовго до цього?';
+  String get captureStepSensesQuestion =>
+      'Чи відчули ви щось незадовго до цього?';
 
   @override
   String get captureStepSensesWitnessQuestion =>
-      'Людина повідомила, що чула щось незадовго до цього?';
+      'Чи казала людина, що відчула щось незадовго до цього?';
 
   @override
   String get captureStepAuraTypeTitle => 'Тип аури';
 
   @override
-  String get captureStepAuraTypeQuestion => 'Який тип аури ви відчували?';
+  String get captureStepAuraTypeQuestion => 'Яку ауру ви відчули?';
 
   @override
   String get captureStepAuraTypeWitnessQuestion =>
-      'Що він повідомив, що відчував?';
+      'Що, за словами людини, вона відчула?';
 
   @override
   String get captureStepBodyTitle => 'Тіло';
 
   @override
-  String get captureStepBodyQuestion => 'Що зробив організм?';
+  String get captureStepBodyQuestion => 'Що відбувалося з тілом?';
 
   @override
-  String get captureStepAwarenessTitle => 'Присутність';
+  String get captureStepAwarenessTitle => 'Свідомість';
 
   @override
   String get captureStepAwarenessQuestion =>
-      'Чи присутній? Чи усвідомлював ти, що відбувається?';
+      'Ви були при тямі? Чи усвідомлювали, що відбувається?';
 
   @override
   String get captureStepAwarenessWitnessQuestion =>
-      'Чи був присутній? Чи відповідав?';
+      'Людина була при тямі? Чи відповідала вона?';
 
   @override
   String get captureStepAfterTitle => 'Після';
@@ -546,34 +533,26 @@ class AppLocalizationsUk extends AppLocalizations {
   String get captureStepAuraDurationTitle => 'Тривалість';
 
   @override
-  String get captureStepAuraDurationQuestion => 'Який приблизний тривалість?';
+  String get captureStepAuraDurationQuestion => 'Скільки приблизно це тривало?';
 
   @override
-  String get captureStepConfusionTitle => 'Дезорієнтація';
+  String get captureStepConfusionTitle => 'Сплутаність';
 
   @override
   String get captureStepConfusionQuestion =>
-      'Чи відчували ви дезорієнтацію або відчували себе не зосередженими?';
+      'Чи відчували ви сплутаність або що ви не зовсім при тямі?';
 
   @override
   String get captureStepConfusionWitnessQuestion =>
-      'Людина була дезорієнтована або мало уважна?';
+      'Чи була в людини сплутаність або вона була не зовсім при тямі?';
 
   @override
   String captureProgress(int n, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: 'Питання $n з $total',
-      many: 'Питання $n з $total',
-      few: 'Питання $n з $total',
-      one: 'Питання $n №$total',
-    );
-    return '$_temp0';
+    return 'Питання $n з $total';
   }
 
   @override
-  String get captureFinalSummarySemantic => 'Підсумок';
+  String get captureFinalSummarySemantic => 'Підсумок наприкінці';
 
   @override
   String get captureReviewTitle => 'Пропозиція';
@@ -591,77 +570,78 @@ class AppLocalizationsUk extends AppLocalizations {
   String get captureNext => 'Далі';
 
   @override
-  String get captureBack => 'Повернутися';
+  String get captureBack => 'Назад';
 
   @override
-  String get captureSkip => 'Я не пам\'ятаю / пропустити';
+  String get captureSkip => 'Не пам\'ятаю / пропустити';
 
   @override
-  String get captureNoteLabel => 'Що ти пам\'ятаєш';
+  String get captureNoteLabel => 'Що ви пам\'ятаєте';
 
   @override
-  String get captureWitnessNoteLabel => 'Що ти бачив';
+  String get captureWitnessNoteLabel => 'Що ви бачили';
 
   @override
   String get captureNoteHint =>
-      'Наприклад: \"Я почув дивний запах, потім не пам\'ятаю\"';
+      'Напр. «відчувся дивний запах, далі не пам\'ятаю»';
 
   @override
   String get captureWitnessNoteHint =>
-      'Наприклад: \"Він впав, напружився, потім судоми в руках\"';
+      'Напр. «упав, тіло напружилося, потім посмикування в руках»';
 
   @override
   String get captureDictateHelper =>
-      'Ви можете говорити через мікрофон клавіатури.';
+      'Можна диктувати за допомогою мікрофона на клавіатурі.';
 
   @override
-  String get captureSuggestionsTitle => 'Чи розпізнаєте ви щось із цього?';
+  String get captureSuggestionsTitle => 'Чи впізнаєте ви щось із цього?';
 
   @override
   String get captureSuggestionsBody =>
-      'Пропозиції з тексту: натисніть, щоб додати. Вони не обираються автоматично.';
+      'Підказки з тексту: торкніться, щоб додати. Автоматично вони не вибираються.';
 
   @override
   String captureSuggestedBy(String words) {
-    return 'Запропоновано словами \"$words\"';
+    return 'Підказка за словами «$words»';
   }
 
   @override
   String captureContextSuggestedBy(String words) {
-    return 'Обставина, запропонована словами \"$words\"';
+    return 'Обставина, підказана словами «$words»';
   }
 
   @override
-  String get captureNarrativeCopied => 'Переказ, написаний вашими словами.';
+  String get captureNarrativeCopied =>
+      'Розповідь скопійовано до поля «Ваші слова».';
 
   @override
   String get captureNotEnoughDetails =>
-      'Недостатньо деталей для присвоєння категорії. Ви все одно можете зберегти подію та завершити її пізніше.';
+      'Недостатньо подробиць, щоб запропонувати категорію. Ви все одно можете зберегти подію та доповнити її пізніше.';
 
   @override
   String get captureProposedCategory =>
-      'Запропонована категорія (необхідно підтвердити)';
+      'Запропонована категорія (потрібно підтвердити)';
 
   @override
   String captureConfidence(String level) {
-    return 'Confidenza: $level';
+    return 'Впевненість: $level';
   }
 
   @override
-  String get captureToClarify => 'Потрібно обговорити це з лікарем.';
+  String get captureToClarify => 'Потрібно уточнити з лікарем';
 
   @override
-  String get captureAlternatives => 'Інші можливі джерела';
+  String get captureAlternatives => 'Інші можливі тлумачення';
 
   @override
   String get captureSaveEvent => 'Зберегти подію';
 
   @override
-  String get captureDeleteSeizure => 'Видалити цей приступ';
+  String get captureDeleteSeizure => 'Видалити цей напад';
 
   @override
   String get captureAuraBanner =>
-      'Аура зафіксована як окремий епізод. Обговоріть це з лікарем, якщо це повторюється або змінюється.';
+      'Ауру записано як окремий епізод. Поговоріть із лікарем, якщо вона повториться або зміниться.';
 
   @override
   String get captureAuraSummaryTitle => 'Підсумок аури';
@@ -673,7 +653,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get captureAuraMeds => 'Ліки';
 
   @override
-  String get captureAuraMissedDoses => 'Ліки не приймати';
+  String get captureAuraMissedDoses => 'Неприйняті дози';
 
   @override
   String get captureAuraType => 'Тип аури';
@@ -682,11 +662,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get captureAuraDuration => 'Тривалість';
 
   @override
-  String get captureAuraConfusion => 'Дезорієнтація';
+  String get captureAuraConfusion => 'Сплутаність';
 
   @override
   String get captureAuraNoDetails =>
-      'Ви не обрали деталі. Ви можете зберегти її та завершити пізніше.';
+      'Ви не вибрали подробиць. Ви все одно можете зберегти ауру та доповнити її пізніше.';
 
   @override
   String get captureSaveAura => 'Зберегти ауру';
@@ -699,30 +679,32 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get captureNarrativeBody =>
-      'Складена з наданих відповідей, без їх інтерпретації.';
+      'Складено з наданих відповідей, без тлумачень.';
 
   @override
-  String get captureNarrativeCopy => 'Скопіюйте в своїх словах для виправлення';
+  String get captureNarrativeCopy =>
+      'Скопіювати до поля «Ваші слова», щоб виправити';
 
   @override
-  String get captureNarrativeAlreadyCopied => 'Вже скопійовано в ваших словах';
+  String get captureNarrativeAlreadyCopied =>
+      'Уже скопійовано до поля «Ваші слова»';
 
   @override
-  String get captureRecordedByWitness => 'Зафіксовано свідком';
+  String get captureRecordedByWitness => 'Записав свідок';
 
   @override
   String captureTimedDuration(String duration) {
-    return 'Визначений час: $duration';
+    return 'Тривалість за секундоміром: $duration';
   }
 
   @override
-  String get captureSeenTitle => 'Що було побачено';
+  String get captureSeenTitle => 'Що було видно';
 
   @override
   String get captureDescribedTitle => 'Що ви описали';
 
   @override
-  String get captureNothingSelected => 'Жодного вибору.';
+  String get captureNothingSelected => 'Нічого не вибрано.';
 
   @override
   String get captureWitnessWords => 'Слова свідка';
@@ -731,97 +713,81 @@ class AppLocalizationsUk extends AppLocalizations {
   String get captureYourWords => 'Ваші слова';
 
   @override
-  String get captureContextTitle => 'Обставини до (не обов\'язково причини)';
+  String get captureContextTitle =>
+      'Обставини перед цим (не обов\'язково причини)';
 
   @override
   String get captureBackToEdit => 'Повернутися до редагування';
 
   @override
   String get captureHelperFreeText =>
-      'Записуйте або вимовляйте те, що пам\'ятаєте, навіть у вигляді фрагментів. Якщо не пам\'ятаєте, ви можете запитати у того, хто був з вами, або пропустити: я допоможу вам через запитання.';
+      'Напишіть або надиктуйте те, що пам\'ятаєте, навіть уривками. Якщо не пам\'ятаєте, можна запитати того, хто був поруч, або пропустити: далі будуть навідні запитання.';
 
   @override
   String get captureHelperFreeTextWitness =>
-      'Записуйте або вимовляйте те, що ви бачили, в тому порядку, в якому це сталося. Якщо бажаєте, пропустіть: я допоможу вам через запитання.';
+      'Напишіть або надиктуйте те, що ви бачили, у тому порядку, як це відбувалося. За бажання пропустіть: далі будуть навідні запитання.';
 
   @override
   String get captureHelperContext =>
-      'Це обставини, які необхідно повідомити лікарю, можливо, не обов\'язково пов\'язані з причинами.';
+      'Це обставини, про які варто розповісти лікарю, а не обов\'язково причини.';
 
   @override
-  String get captureHelperMeds =>
-      'Використовувати як інформацію для лікаря, а не як доказ причини.';
+  String get captureHelperMeds => 'Це контекст для лікаря, а не доказ причини.';
 
   @override
   String get captureHelperMissedDoses =>
-      'Не припиняйте прийом ліків без консультації з лікарем або фармацевтом.';
+      'Не надолужуйте дози без вказівки лікаря або фармацевта.';
 
   @override
   String get captureHelperWitnessHearsay =>
-      'Тільки якщо вам це сказали або ви помітили. Інакше пропустіть: вона зможе додати це пізніше.';
+      'Лише якщо людина сама сказала вам про це або ви це помітили. Інакше пропустіть: людина зможе додати це пізніше.';
 
   @override
   String get captureHelperWitness =>
-      'Доторкніться до того, що ви бачили. Якщо не знаєте, пропустіть.';
+      'Торкніться того, що ви бачили. Якщо не знаєте, пропустіть.';
 
   @override
   String get captureHelperSelf =>
-      'Доторкніться до всього, що ви знаєте. Ви також можете пропустити.';
+      'Торкніться всього, що впізнаєте. Можна також пропустити.';
 
   @override
   String captureDurationSeconds(int s) {
-    String _temp0 = intl.Intl.pluralLogic(
-      s,
-      locale: localeName,
-      other: '$s секунд',
-      many: '$s секунд',
-      few: '$s рази',
-      one: '$s с',
-    );
-    return '$_temp0';
+    return '$s с';
   }
 
   @override
   String captureDurationMinutesSeconds(int m, int s) {
-    String _temp0 = intl.Intl.pluralLogic(
-      m,
-      locale: localeName,
-      other: '$m хвилин $s секунд',
-      many: '$m хвилин $s секунд',
-      few: '$m хвилини $s секунд',
-      one: '$m хвилини $s секунд',
-    );
-    return '$_temp0';
+    return '$m хв $s с';
   }
 
   @override
-  String get witnessTitle => 'Я спостерігаю за нападом';
+  String get witnessTitle => 'Я зараз бачу напад в іншої людини';
 
   @override
   String get witnessOverThreshold =>
-      'Про минуло більше 5 хвилин. Негайно зателефонуйте за номером 112.';
+      'Минуло більше 5 хвилин. Зателефонуйте 112 зараз.';
 
   @override
-  String get witnessStartedEarlier => 'Він почався раніше: +30 секунд';
+  String get witnessStartedEarlier => 'Почався раніше: +30 секунд';
 
   @override
   String get witnessStop => 'Напад закінчився: зупинити';
 
   @override
-  String get witnessExitTitle => 'Хочете вийти?';
+  String get witnessExitTitle => 'Бажаєте вийти?';
 
   @override
   String get witnessExitBody =>
-      'Таймер продовжує працювати. Ви можете його зупинити та записати епізод, або вийти, не записуючи нічого.';
+      'Секундомір ще працює. Ви можете зупинити його й записати напад або вийти, нічого не записуючи.';
 
   @override
-  String get witnessExitContinue => 'Продовжуй';
+  String get witnessExitContinue => 'Продовжити';
 
   @override
-  String get witnessExitDiscard => 'Вийди, не записуючи';
+  String get witnessExitDiscard => 'Вийти без запису';
 
   @override
-  String get witnessExitStop => 'Зупини та запиши';
+  String get witnessExitStop => 'Зупинити й записати';
 
   @override
   String get witnessDuration => 'Тривалість';
@@ -836,28 +802,28 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get witnessTimerStarted =>
-      'Таймер почав працювати, коли ви відкрили цю сторінку.';
+      'Секундомір запустився, коли ви відкрили цю сторінку.';
 
   @override
-  String get witnessCall112 => 'Зателефонуйте за номером 112';
+  String get witnessCall112 => 'Зателефонувати 112';
 
   @override
   String get witnessCall112Failed =>
-      'Я не можу відкрити телефон. Зателефонуйте за номером 112 з іншого телефону.';
+      'Не вдається відкрити телефон. Зателефонуйте 112 з іншого телефону.';
 
   @override
   String witnessCallContact(String name) {
-    return 'Зателефонуй $name';
+    return 'Зателефонувати: $name';
   }
 
   @override
   String witnessCallContactRelation(String name, String relation) {
-    return 'Зателефонуй $name ($relation)';
+    return 'Зателефонувати: $name ($relation)';
   }
 
   @override
   String witnessCallContactFailed(String name) {
-    return 'Я не можу відкрити телефон протягом $name. Зателефонуйте з іншого телефону.';
+    return 'Не вдається відкрити телефон для контакту $name. Зателефонуйте з іншого телефону.';
   }
 
   @override
@@ -870,7 +836,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get commonSave => 'Зберегти';
 
   @override
-  String get commonOk => 'Добре';
+  String get commonOk => 'OK';
 
   @override
   String commonMonths(int months) {
@@ -880,7 +846,7 @@ class AppLocalizationsUk extends AppLocalizations {
       other: '$months місяців',
       many: '$months місяців',
       few: '$months місяці',
-      one: '$months місяців',
+      one: '$months місяць',
     );
     return '$_temp0';
   }
@@ -890,35 +856,35 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get commonDeleteEventMessage =>
-      'Ця подія буде видалена з щоденника та звіту. Дія не може бути скасована.';
+      'Подію буде вилучено зі щоденника та зі звіту. Цю дію не можна скасувати.';
 
   @override
   String get commonMachineTranslationWarning =>
-      'Додаток для ведення щоденника для людей з епілепсією та їхніх опікунів; медичні тексти повинні бути точними, без спрощень, без додаткових пояснень. Залишити без змін токени, такі як ⟦0⟧ та ⟪0⟫. Вивести лише переклад.\n\nПримітка: Автоматичний переклад, ще не перевірений носієм мови. У разі сумнівів, слід дотримуватися італійської версії.';
+      'Автоматичний переклад, ще не перевірений носієм мови. У разі сумніву чинною є італійська версія.';
 
   @override
   String get calendarTitle => 'Щоденник';
 
   @override
-  String get calendarGoToday => 'Перейти до сьогоднішньої дати';
+  String get calendarGoToday => 'Перейти до сьогодні';
 
   @override
-  String get calendarOpenReport => 'Список та PDF-звіт для лікаря';
+  String get calendarOpenReport => 'Список і PDF-звіт для лікаря';
 
   @override
   String get calendarMonthFormat => 'Місяць';
 
   @override
-  String get calendarNoEventsDay => 'Жодної події не зафіксовано в цей день.';
+  String get calendarNoEventsDay => 'Цього дня не записано жодного епізоду.';
 
   @override
-  String get calendarLegendSeizure => 'Криза';
+  String get calendarLegendSeizure => 'Напад';
 
   @override
   String get calendarLegendAura => 'Аура';
 
   @override
-  String get calendarLegendCheckIn => 'Запис';
+  String get calendarLegendCheckIn => 'Відмітку зроблено';
 
   @override
   String calendarDayHeader(String date, int count) {
@@ -935,25 +901,25 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get calendarCheckInTitle => 'Запис за день';
+  String get calendarCheckInTitle => 'Відмітка дня';
 
   @override
-  String get calendarCheckInNoDetails => 'Записано, без деталей.';
+  String get calendarCheckInNoDetails => 'Зроблено, без подробиць.';
 
   @override
-  String get calendarSleepQuality0 => 'Sonno: дуже погано.';
+  String get calendarSleepQuality0 => 'Сон: дуже погано.';
 
   @override
-  String get calendarSleepQuality1 => 'Sonno: недостатньо.';
+  String get calendarSleepQuality1 => 'Сон: погано.';
 
   @override
-  String get calendarSleepQuality2 => 'Sonno: непогано.';
+  String get calendarSleepQuality2 => 'Сон: так собі.';
 
   @override
-  String get calendarSleepQuality3 => 'Sonno: добре.';
+  String get calendarSleepQuality3 => 'Сон: добре.';
 
   @override
-  String get calendarSleepQuality4 => 'Sonno: добре.';
+  String get calendarSleepQuality4 => 'Сон: чудово.';
 
   @override
   String calendarSleepHours(String hours) {
@@ -967,170 +933,119 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String calendarNote(String note) {
-    return 'Примітка: $note';
+    return 'Нотатка: $note';
   }
 
   @override
-  String get calendarAuraDraft => 'Аура для завершення.';
+  String get calendarAuraDraft => 'Аура, яку потрібно завершити.';
 
   @override
-  String get calendarAuraRecorded => 'Aura зареєстрована.';
+  String get calendarAuraRecorded => 'Ауру записано.';
 
   @override
   String calendarProposal(String label) {
-    return 'Пропозиція для обговорення з лікарем: $label.';
+    return 'Пропозиція, яку потрібно підтвердити з лікарем: $label.';
   }
 
   @override
-  String get calendarSeizureDraft => 'Криза, яку потрібно заповнити.';
+  String get calendarSeizureDraft =>
+      'Напад, запис про який потрібно завершити.';
 
   @override
   String get calendarRecordedBySelf => 'Записано вами.';
 
   @override
   String calendarSeizureAt(String time) {
-    return 'Криза у $time';
+    return 'Напад о $time';
   }
 
   @override
   String calendarAuraAt(String time) {
-    return 'Aura у $time';
+    return 'Аура о $time';
   }
 
   @override
   String get calendarDeleteEpisode => 'Видалити цей епізод';
 
   @override
-  String get patternsTitle => 'Прогрес';
+  String get patternsTitle => 'Динаміка';
 
   @override
   String get patternsPeriodLabel => 'Показаний період';
 
   @override
-  String get patternsEmptyTitle => 'Потрібно ще записати';
+  String get patternsEmptyTitle => 'Потрібно ще кілька записів';
 
   @override
   String get patternsEmptyBody =>
-      'Для демонстрації динаміки необхідно більше випадків та декілька щоденних записів у цей період. Продовжуйте вести щоденник, коли відчуваєте необхідність: кожна інформація допоможе в обговоренні з лікарем.';
+      'Щоб показати динаміку, потрібно більше епізодів і кілька ранкових відміток за цей період. Продовжуйте вести щоденник, коли матимете сили: кожен запис допомагає в розмові з лікарем.';
 
   @override
   String patternsSoFar(int seizures, int auras) {
-    String _temp0 = intl.Intl.pluralLogic(
-      seizures,
-      locale: localeName,
-      other: 'Криза: $seizures.',
-      many: 'Криза: $seizures.',
-      few: 'Криза: $seizures.',
-      one: 'Криза: $seizures.',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      auras,
-      locale: localeName,
-      other: 'Ауре: $auras.',
-      many: 'Ауре: $auras.',
-      few: 'Ауре: $auras.',
-      one: 'Ауре: $auras.',
-    );
-    return 'До цього періоду. $_temp0 $_temp1';
+    return 'Наразі за цей період. Напади: $seizures. Аури: $auras.';
   }
 
   @override
-  String get patternsChartMonthTitle => 'Криза та аура протягом місяця';
+  String get patternsChartMonthTitle => 'Напади й аури за місяцями';
 
   @override
-  String get patternsChartMonthSummary =>
-      'Кризи та періоди без судом протягом місяця.';
+  String get patternsChartMonthSummary => 'Напади й аури за місяцями.';
 
   @override
-  String get patternsChartDayPartTitle => 'Час';
+  String get patternsChartDayPartTitle => 'Час доби';
 
   @override
-  String get patternsChartDayPartSummary => 'Епізоди за часовими проміжками.';
+  String get patternsChartDayPartSummary => 'Епізоди за часом доби.';
 
   @override
   String get patternsChartWeekdayTitle => 'День тижня';
 
   @override
-  String get patternsChartWeekdaySummary =>
-      'Кількість епізодів протягом дня за тиждень.';
+  String get patternsChartWeekdaySummary => 'Епізоди за днями тижня.';
 
   @override
   String patternsChartItem(String label, int seizures, int auras) {
-    String _temp0 = intl.Intl.pluralLogic(
-      seizures,
-      locale: localeName,
-      other: 'Криза: $seizures.',
-      many: 'Криза: $seizures.',
-      few: 'Криза: $seizures.',
-      one: 'Криза: $seizures.',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      auras,
-      locale: localeName,
-      other: 'Ауре: $auras.',
-      many: 'Ауре: $auras.',
-      few: 'Ауре: $auras.',
-      one: 'Ауре: $auras.',
-    );
-    return '$label. $_temp0 $_temp1';
+    return '$label. Напади: $seizures. Аури: $auras.';
   }
 
   @override
-  String get patternsLegendSeizures => 'Криза (заповнена область)';
+  String get patternsLegendSeizures => 'Напади (суцільний стовпчик)';
 
   @override
-  String get patternsLegendAuras => 'Aure (вертикальний рядок)';
+  String get patternsLegendAuras => 'Аури (смугастий стовпчик)';
 
   @override
-  String get patternsFactorsTitle =>
-      'Фактори, що впливають на реєстрацію в дні з припадками';
+  String get patternsFactorsTitle => 'Фактори відмітки в дні з епізодами';
 
   @override
-  String get patternsTherapyTitle => 'Терапія';
+  String get patternsTherapyTitle => 'Лікування';
 
   @override
-  String get patternsStatSeizures => 'Криза';
+  String get patternsStatSeizures => 'Напади';
 
   @override
   String patternsStatSeizuresSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Криза в період: $count.',
-      many: 'Криза в період: $count.',
-      few: 'Криза в період: $count.',
-      one: 'Криза в цей період: $count.',
-    );
-    return '$_temp0';
+    return 'Напади за період: $count.';
   }
 
   @override
-  String get patternsStatAuras => 'Ауре';
+  String get patternsStatAuras => 'Аури';
 
   @override
   String patternsStatAurasSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Ауре в період: $count.',
-      many: 'Ауре в період: $count.',
-      few: 'Ауре в період: $count.',
-      one: 'Ауре в період: $count.',
-    );
-    return '$_temp0';
+    return 'Аури за період: $count.';
   }
 
   @override
-  String get patternsMedianLabel =>
-      'Середній інтервал між епізодами (кризами, за винятком)';
+  String get patternsMedianLabel => 'Медіанний інтервал між нападами (без аур)';
 
   @override
   String get patternsMedianNone =>
-      'Середня тривалість між епізодами: не може бути обчислена, потрібні щонайменше два епізоди.';
+      'Медіанний інтервал між нападами: неможливо обчислити, потрібно щонайменше два напади.';
 
   @override
   String patternsMedianSemantics(String interval) {
-    return 'Середня тривалість між епізодами, виключно без судом: $interval.';
+    return 'Медіанний інтервал між нападами, без аур: $interval.';
   }
 
   @override
@@ -1141,14 +1056,14 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get medsIntro =>
-      'Цей список призначений для нагадувань та звітності. Не змінюйте дозування або графік лікування без консультації з лікарем.';
+      'Цей список потрібен для нагадувань і для звіту. Не змінюйте дози чи час прийому, не поговоривши з лікарем.';
 
   @override
-  String get medsTherapyHeader => 'Терапія';
+  String get medsTherapyHeader => 'Лікування';
 
   @override
   String get medsEmpty =>
-      'Жоден препарат не додано. Натисніть \"Додати препарат\", щоб почати.';
+      'Ліків ще не внесено. Торкніться «Додати ліки», щоб почати.';
 
   @override
   String medsHistoryHeader(int days) {
@@ -1158,117 +1073,85 @@ class AppLocalizationsUk extends AppLocalizations {
       other: 'Останні $days днів',
       many: 'Останні $days днів',
       few: 'Останні $days дні',
-      one: 'Останні $days дні',
+      one: 'Останній $days день',
     );
     return '$_temp0';
   }
 
   @override
   String get medsHistoryIntro =>
-      'Натисніть на день, щоб переглянути або виправити введені дані. Також, позначте пропущені дози, щоб допомогти лікарю скоригувати лікування.';
+      'Торкніться дня, щоб переглянути або виправити прийоми. Позначення неприйнятих доз також допомагає лікарю коригувати лікування.';
 
   @override
-  String get medsNoLogs => 'Наразі не було зафіксовано жодних змін.';
+  String get medsNoLogs => 'Ще не записано жодного прийому.';
 
   @override
   String medsDose(String dose) {
-    return 'Дозування: $dose';
+    return 'Доза: $dose';
   }
 
   @override
-  String get medsNoTimes => 'Не встановлено жодного часу.';
+  String get medsNoTimes => 'Час прийому не вказано.';
 
   @override
   String medsTimes(String times) {
-    return 'Розклади: $times';
+    return 'Час прийому: $times';
   }
 
   @override
-  String get medsStatusActive => 'У терапії';
+  String get medsStatusActive => 'Приймається';
 
   @override
   String get medsStatusSuspended => 'Призупинено';
 
   @override
   String medsEditTooltip(String name) {
-    return 'Змінити $name';
+    return 'Змінити: $name';
   }
 
   @override
   String medsDeleteTooltip(String name) {
-    return 'Видалити $name';
+    return 'Видалити: $name';
   }
 
   @override
   String medsDeleteTitle(String name) {
-    return 'Видаляти $name?';
+    return 'Видалити $name?';
   }
 
   @override
   String get medsDeleteMessage =>
-      'Ліки припиняються з терапії та нагадувань. Записані дози залишаються в історії, з їх назвою. Якщо ви хочете просто припинити прийом на певний період, вимкніть \"Активний\".';
+      'Препарат буде вилучено з лікування та нагадувань. Уже записані прийоми залишаться в історії під його назвою. Якщо ви хочете лише призупинити його на певний час, вимкніть «Активний».';
 
   @override
-  String get medsSwitchActive => 'Активно';
+  String get medsSwitchActive => 'Активний';
 
   @override
   String get medsActiveSubtitle =>
-      'Отримуйте нагадування та порівнюйте дозування з сьогоднішнім.';
+      'Надходять нагадування, препарат показано в дозах на сьогодні.';
 
   @override
   String get medsSuspendedSubtitle =>
-      'Не встановлюйте нагадування, поки не активуєте його.';
+      'Жодних нагадувань, доки ви не ввімкнете його знову.';
 
   @override
   String medsSummaryTaken(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Пресе: $count.',
-      many: 'Пресе: $count.',
-      few: 'Пресе: $count.',
-      one: 'Пресе: $count.',
-    );
-    return '$_temp0';
+    return 'Прийнято: $count.';
   }
 
   @override
   String medsSummaryLate(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Запізнення: $count.',
-      many: 'Запізнення: $count.',
-      few: 'Запізнення: $count.',
-      one: 'Запізнення: $count.',
-    );
-    return '$_temp0';
+    return 'Із запізненням: $count.';
   }
 
   @override
   String medsSummarySkipped(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Не прийнято: $count.',
-      many: 'Не прийнято: $count.',
-      few: 'Не прийнято: $count.',
-      one: 'Не прийнято: $count.',
-    );
-    return '$_temp0';
+    return 'Не прийнято: $count.';
   }
 
   @override
   String medsSummaryOpen(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Необхідно вказати: $count.',
-      many: 'Необхідно вказати: $count.',
-      few: 'Необхідно вказати: $count.',
-      one: 'Необхідно вказати: $count.',
-    );
-    return '$_temp0';
+    return 'Потрібно позначити: $count.';
   }
 
   @override
@@ -1285,96 +1168,96 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get medsDoseScheduled => 'У програмі';
+  String get medsDoseScheduled => 'Заплановано';
 
   @override
-  String get medsDoseNotIndicated => 'Ще не вказано';
+  String get medsDoseNotIndicated => 'Ще не позначено';
 
   @override
   String get medsTimePickerHelp => 'Час прийому дози';
 
   @override
-  String get medsNameRequired => 'Напишіть назву ліків';
+  String get medsNameRequired => 'Напишіть назву препарату';
 
   @override
-  String get medsNew => 'Нова назва ліків';
+  String get medsNew => 'Новий препарат';
 
   @override
-  String get medsEdit => 'Змінити назву ліків';
+  String get medsEdit => 'Змінити препарат';
 
   @override
-  String get medsNameLabel => 'Назва ліків';
+  String get medsNameLabel => 'Назва препарату';
 
   @override
-  String get medsDoseLabel => 'Дозу (як ви пишете)';
+  String get medsDoseLabel => 'Доза (так, як ви її записуєте)';
 
   @override
-  String get medsDoseHint => 'Ес. 500 мг, 1 таблетка';
+  String get medsDoseHint => 'Напр. 500 мг, 1 таблетка';
 
   @override
-  String get medsTimesHeader => 'Графік прийому ліків';
+  String get medsTimesHeader => 'Час прийому';
 
   @override
   String get medsNoTimesEditor =>
-      'Відсутність розкладу. Без розкладу не надходять нагадування.';
+      'Час не вказано. Без часу прийому нагадування не надходять.';
 
   @override
   String medsChangeTime(String time) {
-    return 'Змінити графік прийому ліків $time';
+    return 'Змінити час $time';
   }
 
   @override
   String medsRemoveTime(String time) {
-    return 'Видалити графік прийому ліків $time';
+    return 'Прибрати час $time';
   }
 
   @override
-  String get medsAddTime => 'Додати графік прийому ліків';
+  String get medsAddTime => 'Додати час';
 
   @override
-  String get medsActiveNow => 'Під час терапії';
+  String get medsActiveNow => 'Приймається зараз';
 
   @override
   String get medsActiveNowSubtitle =>
-      'Встановіть позначку, щоб позначити його як \"призупинено\".';
+      'Вимкніть, щоб позначити як призупинений.';
 
   @override
   String get contactsTitle => 'Контакти та SOS';
 
   @override
-  String get contactsOpenSos => 'Відкрийте екран SOS';
+  String get contactsOpenSos => 'Відкрити екран SOS';
 
   @override
   String get contactsCallsNote =>
-      'Виклики та повідомлення надсилаються лише тоді, коли ви їх торкаєтесь: додаток не сповіщає нікого самостійно.';
+      'Дзвінки та повідомлення починаються лише тоді, коли ви самі їх торкаєтеся: застосунок нікого не сповіщає самостійно.';
 
   @override
-  String get contactsHeader => 'Контактні дані в надзвичайних ситуаціях';
+  String get contactsHeader => 'Екстрені контакти';
 
   @override
   String get contactsEmpty =>
-      'Без контакту. Додайте контактну особу для зв\'язку у разі потреби.';
+      'Немає контактів. Додайте людину, якій можна зателефонувати в разі потреби.';
 
   @override
   String get contactsAdd => 'Додати контакт';
 
   @override
   String contactsCall(String name) {
-    return 'Зателефонувати $name';
+    return 'Зателефонувати: $name';
   }
 
   @override
   String get contactsCallFailed =>
-      'Не вдалося встановити виклик. Перевірте номер.';
+      'Не вдалося почати дзвінок. Перевірте номер.';
 
   @override
   String contactsEditTooltip(String name) {
-    return 'Змінити $name';
+    return 'Змінити: $name';
   }
 
   @override
   String contactsDeleteTooltip(String name) {
-    return 'Видалити $name';
+    return 'Видалити: $name';
   }
 
   @override
@@ -1384,7 +1267,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get contactsDeleteMessage =>
-      'Контакт більше не відображатиметься на екрані SOS.';
+      'Контакт більше не з\'являтиметься на екрані SOS.';
 
   @override
   String get contactsNew => 'Новий контакт';
@@ -1399,46 +1282,46 @@ class AppLocalizationsUk extends AppLocalizations {
   String get contactsPhoneLabel => 'Телефон';
 
   @override
-  String get contactsRelationLabel => 'Відносини (необов\'язково)';
+  String get contactsRelationLabel => 'Ким вам доводиться (необов\'язково)';
 
   @override
-  String get contactsRelationHint => 'Напр., сестра, колега, сусід';
+  String get contactsRelationHint => 'Напр. сестра, колега, сусід';
 
   @override
-  String get contactsNameRequired => 'Введіть ім\'я';
+  String get contactsNameRequired => 'Напишіть ім\'я';
 
   @override
-  String get contactsPhoneRequired => 'Введіть номер телефону';
+  String get contactsPhoneRequired => 'Напишіть номер телефону';
 
   @override
   String get contactsInstructionsHeader =>
-      'Інструкції для тих, хто допомагає мені';
+      'Вказівки для того, хто мені допомагає';
 
   @override
   String get contactsInstructionsIntro =>
-      'Показується на екрані SOS та коли свідком використовується додаток. Записуйте лише те, що узгоджено з вашим лікарем.';
+      'Їх показано на екрані SOS і тоді, коли застосунком користується свідок. Пишіть лише те, що узгоджено з вашим лікарем.';
 
   @override
   String get contactsInstructionsHint =>
-      'У мене є рецепт екстреної терапії та інформація про її місцезнаходження; кому потрібно повідомити; що допомагає мені після нападу.';
+      'Напр.: мені призначено екстрене лікування і де воно лежить; кого сповістити; що мені допомагає, коли я приходжу до тями.';
 
   @override
-  String get contactsInstructionsSaved => 'Збережені інструкції.';
+  String get contactsInstructionsSaved => 'Вказівки збережено.';
 
   @override
-  String get contactsInstructionsSave => 'Зберегти інструкції';
+  String get contactsInstructionsSave => 'Зберегти вказівки';
 
   @override
   String get settingsTitle => 'Налаштування';
 
   @override
-  String get settingsAppearance => 'Зовнішній вигляд';
+  String get settingsAppearance => 'Вигляд';
 
   @override
-  String get settingsThemeSystem => 'Як телефон';
+  String get settingsThemeSystem => 'Як на телефоні';
 
   @override
-  String get settingsThemeLight => 'Чіткий';
+  String get settingsThemeLight => 'Світлий';
 
   @override
   String get settingsThemeDark => 'Темний';
@@ -1447,8 +1330,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsHighContrast => 'Високий контраст';
 
   @override
-  String get settingsHighContrastSubtitle =>
-      'Яскравіші кольори, більш виразні краї.';
+  String get settingsHighContrastSubtitle => 'Чіткіші кольори, помітніші межі.';
 
   @override
   String settingsTextSize(String percent) {
@@ -1459,71 +1341,67 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsPreview => 'Попередній перегляд';
 
   @override
-  String get settingsPreviewQuestion => 'Як ви почуваєтесь зараз?';
+  String get settingsPreviewQuestion => 'Як ви почуваєтеся зараз?';
 
   @override
   String get settingsPreviewSkip =>
-      'Ви завжди можете відповісти \"Я не пам\'ятаю\".';
+      'Ви завжди можете відповісти «Не пам\'ятаю».';
 
   @override
   String get settingsReminders => 'Нагадування';
 
   @override
   String get settingsRemindersIntro =>
-      'Сповіщення лише на телефоні. Текст нейтральний: не згадуються назви ліків, а також не використовується слово \"криза\".';
+      'Сповіщення лише на телефоні. Текст нейтральний: у ньому немає ні назв ліків, ні слова «напад».';
 
   @override
   String get settingsNotificationsDenied =>
-      'Сповіщення не дозволені для Aura. Ви можете увімкнути їх у налаштуваннях телефону, а потім спробувати знову тут.';
+      'Сповіщення для Aura не дозволено. Ви можете ввімкнути їх у налаштуваннях телефону, а потім спробувати тут ще раз.';
 
   @override
-  String get settingsMorningCheckIn => 'Перевірка вранці';
+  String get settingsMorningCheckIn => 'Ранкова відмітка';
 
   @override
   String get settingsMorningCheckInSubtitle =>
-      'Нагадування, щоб повідомити, як пройшла ніч.';
+      'Нагадування розповісти, як минула ніч.';
 
   @override
-  String get settingsCheckInTime => 'Час перевірки';
+  String get settingsCheckInTime => 'Час відмітки';
 
   @override
-  String get settingsMedReminders => 'Нагадування про прийом ліків';
+  String get settingsMedReminders => 'Нагадування про ліки';
 
   @override
   String get settingsMedRemindersSubtitle =>
-      'За розкладами, зазначеними в розділі \"Ліки\", для ліків, що приймаються.';
+      'У час, указаний у розділі «Ліки», для препаратів, які ви приймаєте.';
 
   @override
   String get settingsPrivacy => 'Конфіденційність';
 
   @override
   String get settingsPrivacyLocal =>
-      'Щодо щоденника, ліків, записів про прийом ліків та контактів, все зберігається лише на цьому телефоні, у зашифрованому вигляді.';
+      'Щоденник, ліки, відмітки та контакти залишаються лише на цьому телефоні й зберігаються в зашифрованому вигляді.';
 
   @override
   String get settingsPrivacyOffline =>
-      'Додаток не використовує інтернет: він не має серверів, облікових записів або статистики використання, і не надсилає ваші дані нікому.';
+      'Застосунок не користується інтернетом: у нього немає ні серверів, ні облікових записів, ні статистики використання, і він нікому не надсилає ваші дані.';
 
   @override
   String get settingsPrivacySos =>
-      'Кнопка SOS викликає або готує повідомлення для ваших контактів лише тоді, коли ви її натискаєте. Відправка не відбувається автоматично.';
+      'Кнопка SOS телефонує вашим контактам або готує для них повідомлення лише тоді, коли ви її торкаєтеся. Нічого не надсилається автоматично.';
 
   @override
   String get settingsPrivacyPdf =>
-      'Ви, лікар, можете надати цей PDF-файл лікарю, коли і кому забажаєте. Після надання він більше не буде зашифрований: його може прочитати отримувач.';
+      'PDF для лікаря ви надсилаєте самі, коли і кому захочете. Після надсилання він більше не зашифрований: отримувач може його прочитати.';
 
   @override
   String get settingsLanguage => 'Мова';
 
   @override
-  String get settingsAppLanguage => 'Мова додатку';
+  String get settingsAppLanguage => 'Мова застосунку';
 
   @override
   String get settingsReportLanguage => 'Мова звіту для лікаря';
-
-  @override
-  String get settingsReportBengaliUnavailable =>
-      'Звіт на бенгальській мові недоступний: виберіть іншу мову для лікаря';
 
   @override
   String get moreTitle => 'Інше';
@@ -1532,20 +1410,20 @@ class AppLocalizationsUk extends AppLocalizations {
   String get moreMeds => 'Ліки';
 
   @override
-  String get moreMedsSubtitle => 'Терапія, графік прийому ліків та дозування';
+  String get moreMedsSubtitle => 'Лікування, час прийому та прийняті дози';
 
   @override
-  String get moreContacts => 'Контакти & SOS';
+  String get moreContacts => 'Контакти та SOS';
 
   @override
   String get moreContactsSubtitle =>
-      'Як зв\'язатися та інструкції для тих, хто надає вам допомогу';
+      'Кому телефонувати та вказівки для того, хто вам допомагає';
 
   @override
   String get moreReport => 'Звіт для лікаря';
 
   @override
-  String get moreReportSubtitle => 'Список подій та PDF для обміну';
+  String get moreReportSubtitle => 'Список подій і PDF, яким можна поділитися';
 
   @override
   String get moreSettings => 'Налаштування';
@@ -1558,10 +1436,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reportTitle => 'Звіт для лікаря';
 
   @override
-  String get reportExportTooltip => 'Експорт PDF для лікаря';
+  String get reportExportTooltip => 'Експортувати PDF для лікаря';
 
   @override
-  String get reportNothingToExport => 'Нема чого експортувати на цей період.';
+  String get reportNothingToExport => 'За цей період немає чого експортувати.';
 
   @override
   String get reportPdfFailed => 'Не вдалося створити PDF. Спробуйте ще раз.';
@@ -1570,62 +1448,61 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reportPeriodLabel => 'Період звіту';
 
   @override
-  String get reportPeriodAll => 'Все';
+  String get reportPeriodAll => 'Увесь';
 
   @override
-  String get reportPdfLanguage => 'PDF-документ для лікаря';
+  String get reportPdfLanguage => 'Мова PDF для лікаря';
 
   @override
-  String get reportCreatePdf => 'Створити PDF-документ для лікаря';
+  String get reportCreatePdf => 'Створити PDF для лікаря';
 
   @override
-  String get reportNoEvents =>
-      'Жодного події не було зафіксовано в цей період.';
+  String get reportNoEvents => 'За цей період не записано жодної події.';
 
   @override
-  String get reportCareTitle => 'Терапія та прийом ліків';
+  String get reportCareTitle => 'Лікування та прийоми ліків';
 
   @override
   String get reportNoMeds =>
-      'Жоден препарат не додано. Ви можете додати їх з розділів \"Інші\" або \"Ліки\".';
+      'Ліків ще не внесено. Їх можна додати в розділі «Інше», «Ліки».';
 
   @override
   String reportDose(String dose) {
-    return 'Дозування: $dose';
+    return 'Доза: $dose';
   }
 
   @override
   String reportTimes(String times) {
-    return 'Розклад: $times';
+    return 'Час прийому: $times';
   }
 
   @override
-  String get reportMedActive => 'У терапії.';
+  String get reportMedActive => 'Приймається.';
 
   @override
   String get reportMedSuspended => 'Призупинено.';
 
   @override
-  String get reportPatternsTitle => 'Прогрес';
+  String get reportPatternsTitle => 'Динаміка';
 
   @override
   String get reportPatternsNotEnough =>
-      'Дані ще недостатньо, щоб описати тенденцію за цей період.';
+      'Поки недостатньо даних, щоб описати динаміку за цей період.';
 
   @override
-  String get reportDraft => 'Черновик для завершення';
+  String get reportDraft => 'Чернетка, яку потрібно завершити';
 
   @override
-  String get reportInsufficient => 'Недостатньо інформації';
+  String get reportInsufficient => 'Недостатньо подробиць';
 
   @override
-  String get reportFieldSeparator => ':';
+  String get reportFieldSeparator => ': ';
 
   @override
-  String get reportFieldReporter => 'Записано';
+  String get reportFieldReporter => 'Хто записав';
 
   @override
-  String get reportReporterWitness => 'свидетель';
+  String get reportReporterWitness => 'свідок';
 
   @override
   String get reportReporterSelf => 'сама людина';
@@ -1634,37 +1511,37 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reportFieldContext => 'Фактори контексту';
 
   @override
-  String get reportFieldMood => 'Стан настрою';
+  String get reportFieldMood => 'Настрій';
 
   @override
   String get reportFieldMeds => 'Ліки';
 
   @override
-  String get reportFieldMissedDoses => 'Дозу не прийнято';
+  String get reportFieldMissedDoses => 'Неприйняті дози';
 
   @override
   String get reportFieldDuration => 'Тривалість';
 
   @override
-  String get reportFieldConfusion => 'Збентеження';
+  String get reportFieldConfusion => 'Сплутаність';
 
   @override
   String get reportFieldSymptoms => 'Симптоми';
 
   @override
-  String get reportFieldNote => 'Примітка';
+  String get reportFieldNote => 'Нотатка';
 
   @override
-  String get reportDeleteEvent => 'Видалити цей захід';
+  String get reportDeleteEvent => 'Видалити цю подію';
 
   @override
-  String get reportStatEvents => 'Заходи в цей період';
+  String get reportStatEvents => 'Події за період';
 
   @override
-  String get reportStatThisMonth => 'Цей місяць';
+  String get reportStatThisMonth => 'Цього місяця';
 
   @override
-  String get reportStatDrafts => 'Необхідно завершити';
+  String get reportStatDrafts => 'Потрібно завершити';
 
   @override
   String reportStatSemantics(String label, String value) {

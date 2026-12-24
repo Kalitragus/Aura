@@ -3,10 +3,10 @@ library;
 
 import '../model/seizure_event.dart';
 import 'narrative_ar.dart';
-import 'narrative_bn.dart';
 import 'narrative_en.dart';
+import 'narrative_es.dart';
+import 'narrative_fr.dart';
 import 'narrative_uk.dart';
-import 'narrative_zh.dart';
 import 'narrative_it.dart';
 
 /// Testi di una lingua. Per aggiungere una lingua basta implementarla.
@@ -58,8 +58,8 @@ NarrativeStrings narrativeStringsFor(String languageCode) =>
     switch (languageCode) {
       'en' => const NarrativeStringsEn(),
       'uk' => const NarrativeStringsUk(),
-      'zh' => const NarrativeStringsZh(),
+      'fr' => const NarrativeStringsFr(),
+      'es' => const NarrativeStringsEs(),
       'ar' => const NarrativeStringsAr(),
-      'bn' => const NarrativeStringsBn(),
       _ => const NarrativeStringsIt(),
     };

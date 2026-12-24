@@ -6,11 +6,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
-import 'app_localizations_bn.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
 import 'app_localizations_it.dart';
 import 'app_localizations_uk.dart';
-import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -99,11 +99,11 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
-    Locale('bn'),
     Locale('en'),
+    Locale('es'),
+    Locale('fr'),
     Locale('it'),
-    Locale('uk'),
-    Locale('zh')
+    Locale('uk')
   ];
 
   /// Etichetta breve della scheda principale in basso (registrare un evento, check-in, farmaci).
@@ -2362,12 +2362,6 @@ abstract class AppLocalizations {
   /// **'Lingua del report per il medico'**
   String get settingsReportLanguage;
 
-  /// Nota: il PDF non può essere creato in bengalese.
-  ///
-  /// In it, this message translates to:
-  /// **'Il report in bengalese non è disponibile: scegli un\'altra lingua per il medico'**
-  String get settingsReportBengaliUnavailable;
-
   /// Titolo della scheda Altro.
   ///
   /// In it, this message translates to:
@@ -2651,11 +2645,11 @@ class _AppLocalizationsDelegate
   @override
   bool isSupported(Locale locale) => <String>[
         'ar',
-        'bn',
         'en',
+        'es',
+        'fr',
         'it',
-        'uk',
-        'zh'
+        'uk'
       ].contains(locale.languageCode);
 
   @override
@@ -2667,16 +2661,16 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
-    case 'bn':
-      return AppLocalizationsBn();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
     case 'it':
       return AppLocalizationsIt();
     case 'uk':
       return AppLocalizationsUk();
-    case 'zh':
-      return AppLocalizationsZh();
   }
 
   throw FlutterError(

@@ -172,9 +172,12 @@ void main() {
   });
 
   group('lingue del PDF', () {
-    test('bengalese escluso: si usa l\'italiano', () {
-      expect(reportLanguageCodes, ['it', 'en', 'ar', 'uk', 'zh']);
+    test('lingue disponibili; quelle tolte ripiegano sull\'italiano', () {
+      expect(reportLanguageCodes, ['it', 'en', 'ar', 'uk', 'fr', 'es']);
       expect(resolveReportLanguage('bn'), 'it');
+      expect(resolveReportLanguage('zh'), 'it');
+      expect(resolveReportLanguage('fr'), 'fr');
+      expect(resolveReportLanguage('es'), 'es');
       expect(resolveReportLanguage(null), 'it');
       expect(resolveReportLanguage('xx'), 'it');
       expect(resolveReportLanguage('ar'), 'ar');

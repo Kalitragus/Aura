@@ -18,10 +18,10 @@ library;
 import '../engine/seizure_classifier.dart' show ConfidenceLevel;
 import '../model/ilae.dart';
 import 'domain_ar.dart';
-import 'domain_bn.dart';
 import 'domain_en.dart';
+import 'domain_es.dart';
+import 'domain_fr.dart';
 import 'domain_uk.dart';
-import 'domain_zh.dart';
 import 'domain_it.dart';
 
 abstract class DomainStrings {
@@ -80,8 +80,8 @@ abstract class DomainStrings {
 DomainStrings domainStringsFor(String languageCode) => switch (languageCode) {
       'en' => const DomainStringsEn(),
       'uk' => const DomainStringsUk(),
-      'zh' => const DomainStringsZh(),
+      'fr' => const DomainStringsFr(),
+      'es' => const DomainStringsEs(),
       'ar' => const DomainStringsAr(),
-      'bn' => const DomainStringsBn(),
       _ => const DomainStringsIt(),
     };

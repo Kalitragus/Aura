@@ -52,8 +52,8 @@ class AuraApp extends StatelessWidget {
     Locale('en'),
     Locale('ar'),
     Locale('uk'),
-    Locale('zh'),
-    Locale('bn'),
+    Locale('fr'),
+    Locale('es'),
   ];
 
   /// Lingua scelta nelle impostazioni. Per ora, se non è scelta, si forza

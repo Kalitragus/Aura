@@ -69,14 +69,15 @@ class ReportStringsAr extends ReportStrings {
   String association(FactorAssociation a) {
     final p1 = _pct(a.shareOnEventDays);
     final p2 = _pct(a.shareOnOtherDays);
-    return 'في الأيام التي حدثت فيها نوبات $p1 '
+    return 'في الأيام التي حدثت فيها نوبات أو أورات $p1 '
         '(${a.eventDaysWithFactor} من ${a.eventDays} يوماً) مقابل الأيام '
         'الأخرى $p2 (${a.otherDaysWithFactor} من ${a.otherDays} يوماً).';
   }
 
   @override
   String missedDoseBeforeEvents(int count) =>
-      'نوبات سبقتها خلال 24 ساعة جرعة لم تُؤخذ أو أُخذت متأخرة: $count. '
+      'نوبات أو أورات سبقتها خلال 24 ساعة جرعة لم تُؤخذ أو أُخذت '
+      'متأخرة: $count. '
       'هذه ملاحظة تُعرض على الطبيب، وليست تفسيراً.';
 
   @override
@@ -151,7 +152,7 @@ class ReportStringsAr extends ReportStrings {
   @override
   String get colDose => 'الجرعة';
   @override
-  String get colTimes => 'المواعيد';
+  String get colTimes => 'أوقات الجرعات';
   @override
   String get colStatus => 'الحالة';
   @override
@@ -179,8 +180,8 @@ class ReportStringsAr extends ReportStrings {
       'الفاصل الوسيط بين نوبات متتالية (دون الأورات): $interval.';
   @override
   String get medianIntervalNone =>
-      'الفاصل الوسيط بين نوبات متتالية: لا يمكن حسابه (يلزم 2 نوبة على '
-      'الأقل).';
+      'الفاصل الوسيط بين نوبات متتالية: لا يمكن حسابه (تلزم نوبتان (2) '
+      'على الأقل).';
   @override
   String seizuresByDayPart(String distribution) =>
       'النوبات حسب فترة اليوم: $distribution.';
@@ -192,26 +193,28 @@ class ReportStringsAr extends ReportStrings {
       'النوبات حسب يوم الأسبوع: $distribution.';
   @override
   String get factorsHeading =>
-      'عوامل التسجيل الصباحي (أيام فيها نوبات مقابل أيام أخرى، وكلاهما فيه '
-      'تسجيل صباحي):';
+      'عوامل التسجيل الصباحي (أيام فيها نوبات أو أورات مقابل أيام أخرى، '
+      'وكلاهما فيه تسجيل صباحي):';
   @override
   String factorLine(String factor, String sentence) => '$factor: $sentence';
   @override
-  String get eventContextHeading => 'الظروف المدوَّنة في النوبات';
+  String get eventContextHeading => 'الظروف المدوَّنة في النوبات والأورات';
   @override
   String eventContextItem(String factor, int count) => _plural(count,
-      one: '$factor: في نوبة واحدة (1)',
-      two: '$factor: في نوبتين (2)',
-      few: '$factor: في $count نوبات',
-      other: '$factor: في $count نوبة');
+      one: '$factor: مرة واحدة (1)',
+      two: '$factor: مرتان (2)',
+      few: '$factor: $count مرات',
+      other: '$factor: $count مرة');
   @override
   String get eventContextNote =>
-      'عدد المرات التي دُوِّن فيها كل ظرف في النوبات. ليست مقارنة مع الأيام '
+      'عدد المرات التي دُوِّن فيها كل ظرف في النوبات والأورات. ليست مقارنة '
+      'مع الأيام '
       'الأخرى ولا تشير إلى أسباب.';
   @override
   String get associationsNotEnough =>
       'لا توجد بعد تسجيلات صباحية كافية للمقارنة بين الأيام التي فيها نوبات '
-      'والأيام الأخرى (يلزم 5 أيام على الأقل فيها تسجيل صباحي لكل جانب).';
+      'أو أورات والأيام الأخرى (يلزم 5 أيام على الأقل فيها '
+      'تسجيل صباحي لكل جانب).';
   @override
   String dayPart(String key) => switch (key) {
         'notte' => 'الليل (0-6)',
@@ -228,7 +231,7 @@ class ReportStringsAr extends ReportStrings {
   @override
   String get eventsNone => 'لا توجد أحداث مسجلة في الفترة.';
   @override
-  String get narrativesHeading => 'رواية النوبات';
+  String get narrativesHeading => 'رواية النوبات والأورات';
   @override
   String get narrativesNote =>
       'جمل مركّبة تلقائياً من الإجابات المسجلة، دون تفسير: تصف ما تم '

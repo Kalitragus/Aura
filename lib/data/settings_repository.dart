@@ -20,7 +20,7 @@ class SettingsRepository extends ChangeNotifier {
   static const maxTextScale = 1.6;
 
   /// Lingue dell'app (docs/RIFACIMENTO.md §8). L'italiano è la base.
-  static const appLanguages = ['it', 'en', 'ar', 'uk', 'zh', 'bn'];
+  static const appLanguages = ['it', 'en', 'ar', 'uk', 'fr', 'es'];
 
   final EncryptedJsonStore _store;
   AppSettings _settings = AppSettings();
@@ -76,7 +76,7 @@ class SettingsRepository extends ChangeNotifier {
       update((s) => s.languageCode = languageCode);
 
   /// Lingua del report PDF, indipendente da quella dell'app. Un codice che
-  /// non è una lingua del PDF (es. 'bn') diventa 'it'.
+  /// non è una lingua del PDF (es. 'xx') diventa 'it'.
   void setReportLanguage(String languageCode) =>
       update((s) => s.reportLanguageCode = languageCode);
 

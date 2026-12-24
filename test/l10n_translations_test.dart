@@ -5,13 +5,13 @@
 //   anche nella traduzione (cifre occidentali o arabo-indiche);
 // - disclaimer e termini fissi: se il glossario della lingua li definisce,
 //   la traduzione li contiene alla lettera;
-// - cinese: ogni carattere è nel font ridotto (sottoinsieme GB2312).
+// - ogni lingua ha tutte le chiavi.
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-const languages = ['en', 'ar', 'uk', 'zh', 'bn'];
+const languages = ['en', 'ar', 'uk', 'fr', 'es'];
 
 Map<String, dynamic> readArb(String lang) =>
     jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync())
@@ -29,7 +29,7 @@ Set<String> placeholders(String msg) {
   return out;
 }
 
-/// Numeri, con le cifre arabo-indiche (٠-٩) e bengalesi (০-৯) normalizzate.
+/// Numeri, con le cifre arabo-indiche (٠-٩) normalizzate.
 Set<String> numbers(String msg) {
   final buf = StringBuffer();
   for (final r in msg.runes) {
@@ -37,8 +37,6 @@ Set<String> numbers(String msg) {
       buf.writeCharCode(0x30 + r - 0x0660);
     } else if (r >= 0x06F0 && r <= 0x06F9) {
       buf.writeCharCode(0x30 + r - 0x06F0);
-    } else if (r >= 0x09E6 && r <= 0x09EF) {
-      buf.writeCharCode(0x30 + r - 0x09E6);
     } else {
       buf.writeCharCode(r);
     }
@@ -67,6 +65,11 @@ void main() {
         }
       });
 
+      test('nessuna chiave mancante', () {
+        expect(messageKeys(it).toSet().difference(messageKeys(tr).toSet()),
+            isEmpty);
+      });
+
       test('stessi segnaposto dell\'italiano', () {
         for (final k in messageKeys(tr)) {
           expect(placeholders(tr[k] as String), placeholders(it[k] as String),
@@ -83,6 +86,32 @@ void main() {
           final missing =
               numbers(source).difference(numbers(tr[k] as String));
           expect(missing, isEmpty, reason: '$lang: $k perde $missing');
+        }
+      });
+
+      test('nessuna parola rimasta in un\'altra lingua', () {
+        for (final k in messageKeys(tr)) {
+          // Restano solo le parole mostrate: via ICU e segnaposto.
+          final shown = (tr[k] as String)
+              .replaceAll(_icuKeyword, ' ')
+              .replaceAll(RegExp(r'\{\w+\}'), ' ');
+          if (lang == 'uk' || lang == 'ar') {
+            final latin = RegExp(r'[A-Za-zÀ-ÿ]+')
+                .allMatches(shown)
+                .map((m) => m.group(0)!)
+                .toSet()
+                .difference(const {'Aura', 'SOS', 'SMS', 'PDF', 'OK'});
+            expect(latin, isEmpty, reason: '$lang: $k contiene $latin');
+          }
+          if (lang == 'en') {
+            expect(RegExp('[À-ÿ¿¡]').hasMatch(shown), isFalse,
+                reason: 'en: $k: $shown');
+          }
+          // Una frase identica all'italiano non è stata tradotta.
+          if (shown.trim().split(RegExp(r'\s+')).length >= 3 &&
+              RegExp('[a-z]{4}').hasMatch(shown)) {
+            expect(tr[k], isNot(it[k]), reason: '$lang: $k non tradotta');
+          }
         }
       });
 
@@ -103,23 +132,9 @@ void main() {
       });
     });
   }
-
-  test('cinese: ogni carattere è nel font ridotto', () {
-    final allowed = File('assets/fonts/NotoSansSC-subset-unicodes.txt')
-        .readAsStringSync()
-        .split(RegExp(r'[,\s]+'))
-        .where((s) => s.startsWith('U+'))
-        .map((s) => int.parse(s.substring(2), radix: 16))
-        .toSet();
-    final zh = readArb('zh');
-    for (final k in messageKeys(zh)) {
-      for (final r in (zh[k] as String).runes) {
-        if (r < 0x2E80) continue; // latino, cifre, segni: font di base
-        expect(allowed.contains(r), isTrue,
-            reason: 'zh: $k usa U+${r.toRadixString(16)} fuori dal font');
-      }
-    }
-  });
 }
 
 final _explicitBranch = RegExp(r'=\d+\{(?:[^{}]|\{[^{}]*\})*\}');
+
+final _icuKeyword = RegExp(
+    r'\{\w+, plural,|=\d+(?=\{)|\b(?:zero|one|two|few|many|other)(?=\{)');

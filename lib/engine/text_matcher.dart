@@ -21,12 +21,9 @@
 /// `domainStringsFor(languageCode)`. Le regole di normalizzazione dipendono
 /// dalla lingua dei testi effettivamente usati (`DomainStrings.languageCode`):
 /// - `it`: le regole sopra, invariate (radice leggera, accenti latini tolti);
-/// - `zh`: niente spazi, ogni ideogramma è un token e il confronto è per
-///   sottostringa esatta (nessuna parola in mezzo);
 /// - `ar`: via harakat e tatweel; alef أ إ آ ٱ → ا, ى → ي, ة → ه;
 /// - `uk`: minuscole, ґ → г, apostrofi tolti (unificati);
-/// - `bn`: via i segni a larghezza zero (ZWJ, ZWNJ…);
-/// - le altre lingue: minuscole e accenti latini tolti, senza radice.
+/// - le altre lingue (en, fr, es): minuscole e accenti latini tolti, senza radice.
 /// Le chiavi proposte e la classificazione non cambiano con la lingua.
 library;
 
@@ -131,8 +128,7 @@ class DescriptorMatcher {
   static String normalize(String text) => normalizeFor(text, 'it');
 
   /// Come [normalize], con le regole della lingua [languageCode] (vedi
-  /// l'intestazione del file). In `zh` gli ideogrammi restano separati da
-  /// uno spazio, uno per token.
+  /// l'intestazione del file).
   static String normalizeFor(String text, String languageCode) {
     final lang =
         _LangRules.of(domainStringsFor(languageCode), rulesCode: languageCode);
@@ -174,16 +170,13 @@ class _Engines {
 /// Quante parole di contenuto, al massimo, fra la negazione e l'espressione.
 const int _negationWindow = 3;
 
-/// In `zh` i token sono ideogrammi: la finestra si misura in caratteri.
-const int _negationWindowChars = 6;
-
 const Map<String, String> _fold = {
   'à': 'a', 'á': 'a', 'â': 'a', 'ä': 'a', 'ã': 'a', 'å': 'a', //
   'è': 'e', 'é': 'e', 'ê': 'e', 'ë': 'e', //
   'ì': 'i', 'í': 'i', 'î': 'i', 'ï': 'i', //
   'ò': 'o', 'ó': 'o', 'ô': 'o', 'ö': 'o', 'õ': 'o', //
   'ù': 'u', 'ú': 'u', 'û': 'u', 'ü': 'u', //
-  'ç': 'c', 'ñ': 'n',
+  'ç': 'c', 'ñ': 'n', 'œ': 'oe', 'æ': 'ae', 'ÿ': 'y',
 };
 
 /// Arabo: alef con hamza/madda/wasla → alef; alef maqsura → ya; ta marbuta →
@@ -194,9 +187,9 @@ const Map<int, int> _arabicFold = {
 };
 
 /// Punteggiatura forte: delimita le frasi (serve alla negazione). Include
-/// quella cinese, araba e il danda bengalese.
+/// quella araba e spagnola.
 const String _sentencePunctuationIt = '.,;:!?\n()[]"«»…';
-const String _sentencePunctuation = '$_sentencePunctuationIt。，、；：！？（）「」『』،؛؟।॥';
+const String _sentencePunctuation = '$_sentencePunctuationIt¿¡،؛؟';
 
 /// Marche a larghezza zero (ZWSP, ZWNJ, ZWJ, BOM) e segno di direzione.
 bool _isZeroWidth(int u) =>
@@ -215,12 +208,6 @@ bool _isArabicDiacritic(int u) =>
 bool _isApostrophe(int u) =>
     u == 0x27 || u == 0x2019 || u == 0x2018 || u == 0x02BC || u == 0x02BB;
 
-/// Ideogrammi CJK (blocchi principali, estensione A, compatibilità).
-bool _isHan(int u) =>
-    (u >= 0x4E00 && u <= 0x9FFF) ||
-    (u >= 0x3400 && u <= 0x4DBF) ||
-    (u >= 0xF900 && u <= 0xFAFF);
-
 /// Lettera o cifra in uno degli alfabeti delle lingue dell'app (senza
 /// dipendere dalle categorie Unicode, non disponibili in Dart puro).
 bool _isUnicodeWordChar(int u) {
@@ -238,10 +225,6 @@ bool _isUnicodeWordChar(int u) {
   }
   if (u >= 0x750 && u <= 0x77F) return true; // arabo supplementare
   if (u >= 0x8A0 && u <= 0x8FF) return true; // arabo esteso
-  if (u >= 0x980 && u <= 0x9FF) return true; // bengalese
-  if (_isHan(u)) return true;
-  if (u >= 0x3040 && u <= 0x30FF) return true; // kana
-  if (u >= 0xAC00 && u <= 0xD7AF) return true; // hangul
   return false;
 }
 
@@ -250,8 +233,6 @@ class _LangRules {
   /// Regole storiche italiane: solo a-z/0-9 dopo gli accenti, radice leggera.
   final bool italian;
 
-  /// `zh`: ogni ideogramma è un token, confronto per sottostringa.
-  final bool hanChars;
   final String code;
   final Set<String> stopWords;
   final Set<String> boundaryWords;
@@ -261,14 +242,13 @@ class _LangRules {
   /// Negazioni di un solo token.
   final Set<String> negators;
 
-  /// Negazioni di più token (es. "没有" in cinese, "did not"), come
+  /// Negazioni di più token (es. "did not"), come
   /// sequenze di forme normalizzate.
   final List<List<String>> multiNegators;
 
   _LangRules._(
       this.code,
       this.italian,
-      this.hanChars,
       this.stopWords,
       this.boundaryWords,
       this.negationStoppers,
@@ -289,8 +269,8 @@ class _LangRules {
   }
 
   static _LangRules _build(DomainStrings s, String code) {
-    final bare = _LangRules._(code, code == 'it', code == 'zh', const {},
-        const {}, const {}, const {}, const {}, const []);
+    final bare = _LangRules._(code, code == 'it', const {}, const {}, const {},
+        const {}, const {}, const []);
     List<String> norms(String w) => [
           for (final t in bare.tokenize(w))
             if (!t.isBoundary) t.norm,
@@ -311,7 +291,6 @@ class _LangRules {
     return _LangRules._(
       code,
       code == 'it',
-      code == 'zh',
       single(s.stopWords),
       single(s.boundaryWords),
       single(s.negationStoppers),
@@ -389,11 +368,7 @@ class _LangRules {
         }
         if (code == 'uk' && c == 'ґ') c = 'г';
         final cu = c.codeUnitAt(0);
-        if (hanChars && _isHan(cu)) {
-          // Ideogramma: token a sé.
-          flush();
-          tokens.add(_Token(c, c, i, next, isStop: stopWords.contains(c)));
-        } else if (isPair || _isUnicodeWordChar(cu)) {
+        if (isPair || _isUnicodeWordChar(cu)) {
           if (wordStart < 0) wordStart = i;
           wordEnd = next;
           buf.write(c);
@@ -433,8 +408,6 @@ class _LangRules {
     }
     return false;
   }
-
-  int get negationWindow => hanChars ? _negationWindowChars : _negationWindow;
 }
 
 bool _isWordChar(String c) {
@@ -559,8 +532,7 @@ class _MatchEngine {
         for (var k = 1; k < p.stems.length; k++) {
           if (j + 1 < content.length && content[j + 1].stem == p.stems[k]) {
             j += 1;
-          } else if (!_lang.hanChars &&
-              j + 2 < content.length &&
+          } else if (j + 2 < content.length &&
               !_lang.isNegator(content[j + 1].norm) &&
               content[j + 2].stem == p.stems[k]) {
             j += 2;
@@ -596,7 +568,7 @@ class _MatchEngine {
     }
 
     // 3. Negazione: guarda indietro, nella stessa frase, fino a
-    //    `negationWindow` parole di contenuto (caratteri in cinese).
+    //    `_negationWindow` parole di contenuto.
     final coveredBy =
         List<List<_Candidate>>.generate(content.length, (_) => []);
     for (final a in accepted) {
@@ -627,7 +599,7 @@ class _MatchEngine {
           a.negated = true;
           break;
         }
-        if (++seen >= _lang.negationWindow) break;
+        if (++seen >= _negationWindow) break;
       }
     }
     return (tokens, content, accepted);

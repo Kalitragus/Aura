@@ -12,33 +12,33 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shellTabToday => 'اليوم';
 
   @override
-  String get shellTabTodayTooltip => 'اليوم: تسجيل حدث، تسجيل الدخول، والأدوية';
+  String get shellTabTodayTooltip =>
+      'اليوم: تسجيل حدث، والتسجيل اليومي، والأدوية';
 
   @override
-  String get shellTabDiary => 'دفتر يوميات';
+  String get shellTabDiary => 'المذكرات';
 
   @override
-  String get shellTabDiaryTooltip => 'دفتر يوميات: جميع الأحداث في التقويم';
+  String get shellTabDiaryTooltip => 'المذكرات: كل الأحداث في التقويم';
 
   @override
-  String get shellTabPatterns => 'التقدم';
+  String get shellTabPatterns => 'المسار';
 
   @override
-  String get shellTabPatternsTooltip => 'التقدم: ملخص لبياناتك';
+  String get shellTabPatternsTooltip => 'المسار: ملخص بياناتك';
 
   @override
-  String get shellTabMore => 'آخر';
+  String get shellTabMore => 'المزيد';
 
   @override
   String get shellTabMoreTooltip =>
-      'آخر: الأدوية، جهات الاتصال، الإعدادات، التقارير';
+      'المزيد: الأدوية وجهات الاتصال والإعدادات والتقرير';
 
   @override
-  String get sosButtonLabel => 'حالة الطوارئ';
+  String get sosButtonLabel => 'طوارئ';
 
   @override
-  String get sosButtonTooltip =>
-      'حالة الطوارئ: اتصل بالمساعدة أو جهات الاتصال الخاصة بك';
+  String get sosButtonTooltip => 'طوارئ: اطلب المساعدة أو اتصل بجهات اتصالك';
 
   @override
   String get firstAidPersonalTitle => 'تعليمات شخصية';
@@ -47,91 +47,92 @@ class AppLocalizationsAr extends AppLocalizations {
   String get firstAidDoTitle => 'ما يجب فعله';
 
   @override
-  String get firstAidDo1 => 'ابق مع الشخص وتحقق من الوقت.';
+  String get firstAidDo1 => 'ابقَ مع الشخص وانظر إلى الساعة.';
 
   @override
-  String get firstAidDo2 => 'ضع شيئًا ناعمًا لحماية الرأس.';
+  String get firstAidDo2 => 'احمِ رأس الشخص بشيء ليّن.';
 
   @override
   String get firstAidDo3 =>
-      'تجنب الأشياء الصلبة أو الحادة. قم بتخفيف أي شيء يضغط على الرقبة.';
+      'أبعِد الأشياء الصلبة أو الحادة. أرخِ كل ما يضغط على الرقبة.';
 
   @override
   String get firstAidDo4 =>
-      'أثناء النوبات، لا تحرّكه، إلا إذا كان في خطر (شارع، ماء، نار، سلالم).';
+      'أثناء التشنجات لا تنقل الشخص من مكانه، إلا إذا كان في خطر (طريق، ماء، نار، سلالم).';
 
   @override
   String get firstAidDo5 =>
-      'عندما تنتهي النوبات: ضعها على جانبها (وضعية جانبية آمنة).';
+      'فقط عندما تتوقف التشنجات: اقلب الشخص على جنبه (وضعية الإفاقة الجانبية).';
 
   @override
   String get firstAidDo6 =>
-      'ابق معها حتى تستيقظ وتعود إلى وعيها. تحدث معها بهدوء وتحقق من وجود أي إصابات.';
+      'ابقَ معه حتى يستيقظ ويعرف أين هو. تحدث إليه بهدوء وتحقق مما إذا كان قد أُصيب بجروح.';
 
   @override
-  String get firstAidDontTitle => 'ما يجب فعله';
+  String get firstAidDontTitle => 'ما يجب عدم فعله';
 
   @override
-  String get firstAidDont1 => 'لا تقيد الحركة.';
+  String get firstAidDont1 => 'لا تحاول منع حركات الشخص.';
 
   @override
   String get firstAidDont2 =>
-      'لا تأكل أو تشرب أي شيء: ولا تضع أي شيء في فمك، ولا ماء أو طعام. الاستثناء الوحيد: الدواء الطارئ الموصوف من الطبيب، إذا كان مذكورًا في قائمة الأدوية الشخصية، وكنت تعرف كيفية استخدامه.';
+      'لا تضع أي شيء في فم الشخص: لا أصابع ولا أشياء ولا ماء ولا طعام. الاستثناء الوحيد: دواء الطوارئ الذي وصفه الطبيب، إذا كان مكتوباً في التعليمات الشخصية وكنت تعرف كيفية إعطائه.';
 
   @override
   String get firstAidDont3 =>
-      'لا تعطها أي شيء ليشرب أو يأكل حتى تستعيد وعيها بالكامل.';
+      'لا تعطِ الشخص شراباً أو طعاماً حتى يستيقظ تماماً.';
 
   @override
-  String get firstAidCall112Title => 'متى يجب الاتصال بالرقم 112';
+  String get firstAidCall112Title => 'متى تتصل بالرقم 112';
 
   @override
-  String get firstAidCall1 => 'النوبة تستمر لأكثر من 5 دقائق.';
+  String get firstAidCall1 => 'استمرت النوبة أكثر من 5 دقائق.';
 
   @override
-  String get firstAidCall2 => 'تتوالى النوبات دون أن يتم التعافي بينها.';
+  String get firstAidCall2 => 'تتابعت النوبات دون أن يستعيد الشخص وعيه بينها.';
 
   @override
-  String get firstAidCall3 => 'صعوبة التنفس أو عدم الاستيقاظ بعد النوبة.';
+  String get firstAidCall3 => 'يتنفس الشخص بصعوبة أو لا يستيقظ بعد النوبة.';
 
   @override
   String get firstAidCall4 =>
-      'تعرضت للإصابة، أو حدثت النوبة في الماء، أو كانت المرأة حاملة.';
+      'أُصيب الشخص بجروح، أو حدثت النوبة في الماء، أو كانت المصابة حاملاً.';
 
   @override
   String get firstAidRescuerFallback =>
-      'الشخص مصاب بالصرع. إذا تعرض لحالة: حافظ على رأسها، لا تحاول إمساكها، لا تضع أي شيء في فمها؛ عندما تنتهي النوبة، قم بقلبها على جانبها. اتصل بالرقم 112 إذا استمرت النوبة لأكثر من 5 دقائق.';
+      'هذا الشخص مصاب بالصرع. إذا حدثت له نوبة: احمِ رأسه، ولا تحاول منع حركاته، ولا تضع أي شيء في فمه؛ وعندما تتوقف التشنجات، اقلبه على جنبه. اتصل بالرقم 112 إذا استمرت النوبة أكثر من 5 دقائق.';
 
   @override
-  String get sosTitle => 'حالة الطوارئ';
+  String get sosTitle => 'طوارئ';
 
   @override
-  String get sosIntro => 'لا تترك نفسك بمفردك: اختر أنت من تريد الاتصال به.';
+  String get sosIntro => 'لا يتم أي اتصال تلقائياً: أنت من يختار بمن يتصل.';
 
   @override
   String get sosCall112 => 'اتصل بالرقم 112';
 
   @override
   String get sosCall112Failed =>
-      'لا يمكنني فتح الهاتف. اتصل بالرقم 112 من هاتف آخر.';
+      'تعذّر فتح تطبيق الهاتف. اتصل بالرقم 112 من هاتف آخر.';
 
   @override
-  String get sosRescuerHeading => 'لمن ستطلب المساعدة';
+  String get sosRescuerHeading => 'لمن يساعدك';
 
   @override
-  String get sosRescuerIntro => 'يمكنك عرض هذه الصفحة لشخص معك.';
+  String get sosRescuerIntro => 'يمكنك عرض هذه الصفحة على من هو معك.';
 
   @override
-  String get sosNoContactsTitle => 'لا يوجد جهة اتصال للطوارئ';
+  String get sosNoContactsTitle => 'لا توجد جهات اتصال للطوارئ';
 
   @override
-  String get sosNoContactsBody => 'أضف شخصًا للاتصال به أو إعلامه بنقرة واحدة.';
+  String get sosNoContactsBody =>
+      'أضف شخصاً يمكنك الاتصال به أو إخطاره بلمسة واحدة.';
 
   @override
-  String get sosAddContact => 'أضف جهة اتصال';
+  String get sosAddContact => 'إضافة جهة اتصال';
 
   @override
-  String get sosContactsTitle => 'جهات الاتصال الخاصة بك';
+  String get sosContactsTitle => 'جهات اتصالك';
 
   @override
   String sosContactNameRelation(String name, String relation) {
@@ -139,34 +140,34 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get sosCallContact => 'اتصل';
+  String get sosCallContact => 'اتصال';
 
   @override
   String sosCallContactSemantic(String name) {
-    return 'اتصل $name';
+    return 'الاتصال بـ $name';
   }
 
   @override
   String sosCallContactFailed(String name) {
-    return 'لا أستطيع فتح الهاتف لـ $name.';
+    return 'تعذّر فتح تطبيق الهاتف للاتصال بـ $name.';
   }
 
   @override
-  String get sosSms => 'رسالة نصية';
+  String get sosSms => 'رسالة SMS';
 
   @override
   String sosSmsSemantic(String name) {
-    return 'اكتب رسالة نصية لـ $name: أنت من يرسلها';
+    return 'اكتب رسالة SMS إلى $name: أنت من يرسلها';
   }
 
   @override
   String sosSmsFailed(String name) {
-    return 'لا أستطيع فتح الرسائل لـ $name.';
+    return 'تعذّر فتح تطبيق الرسائل لمراسلة $name.';
   }
 
   @override
   String get sosSmsBody =>
-      'أحتاج إلى مساعدة. هل يمكنك الاتصال بي أو التواصل معي؟ (رسالة من أورا)';
+      'أحتاج إلى المساعدة. هل يمكنك الاتصال بي أو المجيء إليّ؟ (رسالة من Aura)';
 
   @override
   String get sosGeneralInstructionsTitle => 'تعليمات عامة';
@@ -179,42 +180,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String checkinTitle(String step) {
-    return 'تسجيل الوصول · $step';
+    return 'التسجيل اليومي · $step';
   }
 
   @override
   String checkinProgress(int n, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: 'السؤال $n من $total',
-      many: 'السؤال $n من $total',
-      few: 'السؤال $n رقم $total',
-      two: 'السؤال $n رقم $total',
-      one: 'السؤال $n رقم $total',
-      zero: 'سؤال $n من $total',
-    );
-    return '$_temp0';
+    return 'السؤال $n من $total';
   }
 
   @override
-  String get checkinStepSleep => 'نوم';
+  String get checkinStepSleep => 'النوم';
 
   @override
-  String get checkinQuestionSleep => 'كيف كان نومك الليلة؟';
+  String get checkinQuestionSleep => 'كيف كان نومك الليلة الماضية؟';
 
   @override
   String get checkinStepHours => 'ساعات النوم';
 
   @override
-  String get checkinQuestionHours => 'كم ساعة نمت، تقريبًا؟';
+  String get checkinQuestionHours => 'كم ساعة نمت تقريباً؟';
 
   @override
   String get checkinStepCircumstances => 'الظروف';
 
   @override
   String get checkinQuestionCircumstances =>
-      'هل هناك شيء يجب تسجيله اليوم أو الليلة الماضية؟';
+      'هل هناك ما تريد تدوينه عن اليوم أو مساء أمس؟';
 
   @override
   String get checkinStepNote => 'ملاحظة';
@@ -224,37 +215,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get checkinCircumstancesHelper =>
-      'هذه الحالات يجب إبلاغ الطبيب بها، ليس بالضرورة لأنها أسباب. يمكنك أيضًا تخطيها.';
+      'هذه ظروف تُذكر للطبيب، وليست بالضرورة أسباباً. يمكنك أيضاً التخطي.';
 
   @override
-  String get checkinSkipHelper => 'يمكنك أيضًا تخطي.';
+  String get checkinSkipHelper => 'يمكنك أيضاً التخطي.';
 
   @override
-  String get checkinSave => 'احفظ التسجيل';
+  String get checkinSave => 'حفظ التسجيل اليومي';
 
   @override
-  String get checkinNext => 'أڤانتي';
+  String get checkinNext => 'التالي';
 
   @override
-  String get checkinBack => 'للخلف';
+  String get checkinBack => 'رجوع';
 
   @override
-  String get checkinSkip => 'لا أعرف / تخطي';
+  String get checkinSkip => 'لا أعرف / تخطٍّ';
 
   @override
-  String get checkinSkipAndSave => 'تخطي وحفظ';
+  String get checkinSkipAndSave => 'تخطٍّ وحفظ';
 
   @override
-  String get checkinSaved => 'تم الحفظ.';
+  String get checkinSaved => 'تم حفظ التسجيل اليومي.';
 
   @override
-  String get checkinQualityTerrible => 'سيء للغاية';
+  String get checkinQualityTerrible => 'سيئ جداً';
 
   @override
-  String get checkinQualityPoor => 'ضعيف';
+  String get checkinQualityPoor => 'سيئ';
 
   @override
-  String get checkinQualitySoSo => 'مقبول';
+  String get checkinQualitySoSo => 'متوسط';
 
   @override
   String get checkinQualityGood => 'جيد';
@@ -269,70 +260,72 @@ class AppLocalizationsAr extends AppLocalizations {
   String get checkinHoursTenOrMore => '10 أو أكثر';
 
   @override
-  String get checkinNoteLabel => 'ملاحظة (اختياري)';
+  String get checkinNoteLabel => 'ملاحظة (اختيارية)';
 
   @override
-  String get checkinDictateHelper => 'يمكنك التحدث عبر ميكروفون لوحة المفاتيح.';
+  String get checkinDictateHelper =>
+      'يمكنك الإملاء باستخدام ميكروفون لوحة المفاتيح.';
 
   @override
-  String get homeTitle => 'أورا · اليوم';
+  String get homeTitle => 'Aura · اليوم';
 
   @override
-  String get homeSeizureButton => 'عانيت من نوبة';
+  String get homeSeizureButton => 'حدثت لي نوبة';
 
   @override
-  String get homeAuraButton => 'لقد عانيت من نوبة';
+  String get homeAuraButton => 'حدثت لي أورة';
 
   @override
   String get homeCaptureHint =>
-      'اللمس يسجل الوقت. يمكنك إضافة التفاصيل لاحقًا.';
+      'لمسة واحدة تسجّل الوقت. يمكنك إضافة التفاصيل لاحقاً.';
 
   @override
-  String get homeCaptureSemanticHint => 'سجل الوقت على الفور وافتح الأسئلة';
+  String get homeCaptureSemanticHint => 'يسجّل الوقت فوراً ويفتح الأسئلة';
 
   @override
-  String get homeWitnessButton => 'أنا أشهد على نوبة';
+  String get homeWitnessButton => 'أشاهد الآن نوبة لدى شخص آخر';
 
   @override
   String get homeUnreadableData =>
-      'بعض البيانات المحفوظة غير قابلة للقراءة وتم حفظها بشكل منفصل.';
+      'تعذّرت قراءة بعض البيانات المحفوظة، وتم الاحتفاظ بها على حدة.';
 
   @override
-  String get homeUnreadableDismiss => 'فهمت';
+  String get homeUnreadableDismiss => 'حسناً';
 
   @override
   String homeDraftsTitle(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n تسجيلات يجب إكمالها',
-      many: '$n تسجيلات يجب إكمالها',
-      few: '$n تسجيلات يجب إكمالها',
-      two: '$n تسجيلات يجب إكمالها',
-      one: '$n. سجلات يجب إكمالها',
-      zero: '$n تسجيلات يجب إكمالها',
+      other: '$n تسجيل بحاجة إلى إكمال',
+      many: '$n تسجيلاً بحاجة إلى إكمال',
+      few: '$n تسجيلات بحاجة إلى إكمال',
+      two: 'تسجيلان بحاجة إلى إكمال',
+      one: 'تسجيل واحد بحاجة إلى إكمال',
+      zero: '$n تسجيل بحاجة إلى إكمال',
     );
     return '$_temp0';
   }
 
   @override
-  String get homeDraftsBody => 'عندما تشعر. حتى مجرد تحديد الوقت مفيد.';
+  String get homeDraftsBody =>
+      'عندما تشعر بأنك قادر على ذلك. حتى الوقت وحده مفيد.';
 
   @override
-  String get homeCheckinTodo => 'تسجيل الدخول اليوم: يجب القيام به';
+  String get homeCheckinTodo => 'التسجيل اليومي: لم يتم بعد';
 
   @override
-  String get homeCheckinDone => 'تسجيل الدخول اليوم: تم';
+  String get homeCheckinDone => 'التسجيل اليومي: تم';
 
   @override
   String get homeCheckinPrompt =>
       'كيف كانت الليلة؟ دقيقة واحدة، ويمكنك تخطي ما لا تعرفه.';
 
   @override
-  String get homeCheckinStart => 'قم بتسجيل الدخول';
+  String get homeCheckinStart => 'ابدأ التسجيل اليومي';
 
   @override
-  String get homeCheckinEdit => 'تعديل تسجيل الدخول';
+  String get homeCheckinEdit => 'تعديل التسجيل اليومي';
 
   @override
   String homeCheckinSleep(String quality) {
@@ -341,17 +334,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeCheckinHours(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'ساعات النوم: حوالي $hours',
-      many: 'ساعات النوم: حوالي $hours',
-      few: 'ساعات نوم: حوالي $hours',
-      two: 'ساعات النوم: حوالي $hours',
-      one: 'ساعات النوم: حوالي $hours',
-      zero: 'ساعات النوم: حوالي $hours',
-    );
-    return '$_temp0';
+    return 'ساعات النوم: نحو $hours';
   }
 
   @override
@@ -359,12 +342,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n حالة مسجلة',
-      many: '$n حالة مسجلة',
-      few: '$n حالات مُسجلة',
-      two: '$n حالات محددة',
-      one: 'سجل دقيق',
-      zero: '$n ظروف مسجلة',
+      other: 'تم تدوين $n ظرف',
+      many: 'تم تدوين $n ظرفاً',
+      few: 'تم تدوين $n ظروف',
+      two: 'تم تدوين ظرفين',
+      one: 'تم تدوين ظرف واحد',
+      zero: 'تم تدوين $n ظرف',
     );
     return '$_temp0';
   }
@@ -373,18 +356,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeCheckinRecorded => 'تم التسجيل.';
 
   @override
-  String get homeDosesTitle => 'الأدوية اليوم';
+  String get homeDosesTitle => 'أدوية اليوم';
 
   @override
   String get homeDosesNone =>
-      'لا توجد جرعة محددة اليوم. إذا أردت، يمكنك إدخال العلاج وجداول تناوله.';
+      'لا توجد جرعات مقررة اليوم. يمكنك إن أردت إدخال العلاج ومواعيده.';
 
   @override
-  String get homeSetTherapy => 'قم بتعيين العلاج';
+  String get homeSetTherapy => 'إدخال العلاج';
 
   @override
   String get homeDoseSkippedNote =>
-      'يساعد \"Segnarlo\" الطبيب على تعديل العلاج. للحصول على جرعة إضافية، اطلب ذلك من الطبيب أو الصيدلي.';
+      'تدوين ذلك يساعد الطبيب على ضبط العلاج. لتعويض جرعة، اسأل الطبيب أو الصيدلي.';
 
   @override
   String homeDoseNameWithDose(String medication, String dose) {
@@ -401,7 +384,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homeDoseChangeSemantic(String medication, String time) {
-    return 'تغيير حالة $medication لـ $time';
+    return 'تغيير حالة $medication في موعد $time';
   }
 
   @override
@@ -411,42 +394,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeRecentEmpty => 'لا توجد أحداث مكتملة.';
 
   @override
-  String get homeOpenDiary => 'عرض الكل في اليوميات';
+  String get homeOpenDiary => 'عرض الكل في المذكرات';
 
   @override
   String homeEventSeizure(String date) {
-    return 'أزمة · $date';
+    return 'نوبة · $date';
   }
 
   @override
   String homeEventSeizureWitness(String date) {
-    return 'نوبة (تم تسجيلها بواسطة شاهد) · $date';
+    return 'نوبة (سجّلها شاهد) · $date';
   }
 
   @override
   String homeEventAura(String date) {
-    return 'Aura · $date';
+    return 'أورة · $date';
   }
 
   @override
   String homeEventAuraWitness(String date) {
-    return 'أورا (تم تسجيلها بواسطة شاهد) · $date';
+    return 'أورة (سجّلها شاهد) · $date';
   }
 
   @override
-  String get homeEventDraft => 'مسودة: اضغط لإكمال';
+  String get homeEventDraft => 'مسودة: المس لإكمالها';
 
   @override
   String homeEventDetails(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n تفاصيل مسجلة',
-      many: '$n تفاصيل مسجلة',
-      few: '$n تفاصيل مسجلة',
-      two: '$n تفاصيل مسجلة',
-      one: '$n تفاصيل مسجلة',
-      zero: '$n تفاصيل مسجلة',
+      other: 'تم تسجيل $n تفصيل',
+      many: 'تم تسجيل $n تفصيلاً',
+      few: 'تم تسجيل $n تفاصيل',
+      two: 'تم تسجيل تفصيلين',
+      one: 'تم تسجيل تفصيل واحد',
+      zero: 'تم تسجيل $n تفصيل',
     );
     return '$_temp0';
   }
@@ -474,185 +457,175 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get captureStepMedsQuestion =>
-      'في الأيام الأخيرة، هل تم تناول بعض الجرعات متأخرًا أو لم يتم تناولها؟';
+      'هل كانت هناك في الأيام الأخيرة جرعة أُخذت متأخرة أو لم تُؤخذ؟';
 
   @override
   String get captureStepMedsWitnessQuestion =>
-      'هل تم تناول أي جرعات في الأيام الأخيرة بتأخير أو عدم تناولها؟';
+      'هل تعرف إن كانت هناك في الأيام الأخيرة جرعة أُخذت متأخرة أو لم تُؤخذ؟';
 
   @override
-  String get captureStepMissedDosesTitle => 'لم يتم تناول الجرعات';
+  String get captureStepMissedDosesTitle => 'جرعات لم تُؤخذ';
 
   @override
   String get captureStepMissedDosesQuestion =>
-      'كم عدد الجرعات التي لم يتم تناولها أو تم تناولها في وقت غير مناسب؟';
+      'كم جرعة تقريباً لم تُؤخذ أو أُخذت متأخرة؟';
 
   @override
   String get captureStepMissedDosesWitnessQuestion =>
-      'هل يمكنك تحديد عدد الجرعات التي لم يتم تناولها أو تم تناولها في وقت غير مناسب؟';
+      'هل تعرف كم جرعة تقريباً لم تُؤخذ أو أُخذت متأخرة؟';
 
   @override
-  String get captureStepContextTitle => 'ما كان موجودًا قبل ذلك';
+  String get captureStepContextTitle => 'ما كان قبل ذلك';
 
   @override
-  String get captureStepContextQuestion => 'ما كان موجودًا قبل ذلك؟';
+  String get captureStepContextQuestion => 'ماذا كان قبل ذلك؟';
 
   @override
   String get captureStepContextWitnessQuestion =>
-      'ما كان موجودًا قبل ذلك، قدر ما تعرف؟';
+      'ماذا كان قبل ذلك، بحسب ما تعرف؟';
 
   @override
-  String get captureStepSensesTitle => 'قبل';
+  String get captureStepSensesTitle => 'قبل ذلك';
 
   @override
-  String get captureStepSensesQuestion => 'هل سمعت شيئًا قبل ذلك مباشرة؟';
+  String get captureStepSensesQuestion => 'هل أحسست بشيء قبل ذلك بقليل؟';
 
   @override
   String get captureStepSensesWitnessQuestion =>
-      'هل ذكر الشخص أنه سمع شيئًا قبل ذلك؟';
+      'هل قال الشخص إنه أحس بشيء قبل ذلك بقليل؟';
 
   @override
-  String get captureStepAuraTypeTitle => 'نوع النوبة';
+  String get captureStepAuraTypeTitle => 'نوع الأورة';
 
   @override
-  String get captureStepAuraTypeQuestion => 'ما هو نوع الهالة التي لاحظتها؟';
+  String get captureStepAuraTypeQuestion => 'ما نوع الأورة التي أحسست بها؟';
 
   @override
-  String get captureStepAuraTypeWitnessQuestion => 'ما الذي ذكر أنه استشاره؟';
+  String get captureStepAuraTypeWitnessQuestion => 'ماذا قال الشخص إنه أحس به؟';
 
   @override
-  String get captureStepBodyTitle => 'الجسد';
+  String get captureStepBodyTitle => 'الجسم';
 
   @override
-  String get captureStepBodyQuestion => 'ماذا فعل الجسم؟';
+  String get captureStepBodyQuestion => 'ماذا حدث للجسم؟';
 
   @override
-  String get captureStepAwarenessTitle => 'الحضور';
+  String get captureStepAwarenessTitle => 'الوعي بما يحدث';
 
   @override
   String get captureStepAwarenessQuestion =>
-      'هل أنت موجود؟ هل كنت على علم بما يحدث؟';
+      'هل كنت حاضر الذهن؟ هل كنت تدرك ما يحدث؟';
 
   @override
   String get captureStepAwarenessWitnessQuestion =>
-      'هل كان الشخص موجودًا؟ هل كان يستجيب؟';
+      'هل كان الشخص حاضر الذهن؟ هل كان يستجيب؟';
 
   @override
-  String get captureStepAfterTitle => 'بعد';
+  String get captureStepAfterTitle => 'بعد ذلك';
 
   @override
-  String get captureStepAfterQuestion => 'ماذا حدث مباشرة بعد ذلك؟';
+  String get captureStepAfterQuestion => 'ماذا حدث بعد ذلك مباشرة؟';
 
   @override
   String get captureStepAuraDurationTitle => 'المدة';
 
   @override
-  String get captureStepAuraDurationQuestion => 'كم استمرت تقريبًا؟';
+  String get captureStepAuraDurationQuestion => 'كم استمرت تقريباً؟';
 
   @override
-  String get captureStepConfusionTitle => 'الارتباك';
+  String get captureStepConfusionTitle => 'التشوّش';
 
   @override
   String get captureStepConfusionQuestion =>
-      'هل شعرت بالارتباك أو عدم وضوح في التفكير؟';
+      'هل شعرت بالتشوّش أو بأنك لست حاضر الذهن تماماً؟';
 
   @override
   String get captureStepConfusionWitnessQuestion =>
-      'هل كان الشخص مرتبكًا أو غير منتبه؟';
+      'هل كان الشخص مشوّشاً أو غير حاضر الذهن تماماً؟';
 
   @override
   String captureProgress(int n, int total) {
-    String _temp0 = intl.Intl.pluralLogic(
-      total,
-      locale: localeName,
-      other: 'السؤال $n من $total',
-      many: 'السؤال $n من $total',
-      few: 'السؤال $n رقم $total',
-      two: 'السؤال $n رقم $total',
-      one: 'السؤال $n من $total',
-      zero: 'سؤال $n من $total',
-    );
-    return '$_temp0';
+    return 'السؤال $n من $total';
   }
 
   @override
   String get captureFinalSummarySemantic => 'الملخص النهائي';
 
   @override
-  String get captureReviewTitle => 'اقتراح';
+  String get captureReviewTitle => 'الاقتراح';
 
   @override
   String get captureAuraReviewTitle => 'الملخص';
 
   @override
-  String get captureSeeProposal => 'راجع الاقتراح';
+  String get captureSeeProposal => 'عرض الاقتراح';
 
   @override
-  String get captureSeeSummary => 'راجع الملخص';
+  String get captureSeeSummary => 'عرض الملخص';
 
   @override
-  String get captureNext => 'إلى الأمام';
+  String get captureNext => 'التالي';
 
   @override
-  String get captureBack => 'للخلف';
+  String get captureBack => 'رجوع';
 
   @override
-  String get captureSkip => 'لا أتذكر / تخطي';
+  String get captureSkip => 'لا أتذكر / تخطٍّ';
 
   @override
-  String get captureNoteLabel => 'ما تتذكر؟';
+  String get captureNoteLabel => 'ما تتذكره';
 
   @override
-  String get captureWitnessNoteLabel => 'ماذا رأيت؟';
+  String get captureWitnessNoteLabel => 'ما رأيته';
 
   @override
-  String get captureNoteHint => 'مثال: \"شعرت برائحة غريبة، ثم لم أعد أتذكر\"';
+  String get captureNoteHint => 'مثال: \"شممتُ رائحة غريبة، ثم لا أتذكر\"';
 
   @override
   String get captureWitnessNoteHint =>
-      'مثال: \"سقط، وأصبح متصلبًا، ثم اهتزت ذراعاه\"';
+      'مثال: \"سقط، وتصلَّب جسمه، ثم هزّات في الذراعين\"';
 
   @override
   String get captureDictateHelper =>
-      'يمكنك التحدث باستخدام ميكروفون لوحة المفاتيح.';
+      'يمكنك الإملاء باستخدام ميكروفون لوحة المفاتيح.';
 
   @override
-  String get captureSuggestionsTitle => 'هل تعرف شيئًا من هذا؟';
+  String get captureSuggestionsTitle => 'هل تتعرف على شيء من هذا؟';
 
   @override
   String get captureSuggestionsBody =>
-      'اقتراحات من النص: اضغط لإضافتها. لا يتم اختيارها تلقائيًا.';
+      'اقتراحات من النص: المسها لإضافتها. لا يتم اختيارها تلقائياً.';
 
   @override
   String captureSuggestedBy(String words) {
-    return 'اقتراح من الكلمات \"$words\"';
+    return 'مقترح بناءً على الكلمات \"$words\"';
   }
 
   @override
   String captureContextSuggestedBy(String words) {
-    return 'ظرف اقتراح من الكلمات \"$words\"';
+    return 'ظرف مقترح بناءً على الكلمات \"$words\"';
   }
 
   @override
-  String get captureNarrativeCopied => 'إعادة كتابة القصة بكلماتك الخاصة.';
+  String get captureNarrativeCopied => 'تم نسخ الرواية إلى \"كلماتك\".';
 
   @override
   String get captureNotEnoughDetails =>
-      'لا توجد تفاصيل كافية لاقتراح فئة. يمكنك على أي حال حفظ الحدث وإكماله لاحقًا.';
+      'لا توجد تفاصيل كافية لاقتراح فئة. يمكنك مع ذلك حفظ الحدث وإكماله لاحقاً.';
 
   @override
-  String get captureProposedCategory => 'الفئة المقترحة (للتأكيد)';
+  String get captureProposedCategory => 'الفئة المقترحة (يجب تأكيدها)';
 
   @override
   String captureConfidence(String level) {
-    return 'كونفيينزا: $level';
+    return 'درجة الثقة: $level';
   }
 
   @override
-  String get captureToClarify => 'يجب التوضيح مع الطبيب';
+  String get captureToClarify => 'يحتاج إلى توضيح مع الطبيب';
 
   @override
-  String get captureAlternatives => 'مصادر إضافية محتملة';
+  String get captureAlternatives => 'تفسيرات أخرى ممكنة';
 
   @override
   String get captureSaveEvent => 'حفظ الحدث';
@@ -662,10 +635,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get captureAuraBanner =>
-      'تسجيل النوبة كحدث مستقل. تحدث مع الطبيب إذا تكررت أو تغيرت.';
+      'سُجّلت الأورة كحدث مستقل. تحدث مع الطبيب إذا تكررت أو تغيرت.';
 
   @override
-  String get captureAuraSummaryTitle => 'ملخص النوبة';
+  String get captureAuraSummaryTitle => 'ملخص الأورة';
 
   @override
   String get captureAuraMood => 'المزاج';
@@ -674,55 +647,55 @@ class AppLocalizationsAr extends AppLocalizations {
   String get captureAuraMeds => 'الأدوية';
 
   @override
-  String get captureAuraMissedDoses => 'دوسي لم تتناول';
+  String get captureAuraMissedDoses => 'جرعات لم تُؤخذ';
 
   @override
-  String get captureAuraType => 'نوع النوبة';
+  String get captureAuraType => 'نوع الأورة';
 
   @override
   String get captureAuraDuration => 'المدة';
 
   @override
-  String get captureAuraConfusion => 'الارتباك';
+  String get captureAuraConfusion => 'التشوّش';
 
   @override
   String get captureAuraNoDetails =>
-      'لم تقم بتحديد التفاصيل. يمكنك حفظها وإكمالها لاحقًا.';
+      'لم تختر أي تفاصيل. يمكنك مع ذلك حفظ الأورة وإكمالها لاحقاً.';
 
   @override
-  String get captureSaveAura => 'حفظ النوبة';
+  String get captureSaveAura => 'حفظ الأورة';
 
   @override
-  String get captureDeleteAura => 'حذف هذه النوبة';
+  String get captureDeleteAura => 'حذف هذه الأورة';
 
   @override
-  String get captureNarrativeTitle => 'السرد';
+  String get captureNarrativeTitle => 'الرواية';
 
   @override
-  String get captureNarrativeBody => 'يتكون من الإجابات المقدمة، دون تفسيرها.';
+  String get captureNarrativeBody => 'مركّبة من الإجابات المعطاة، دون تفسيرها.';
 
   @override
-  String get captureNarrativeCopy => 'انسخها بكلماتك لتصحيحها';
+  String get captureNarrativeCopy => 'انسخها إلى \"كلماتك\" لتصحيحها';
 
   @override
-  String get captureNarrativeAlreadyCopied => 'تم نسخها بالفعل بكلماتك';
+  String get captureNarrativeAlreadyCopied => 'تم نسخها مسبقاً إلى \"كلماتك\"';
 
   @override
-  String get captureRecordedByWitness => 'تم تسجيله من قبل شاهد';
+  String get captureRecordedByWitness => 'سجّلها شاهد';
 
   @override
   String captureTimedDuration(String duration) {
-    return 'المدة المُقاسة: $duration';
+    return 'المدة المقيسة: $duration';
   }
 
   @override
-  String get captureSeenTitle => 'ما تم رؤيته';
+  String get captureSeenTitle => 'ما تمت مشاهدته';
 
   @override
   String get captureDescribedTitle => 'ما وصفته';
 
   @override
-  String get captureNothingSelected => 'لا يوجد شيء محدد.';
+  String get captureNothingSelected => 'لم يتم اختيار شيء.';
 
   @override
   String get captureWitnessWords => 'كلمات الشاهد';
@@ -731,100 +704,80 @@ class AppLocalizationsAr extends AppLocalizations {
   String get captureYourWords => 'كلماتك';
 
   @override
-  String get captureContextTitle => 'الظروف السابقة (وليس بالضرورة أسباب)';
+  String get captureContextTitle => 'الظروف قبل ذلك (ليست بالضرورة أسباباً)';
 
   @override
-  String get captureBackToEdit => 'عدّل';
+  String get captureBackToEdit => 'العودة إلى التعديل';
 
   @override
   String get captureHelperFreeText =>
-      'اكتب أو اقرأ ما تتذكره، حتى لو كان على شكل أجزاء. إذا لم تتذكر، يمكنك أن تسأل الشخص الذي كان معك، أو تخطى: سأوجهك ببعض الأسئلة.';
+      'اكتب أو أملِ ما تتذكره، ولو كان متقطعاً. إذا كنت لا تتذكر، يمكنك سؤال من كان معك، أو التخطي: سأرشدك ببعض الأسئلة.';
 
   @override
   String get captureHelperFreeTextWitness =>
-      'اكتب أو اقرأ ما رأيته، بالترتيب الذي حدث فيه. إذا كنت تفضل ذلك، يمكنك تخطي: سأوجهك ببعض الأسئلة.';
+      'اكتب أو أملِ ما رأيته، بالترتيب الذي حدث به. يمكنك التخطي إن أردت: سأرشدك ببعض الأسئلة.';
 
   @override
   String get captureHelperContext =>
-      'هذه ظروف يجب إبلاغ الطبيب بها، وليس بالضرورة أنها تسبب أعراضًا.';
+      'هذه ظروف تُذكر للطبيب، وليست بالضرورة أسباباً.';
 
   @override
   String get captureHelperMeds =>
-      'يجب أن يُستخدم هذا التطبيق كأداة للمساعدة في التشخيص والعلاج، وليس كدليل على سبب المرض.';
+      'هذه معلومة تساعد الطبيب على فهم السياق، وليست دليلاً على السبب.';
 
   @override
   String get captureHelperMissedDoses =>
-      'لا تسترجع الجرعات دون إشارة من الطبيب أو الصيدلي.';
+      'لا تعوّض الجرعات دون توجيه من الطبيب أو الصيدلي.';
 
   @override
   String get captureHelperWitnessHearsay =>
-      'فقط إذا أخبرك الشخص بذلك أو لاحظته. بخلاف ذلك، يمكنك تخطي: يمكنها إضافته لاحقًا.';
+      'فقط إذا أخبرك الشخص بذلك أو لاحظته بنفسك. وإلا فتخطَّ السؤال: يمكن للشخص إضافته لاحقاً.';
 
   @override
   String get captureHelperWitness =>
-      'لمس ما رأيته. إذا لم تكن تعرف، يمكنك تخطي.';
+      'المس ما رأيته. إذا كنت لا تعرف، فتخطَّ السؤال.';
 
   @override
-  String get captureHelperSelf => 'لمس كل ما تعرفه. يمكنك أيضًا تخطي.';
+  String get captureHelperSelf => 'المس كل ما تتعرف عليه. يمكنك أيضاً التخطي.';
 
   @override
   String captureDurationSeconds(int s) {
-    String _temp0 = intl.Intl.pluralLogic(
-      s,
-      locale: localeName,
-      other: '$s ثانية',
-      many: '$s دقيقة',
-      few: '$s مرات',
-      two: '$s مرات',
-      one: '$s صفحة',
-      zero: '$s ثانية',
-    );
-    return '$_temp0';
+    return '$s ث';
   }
 
   @override
   String captureDurationMinutesSeconds(int m, int s) {
-    String _temp0 = intl.Intl.pluralLogic(
-      m,
-      locale: localeName,
-      other: '$m دقيقة $s ثانية',
-      many: '$m دقيقة $s ثانية',
-      few: '$m دقائق $s ثانية',
-      two: '$m دقيقة $s ثانية',
-      one: '$m دقيقة $s ثانية',
-      zero: '$m دقيقة $s ثانية',
-    );
-    return '$_temp0';
+    return '$m د $s ث';
   }
 
   @override
-  String get witnessTitle => 'أنا أشاهد نوبة';
+  String get witnessTitle => 'أشاهد الآن نوبة لدى شخص آخر';
 
   @override
   String get witnessOverThreshold =>
-      'لقد مر أكثر من 5 دقائق. اتصل بالرقم 112 على الفور.';
+      'مرّت أكثر من 5 دقائق. اتصل بالرقم 112 الآن.';
 
   @override
-  String get witnessStartedEarlier => 'بدأت قبل: +30 ثانية';
+  String get witnessStartedEarlier => 'بدأت قبل ذلك: +30 ثانية';
 
   @override
-  String get witnessStop => 'انتهت النوبة: توقف';
+  String get witnessStop => 'انتهت النوبة: إيقاف';
 
   @override
   String get witnessExitTitle => 'هل تريد الخروج؟';
 
   @override
   String get witnessExitBody =>
-      'المؤقت لا يزال يعمل. يمكنك إيقافه وتسجيل النوبة، أو الخروج دون تسجيل أي شيء.';
+      'لا يزال المؤقّت يعمل. يمكنك إيقافه وتسجيل النوبة، أو الخروج دون تسجيل أي شيء.';
 
   @override
-  String get witnessExitContinue => 'استمر';
+  String get witnessExitContinue => 'متابعة';
 
   @override
-  String get witnessExitDiscard => 'اخرج دون تسجيل';
+  String get witnessExitDiscard => 'خروج دون تسجيل';
 
   @override
-  String get witnessExitStop => 'أوقف وسجل';
+  String get witnessExitStop => 'إيقاف وتسجيل';
 
   @override
   String get witnessDuration => 'المدة';
@@ -838,28 +791,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get witnessOverFiveMinutes => 'أكثر من 5 دقائق';
 
   @override
-  String get witnessTimerStarted => 'المؤقت بدأ عند فتحك لهذه الصفحة.';
+  String get witnessTimerStarted => 'بدأ المؤقّت عندما فتحت هذه الصفحة.';
 
   @override
   String get witnessCall112 => 'اتصل بالرقم 112';
 
   @override
   String get witnessCall112Failed =>
-      'لا أستطيع فتح الهاتف. اتصل بالرقم 112 من هاتف آخر.';
+      'تعذّر فتح تطبيق الهاتف. اتصل بالرقم 112 من هاتف آخر.';
 
   @override
   String witnessCallContact(String name) {
-    return 'اتصل بـ $name';
+    return 'الاتصال بـ $name';
   }
 
   @override
   String witnessCallContactRelation(String name, String relation) {
-    return 'اتصل بـ $name ($relation)';
+    return 'الاتصال بـ $name ($relation)';
   }
 
   @override
   String witnessCallContactFailed(String name) {
-    return 'لا أستطيع فتح الهاتف لمدة $name. اتصل من هاتف آخر.';
+    return 'تعذّر فتح تطبيق الهاتف للاتصال بـ $name. اتصل من هاتف آخر.';
   }
 
   @override
@@ -879,12 +832,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       months,
       locale: localeName,
-      other: '$months أشهر',
-      many: '$months أشهر',
+      other: '$months شهر',
+      many: '$months شهراً',
       few: '$months أشهر',
-      two: '$months أشهر',
-      one: '$months يوم',
-      zero: '$months أشهر',
+      two: 'شهران',
+      one: 'شهر واحد',
+      zero: '$months شهر',
     );
     return '$_temp0';
   }
@@ -894,71 +847,68 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commonDeleteEventMessage =>
-      'سيتم حذف هذا الحدث من اليوميات والتقارير. لا يمكن إلغاء هذه العملية.';
+      'سيُزال الحدث من المذكرات ومن التقرير. لا يمكن التراجع عن هذا الإجراء.';
 
   @override
   String get commonMachineTranslationWarning =>
-      'تطبيق يوميات رقمي للأشخاص المصابين بالصرع وأفراد الرعاية، يجب أن تظل النصوص الطبية دقيقة، بدون تبسيط أو إضافات. يجب الحفاظ على الرموز مثل ⟦0⟧ و ⟪0⟫ كما هي.';
+      'ترجمة آلية لم يراجعها بعد متحدث أصلي باللغة. في حال الشك، تُعتمد النسخة الإيطالية.';
 
   @override
-  String get calendarTitle => 'يوميات';
+  String get calendarTitle => 'المذكرات';
 
   @override
-  String get calendarGoToday => 'انتقل إلى اليوم';
+  String get calendarGoToday => 'الانتقال إلى اليوم';
 
   @override
-  String get calendarOpenReport => 'قائمة وتقارير PDF للطبيب';
+  String get calendarOpenReport => 'القائمة وتقرير PDF للطبيب';
 
   @override
   String get calendarMonthFormat => 'شهر';
 
   @override
-  String get calendarNoEventsDay => 'لم يتم تسجيل أي نوبة في هذا اليوم.';
+  String get calendarNoEventsDay =>
+      'لا توجد نوبات أو أورات مسجلة في هذا اليوم.';
 
   @override
-  String get calendarLegendSeizure => 'أزمة';
+  String get calendarLegendSeizure => 'نوبة';
 
   @override
-  String get calendarLegendAura => 'أورا';
+  String get calendarLegendAura => 'أورة';
 
   @override
-  String get calendarLegendCheckIn => 'تسجيل الدخول';
+  String get calendarLegendCheckIn => 'تم التسجيل اليومي';
 
   @override
   String calendarDayHeader(String date, int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$date: $count نوبة.',
-      many: '$date: $count نوبة.',
-      few: '$date: $count نوبات.',
-      two: '$date: نوبتان.',
-      one: '$date: نوبة واحدة.',
-      zero: '$date: لا توجد نوبات.',
+      other: '$date: عدد النوبات والأورات $count.',
+      zero: '$date: لا توجد نوبات أو أورات.',
     );
     return '$_temp0';
   }
 
   @override
-  String get calendarCheckInTitle => 'تسجيل الدخول لهذا اليوم';
+  String get calendarCheckInTitle => 'التسجيل اليومي لهذا اليوم';
 
   @override
-  String get calendarCheckInNoDetails => 'تم، بدون تفاصيل.';
+  String get calendarCheckInNoDetails => 'تم، دون تفاصيل.';
 
   @override
-  String get calendarSleepQuality0 => 'نوم: سيء للغاية.';
+  String get calendarSleepQuality0 => 'النوم: سيئ جداً.';
 
   @override
-  String get calendarSleepQuality1 => 'النوم: قليل.';
+  String get calendarSleepQuality1 => 'النوم: سيئ.';
 
   @override
-  String get calendarSleepQuality2 => 'النوم: جيد إلى حد ما.';
+  String get calendarSleepQuality2 => 'النوم: متوسط.';
 
   @override
   String get calendarSleepQuality3 => 'النوم: جيد.';
 
   @override
-  String get calendarSleepQuality4 => 'النوم: جيد.';
+  String get calendarSleepQuality4 => 'النوم: ممتاز.';
 
   @override
   String calendarSleepHours(String hours) {
@@ -967,7 +917,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String calendarFactors(String factors) {
-    return 'عوامل: $factors.';
+    return 'العوامل: $factors.';
   }
 
   @override
@@ -976,10 +926,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get calendarAuraDraft => 'ملف بيانات كامل.';
+  String get calendarAuraDraft => 'أورة بحاجة إلى إكمال.';
 
   @override
-  String get calendarAuraRecorded => 'سجل الأور.';
+  String get calendarAuraRecorded => 'أورة مسجلة.';
 
   @override
   String calendarProposal(String label) {
@@ -987,166 +937,104 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get calendarSeizureDraft => 'حالة يجب إكمالها.';
+  String get calendarSeizureDraft => 'نوبة بحاجة إلى إكمال.';
 
   @override
-  String get calendarRecordedBySelf => 'تم تسجيله بواسطةك.';
+  String get calendarRecordedBySelf => 'سجّلتها أنت.';
 
   @override
   String calendarSeizureAt(String time) {
-    return 'أزمة في $time';
+    return 'نوبة الساعة $time';
   }
 
   @override
   String calendarAuraAt(String time) {
-    return 'أورا $time';
+    return 'أورة الساعة $time';
   }
 
   @override
-  String get calendarDeleteEpisode => 'حذف هذه الحادثة';
+  String get calendarDeleteEpisode => 'حذف هذا الحدث';
 
   @override
-  String get patternsTitle => 'التقدم';
+  String get patternsTitle => 'المسار';
 
   @override
   String get patternsPeriodLabel => 'الفترة المعروضة';
 
   @override
-  String get patternsEmptyTitle => 'لا تزال هناك بعض التسجيلات المطلوبة';
+  String get patternsEmptyTitle => 'لا تزال هناك حاجة إلى بعض التسجيلات';
 
   @override
   String get patternsEmptyBody =>
-      'لكي يتم عرض التطور، يلزم وجود المزيد من الحالات والتحقق من الحالة في الصباح خلال هذه الفترة. استمر في استخدام اليوميات عندما تشعر بذلك: كل معلومة تساعد في المحادثة مع الطبيب.';
+      'لعرض المسار، يلزم المزيد من النوبات أو الأورات المسجلة وبعض التسجيلات الصباحية في هذه الفترة. واصل استخدام المذكرات عندما تشعر بأنك قادر على ذلك: كل معلومة تفيد في الحديث مع الطبيب.';
 
   @override
   String patternsSoFar(int seizures, int auras) {
-    String _temp0 = intl.Intl.pluralLogic(
-      seizures,
-      locale: localeName,
-      other: 'أزمة: $seizures.',
-      many: 'أزمة: $seizures.',
-      few: 'أزمة: $seizures.',
-      two: 'أزمة: $seizures.',
-      one: 'أزمة: $seizures.',
-      zero: 'أزمة: $seizures.',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      auras,
-      locale: localeName,
-      other: 'أور: $auras.',
-      many: 'أور: $auras.',
-      few: 'أور: $auras.',
-      two: 'أور: $auras.',
-      one: 'أور: $auras.',
-      zero: 'أور: $auras.',
-    );
-    return 'حتى الآن خلال الفترة. $_temp0 $_temp1';
+    return 'حتى الآن في هذه الفترة. النوبات: $seizures. الأورات: $auras.';
   }
 
   @override
-  String get patternsChartMonthTitle => 'أعراض و نوبات لمدة شهر';
+  String get patternsChartMonthTitle => 'النوبات والأورات حسب الشهر';
 
   @override
-  String get patternsChartMonthSummary => 'أعراض ونوبات لمدة شهر.';
+  String get patternsChartMonthSummary => 'النوبات والأورات حسب الشهر.';
 
   @override
-  String get patternsChartDayPartTitle => 'الفترة الزمنية';
+  String get patternsChartDayPartTitle => 'فترة اليوم';
 
   @override
-  String get patternsChartDayPartSummary => 'تسجيل الحالات حسب الفترة الزمنية.';
+  String get patternsChartDayPartSummary => 'النوبات والأورات حسب فترة اليوم.';
 
   @override
   String get patternsChartWeekdayTitle => 'يوم الأسبوع';
 
   @override
-  String get patternsChartWeekdaySummary =>
-      'عدد النوبات خلال يوم من أيام الأسبوع.';
+  String get patternsChartWeekdaySummary => 'النوبات والأورات حسب يوم الأسبوع.';
 
   @override
   String patternsChartItem(String label, int seizures, int auras) {
-    String _temp0 = intl.Intl.pluralLogic(
-      seizures,
-      locale: localeName,
-      other: 'أزمة: $seizures.',
-      many: 'أزمة: $seizures.',
-      few: 'أزمة: $seizures.',
-      two: 'أزمة: $seizures.',
-      one: 'أزمة: $seizures.',
-      zero: 'أزمة: $seizures.',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      auras,
-      locale: localeName,
-      other: 'أور: $auras.',
-      many: 'أور: $auras.',
-      few: 'أور: $auras.',
-      two: 'أور: $auras.',
-      one: 'أور: $auras.',
-      zero: 'أور: $auras.',
-    );
-    return '$label. $_temp0 $_temp1';
+    return '$label. النوبات: $seizures. الأورات: $auras.';
   }
 
   @override
-  String get patternsLegendSeizures => 'أزمة (شخص يعاني من نوبة)';
+  String get patternsLegendSeizures => 'النوبات (عمود ممتلئ)';
 
   @override
-  String get patternsLegendAuras => 'أور (بشكل متسلسل)';
+  String get patternsLegendAuras => 'الأورات (عمود مخطط)';
 
   @override
   String get patternsFactorsTitle =>
-      'العوامل المؤثرة في تسجيل الدخول في الأيام التي تشهد نوبات';
+      'عوامل التسجيل اليومي في الأيام التي فيها نوبات أو أورات';
 
   @override
   String get patternsTherapyTitle => 'العلاج';
 
   @override
-  String get patternsStatSeizures => 'أزمة';
+  String get patternsStatSeizures => 'النوبات';
 
   @override
   String patternsStatSeizuresSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'أزمة خلال الفترة: $count.',
-      many: 'أزمة خلال الفترة: $count.',
-      few: 'أزمة خلال الفترة: $count.',
-      two: 'أزمة خلال الفترة: $count.',
-      one: 'أزمة خلال الفترة: $count.',
-      zero: 'أزمة خلال الفترة: $count.',
-    );
-    return '$_temp0';
+    return 'النوبات في الفترة: $count.';
   }
 
   @override
-  String get patternsStatAuras => 'أور';
+  String get patternsStatAuras => 'الأورات';
 
   @override
   String patternsStatAurasSemantics(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'الأور في الفترة: $count.',
-      many: 'أور في الفترة: $count.',
-      few: 'أور في الفترة: $count.',
-      two: 'أور في الفترة: $count.',
-      one: 'أور في الفترة: $count.',
-      zero: 'أور في الفترة: $count.',
-    );
-    return '$_temp0';
+    return 'الأورات في الفترة: $count.';
   }
 
   @override
-  String get patternsMedianLabel =>
-      'الفترة المتوسطة بين النوبات (مع استثناء النوبات)';
+  String get patternsMedianLabel => 'الفاصل الوسيط بين النوبات (دون الأورات)';
 
   @override
   String get patternsMedianNone =>
-      'الفاصل الزمني المتوسط بين النوبات: غير قابل للقياس، يلزم وجود نوبتين على الأقل.';
+      'الفاصل الوسيط بين النوبات: لا يمكن حسابه، تلزم نوبتان على الأقل.';
 
   @override
   String patternsMedianSemantics(String interval) {
-    return 'الفترة المتوسطة بين النوبات، فترات الراحة المستثناة: $interval.';
+    return 'الفاصل الوسيط بين النوبات، دون الأورات: $interval.';
   }
 
   @override
@@ -1157,36 +1045,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get medsIntro =>
-      'يُستخدم هذا القائمة لتذكيرات وإعداد التقارير. لا تقم بتغيير جرعات أو مواعيد العلاج دون استشارة الطبيب.';
+      'هذه القائمة مخصصة للتذكيرات وللتقرير. لا تغيّر جرعات العلاج أو مواعيده دون التحدث مع الطبيب.';
 
   @override
   String get medsTherapyHeader => 'العلاج';
 
   @override
-  String get medsEmpty =>
-      'لم يتم إدخال أي دواء. اضغط على \"إضافة دواء\" للبدء.';
+  String get medsEmpty => 'لم يُدخَل أي دواء. المس \"إضافة دواء\" للبدء.';
 
   @override
   String medsHistoryHeader(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: 'أول $days يوم',
-      many: 'الأيام الـ $days الأخيرة',
+      other: 'آخر $days يوم',
+      many: 'آخر $days يوماً',
       few: 'آخر $days أيام',
-      two: 'آخر $days أيام',
-      one: 'آخر $days يوم',
-      zero: 'آخر $days أيام',
+      two: 'آخر يومين',
+      one: 'آخر يوم',
+      zero: 'آخر $days يوم',
     );
     return '$_temp0';
   }
 
   @override
   String get medsHistoryIntro =>
-      'سجل يومًا لمراجعة أو تصحيح الجرعات. تسجيل الجرعات التي لم يتم تناولها يساعد الطبيب على تعديل العلاج.';
+      'المس يوماً لعرض الجرعات المسجلة أو تصحيحها. تدوين الجرعات التي لم تُؤخذ أيضاً يساعد الطبيب على ضبط العلاج.';
 
   @override
-  String get medsNoLogs => 'لا توجد أي بيانات مسجلة حتى الآن.';
+  String get medsNoLogs => 'لا توجد جرعات مسجلة بعد.';
 
   @override
   String medsDose(String dose) {
@@ -1194,18 +1081,18 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get medsNoTimes => 'لا يوجد وقت محدد.';
+  String get medsNoTimes => 'لم تُحدَّد أي مواعيد.';
 
   @override
   String medsTimes(String times) {
-    return 'الأوقات: $times';
+    return 'أوقات الجرعات: $times';
   }
 
   @override
-  String get medsStatusActive => 'في العلاج';
+  String get medsStatusActive => 'قيد الاستعمال';
 
   @override
-  String get medsStatusSuspended => 'معلق';
+  String get medsStatusSuspended => 'موقوف';
 
   @override
   String medsEditTooltip(String name) {
@@ -1219,82 +1106,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String medsDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'هل تريد حذف $name؟';
   }
 
   @override
   String get medsDeleteMessage =>
-      'تم إيقاف الدواء عن العلاج والتذكيرات. ستظل الجرعات المسجلة في سجل الأدوية، مع اسمها. إذا كنت ترغب فقط في إيقافه لفترة، قم بتعطيل \"نشط\".';
+      'سيُزال الدواء من العلاج ومن التذكيرات. تبقى الجرعات المسجلة سابقاً في السجل باسمه. إذا أردت فقط إيقافه لفترة، فأطفئ \"نشط\".';
 
   @override
   String get medsSwitchActive => 'نشط';
 
   @override
-  String get medsActiveSubtitle =>
-      'استقبل التذكيرات وقارن الجرعات في اليوم الحالي.';
+  String get medsActiveSubtitle => 'تصل تذكيراته ويظهر ضمن جرعات اليوم.';
 
   @override
-  String get medsSuspendedSubtitle =>
-      'لا يتم عرض التذكيرات حتى يتم تفعيلها مرة أخرى.';
+  String get medsSuspendedSubtitle => 'لا تذكيرات حتى تعيد تفعيله.';
 
   @override
   String medsSummaryTaken(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'مقدمة: $count.',
-      many: 'مقدمة: $count.',
-      few: 'مقدمة: $count.',
-      two: 'مقدمة: $count.',
-      one: 'مقدمة: $count.',
-      zero: 'مقدمة: $count.',
-    );
-    return '$_temp0';
+    return 'أُخذت: $count.';
   }
 
   @override
   String medsSummaryLate(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'في تأخير: $count.',
-      many: 'في التأخير: $count.',
-      few: 'في التأخير: $count.',
-      two: 'في التأخير: $count.',
-      one: 'في تأخير: $count.',
-      zero: 'في تأخير: $count.',
-    );
-    return '$_temp0';
+    return 'متأخرة: $count.';
   }
 
   @override
   String medsSummarySkipped(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'لم يتم تسجيل: $count.',
-      many: 'لم يتم تدوين: $count.',
-      few: 'لم يتم تناول: $count.',
-      two: 'لم يتم تناول: $count.',
-      one: 'لم يتم تناول: $count.',
-      zero: 'لم يتم تناول: $count.',
-    );
-    return '$_temp0';
+    return 'لم تُؤخذ: $count.';
   }
 
   @override
   String medsSummaryOpen(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'يجب الإشارة إلى: $count.',
-      many: 'يجب الإشارة إلى: $count.',
-      few: 'يجب الإشارة إلى: $count.',
-      two: 'يجب الإشارة إلى: $count.',
-      one: 'يجب تحديد: $count.',
-      zero: 'يجب الإشارة إلى: $count.',
-    );
-    return '$_temp0';
+    return 'بحاجة إلى تدوين: $count.';
   }
 
   @override
@@ -1311,16 +1156,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get medsDoseScheduled => 'في جدول الأعمال';
+  String get medsDoseScheduled => 'مقررة';
 
   @override
-  String get medsDoseNotIndicated => 'لم يتم تحديدها بعد';
+  String get medsDoseNotIndicated => 'لم تُدوَّن بعد';
 
   @override
-  String get medsTimePickerHelp => 'وقت الجرعة';
+  String get medsTimePickerHelp => 'موعد الجرعة';
 
   @override
-  String get medsNameRequired => 'كتابة اسم الدواء';
+  String get medsNameRequired => 'اكتب اسم الدواء';
 
   @override
   String get medsNew => 'دواء جديد';
@@ -1335,62 +1180,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String get medsDoseLabel => 'الجرعة (كما تكتبها أنت)';
 
   @override
-  String get medsDoseHint => '500 ملجم، 1 أقراص';
+  String get medsDoseHint => 'مثال: 500 ملغ، 1 قرص';
 
   @override
-  String get medsTimesHeader => 'جدول زمني';
+  String get medsTimesHeader => 'أوقات الجرعات';
 
   @override
-  String get medsNoTimesEditor =>
-      'لا يوجد جدول زمني. بدون جدول زمني، لا يتم إرسال تذكيرات.';
+  String get medsNoTimesEditor => 'لا توجد مواعيد. بدون مواعيد لا تصل تذكيرات.';
 
   @override
   String medsChangeTime(String time) {
-    return 'تغيير الجدول الزمني $time';
+    return 'تغيير الموعد $time';
   }
 
   @override
   String medsRemoveTime(String time) {
-    return 'حذف الجدول الزمني $time';
+    return 'إزالة الموعد $time';
   }
 
   @override
-  String get medsAddTime => 'إضافة جدول زمني';
+  String get medsAddTime => 'إضافة موعد';
 
   @override
-  String get medsActiveNow => 'في جلسة العلاج الحالية';
+  String get medsActiveNow => 'قيد الاستعمال حالياً';
 
   @override
-  String get medsActiveNowSubtitle => 'أوقف لتحديد أنه في حالة تعليق.';
+  String get medsActiveNowSubtitle => 'أطفئه لتدوينه كدواء موقوف.';
 
   @override
-  String get contactsTitle => 'جهات الاتصال & حالات الطوارئ';
+  String get contactsTitle => 'جهات الاتصال والطوارئ';
 
   @override
   String get contactsOpenSos => 'فتح شاشة الطوارئ';
 
   @override
   String get contactsCallsNote =>
-      'الرسائل والمكالمات يتم إرسالها فقط عندما تقوم أنت بالضغط عليها: التطبيق لا يرسل أي إشعارات بمفرده.';
+      'لا تبدأ المكالمات والرسائل إلا عندما تلمسها أنت: التطبيق لا يُخطر أحداً من تلقاء نفسه.';
 
   @override
-  String get contactsHeader => 'جهات الاتصال في حالات الطوارئ';
+  String get contactsHeader => 'جهات اتصال الطوارئ';
 
   @override
   String get contactsEmpty =>
-      'لا يوجد اتصال. أضف شخصًا للتواصل معه في حالة الحاجة.';
+      'لا توجد جهات اتصال. أضف شخصاً للاتصال به عند الحاجة.';
 
   @override
   String get contactsAdd => 'إضافة جهة اتصال';
 
   @override
   String contactsCall(String name) {
-    return 'اتصل $name';
+    return 'الاتصال بـ $name';
   }
 
   @override
-  String get contactsCallFailed =>
-      'لم يتمكن من بدء المكالمة. يرجى التحقق من الرقم.';
+  String get contactsCallFailed => 'تعذّر بدء المكالمة. تحقق من الرقم.';
 
   @override
   String contactsEditTooltip(String name) {
@@ -1404,74 +1247,74 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String contactsDeleteTitle(String name) {
-    return 'حذف $name؟';
+    return 'هل تريد حذف $name؟';
   }
 
   @override
-  String get contactsDeleteMessage => 'لن يظهر الاتصال بعد في شاشة الطوارئ.';
+  String get contactsDeleteMessage =>
+      'لن تظهر جهة الاتصال بعد الآن في شاشة الطوارئ.';
 
   @override
   String get contactsNew => 'جهة اتصال جديدة';
 
   @override
-  String get contactsEdit => 'تعديل جهة اتصال';
+  String get contactsEdit => 'تعديل جهة الاتصال';
 
   @override
   String get contactsNameLabel => 'الاسم';
 
   @override
-  String get contactsPhoneLabel => 'رقم الهاتف';
+  String get contactsPhoneLabel => 'الهاتف';
 
   @override
-  String get contactsRelationLabel => 'العلاقة (اختياري)';
+  String get contactsRelationLabel => 'صلته بك (اختياري)';
 
   @override
-  String get contactsRelationHint => 'مثال: أخت، زميلة، جار';
+  String get contactsRelationHint => 'مثال: أخت، زميل، جار';
 
   @override
-  String get contactsNameRequired => 'اكتب اسمًا';
+  String get contactsNameRequired => 'اكتب اسماً';
 
   @override
   String get contactsPhoneRequired => 'اكتب رقم هاتف';
 
   @override
-  String get contactsInstructionsHeader => 'تعليمات للمساعدة في حال حدوث طارئ';
+  String get contactsInstructionsHeader => 'تعليمات لمن يساعدني';
 
   @override
   String get contactsInstructionsIntro =>
-      'يظهر في شاشة الطوارئ وعندما يستخدم أحد الشهود التطبيق. اكتب فقط ما اتفقته مع طبيبك.';
+      'تظهر في شاشة الطوارئ وعندما يستخدم شاهد التطبيق. اكتب فقط ما اتفقت عليه مع طبيبك.';
 
   @override
   String get contactsInstructionsHint =>
-      'أنا أمتلك خطة علاج طوارئ موصوفة، وأعرف مكانها؛ ومن يجب إبلاغه؛ وما يساعدني عندما أتعافى.';
+      'مثال: لديّ علاج طوارئ موصوف ومكان وجوده؛ من يجب إخطاره؛ ما يساعدني عندما أستعيد وعيي.';
 
   @override
-  String get contactsInstructionsSaved => 'التعليمات المحفوظة.';
+  String get contactsInstructionsSaved => 'تم حفظ التعليمات.';
 
   @override
-  String get contactsInstructionsSave => 'احفظ التعليمات';
+  String get contactsInstructionsSave => 'حفظ التعليمات';
 
   @override
-  String get settingsTitle => 'إعدادات';
+  String get settingsTitle => 'الإعدادات';
 
   @override
   String get settingsAppearance => 'المظهر';
 
   @override
-  String get settingsThemeSystem => 'كيف الهاتف';
+  String get settingsThemeSystem => 'مثل الهاتف';
 
   @override
-  String get settingsThemeLight => 'واضح';
+  String get settingsThemeLight => 'فاتح';
 
   @override
-  String get settingsThemeDark => 'مظلم';
+  String get settingsThemeDark => 'داكن';
 
   @override
   String get settingsHighContrast => 'تباين عالٍ';
 
   @override
-  String get settingsHighContrastSubtitle =>
-      'ألوان أكثر وضوحًا، حواف أكثر وضوحًا.';
+  String get settingsHighContrastSubtitle => 'ألوان أوضح وحدود أبرز.';
 
   @override
   String settingsTextSize(String percent) {
@@ -1485,54 +1328,53 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsPreviewQuestion => 'كيف تشعر الآن؟';
 
   @override
-  String get settingsPreviewSkip => 'يمكنك دائمًا الإجابة بـ \"لا أتذكر\".';
+  String get settingsPreviewSkip => 'يمكنك دائماً الإجابة بـ \"لا أتذكر\".';
 
   @override
-  String get settingsReminders => 'تذكير';
+  String get settingsReminders => 'التذكيرات';
 
   @override
   String get settingsRemindersIntro =>
-      'الإشعارات فقط على الهاتف. النص محايد: لا تظهر أسماء الأدوية ولا كلمة \"نوبة\".';
+      'إشعارات على الهاتف فقط. النص محايد: لا تظهر فيه أسماء الأدوية ولا كلمة \"نوبة\".';
 
   @override
   String get settingsNotificationsDenied =>
-      'لا يُسمح بإرسال الإشعارات إلى تطبيق أورا. يمكنك تمكينه من إعدادات الهاتف ثم المحاولة مرة أخرى هنا.';
+      'الإشعارات غير مسموح بها لتطبيق Aura. يمكنك تفعيلها من إعدادات الهاتف ثم المحاولة هنا مرة أخرى.';
 
   @override
-  String get settingsMorningCheckIn => 'تسجيل الدخول في الصباح';
+  String get settingsMorningCheckIn => 'التسجيل الصباحي';
 
   @override
-  String get settingsMorningCheckInSubtitle =>
-      'تذكير لإخبار المستخدم كيف كانت الليلة.';
+  String get settingsMorningCheckInSubtitle => 'تذكير لتدوين كيف كانت الليلة.';
 
   @override
-  String get settingsCheckInTime => 'وقت تسجيل الدخول';
+  String get settingsCheckInTime => 'موعد التسجيل الصباحي';
 
   @override
   String get settingsMedReminders => 'تذكيرات الأدوية';
 
   @override
   String get settingsMedRemindersSubtitle =>
-      'جداول الجرعات المحددة في قسم \"الأدوية\"، للأدوية المستخدمة في العلاج.';
+      'في أوقات الجرعات المدخلة في \"الأدوية\"، للأدوية قيد الاستعمال.';
 
   @override
   String get settingsPrivacy => 'الخصوصية';
 
   @override
   String get settingsPrivacyLocal =>
-      'يظل اليوميات والأدوية والتحققات ومعلومات الاتصال موجودة فقط على هذا الهاتف، ويتم حفظها في شكل مشفر.';
+      'تبقى المذكرات والأدوية والتسجيلات اليومية وجهات الاتصال على هذا الهاتف فقط، محفوظة بشكل مشفّر.';
 
   @override
   String get settingsPrivacyOffline =>
-      'التطبيق لا يستخدم الإنترنت: لا يحتوي على خوادم أو حسابات أو إحصائيات استخدام، ولا يرسل بياناتك إلى أي جهة.';
+      'التطبيق لا يستخدم الإنترنت: ليس له خوادم ولا حسابات ولا إحصاءات استخدام، ولا يرسل بياناتك إلى أحد.';
 
   @override
   String get settingsPrivacySos =>
-      'يسمح الزر \"SOS\" بالاتصال أو إعداد رسالة للمتواصلين فقط عند الضغط عليه. لا يوجد إرسال تلقائي.';
+      'زر الطوارئ يتصل بجهات اتصالك أو يحضّر رسالة لها فقط عندما تلمسه أنت. لا يوجد أي إرسال تلقائي.';
 
   @override
   String get settingsPrivacyPdf =>
-      'يمكنك مشاركة ملف PDF مع الطبيب، وفي الوقت الذي تريده، ومع أي شخص تريده. بمجرد مشاركته، يصبح غير مشفر: يمكن للشخص الذي يستلمه قراءته.';
+      'ملف PDF المخصص للطبيب تشاركه أنت، متى شئت ومع من تشاء. بعد مشاركته لا يعود مشفّراً: يمكن لمن يستلمه قراءته.';
 
   @override
   String get settingsLanguage => 'اللغة';
@@ -1541,51 +1383,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsAppLanguage => 'لغة التطبيق';
 
   @override
-  String get settingsReportLanguage => 'لغة التقرير للمدير الطبي';
+  String get settingsReportLanguage => 'لغة التقرير المخصص للطبيب';
 
   @override
-  String get settingsReportBengaliUnavailable =>
-      'التقرير باللغة البنغالية غير متوفر: اختر لغة أخرى للمدير الطبي';
-
-  @override
-  String get moreTitle => 'آخر';
+  String get moreTitle => 'المزيد';
 
   @override
   String get moreMeds => 'الأدوية';
 
   @override
-  String get moreMedsSubtitle => 'العلاج، الجداول الزمنية، والأدوية.';
+  String get moreMedsSubtitle => 'العلاج والمواعيد والجرعات';
 
   @override
-  String get moreContacts => 'جهات الاتصال & حالات الطوارئ';
+  String get moreContacts => 'جهات الاتصال والطوارئ';
 
   @override
-  String get moreContactsSubtitle =>
-      'من الاتصال بالشخص الذي يحتاج إلى المساعدة وتعليمات لمن سيساعده.';
+  String get moreContactsSubtitle => 'بمن تتصل وتعليمات لمن يساعدك';
 
   @override
-  String get moreReport => 'تقرير للمدير الطبي';
+  String get moreReport => 'تقرير للطبيب';
 
   @override
-  String get moreReportSubtitle => 'قائمة الأحداث وملف PDF لمشاركته';
+  String get moreReportSubtitle => 'قائمة الأحداث وملف PDF للمشاركة';
 
   @override
-  String get moreSettings => 'إعدادات';
+  String get moreSettings => 'الإعدادات';
 
   @override
-  String get moreSettingsSubtitle => 'الموضوع، النص، التذكيرات، الخصوصية';
+  String get moreSettingsSubtitle => 'المظهر والنص والتذكيرات والخصوصية';
 
   @override
-  String get reportTitle => 'تقرير للمدير الطبي';
+  String get reportTitle => 'تقرير للطبيب';
 
   @override
-  String get reportExportTooltip => 'تصدير ملف PDF للمدير الطبي';
+  String get reportExportTooltip => 'تصدير ملف PDF للطبيب';
 
   @override
-  String get reportNothingToExport => 'لا يوجد شيء لتصديره في هذه الفترة.';
+  String get reportNothingToExport => 'لا يوجد ما يمكن تصديره في هذه الفترة.';
 
   @override
-  String get reportPdfFailed => 'لم يتم إنشاء ملف PDF. حاول مرة أخرى.';
+  String get reportPdfFailed => 'تعذّر إنشاء ملف PDF. حاول مرة أخرى.';
 
   @override
   String get reportPeriodLabel => 'فترة التقرير';
@@ -1594,7 +1431,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportPeriodAll => 'الكل';
 
   @override
-  String get reportPdfLanguage => 'لغة ملف PDF للطبيب';
+  String get reportPdfLanguage => 'لغة ملف PDF المخصص للطبيب';
 
   @override
   String get reportCreatePdf => 'إنشاء ملف PDF للطبيب';
@@ -1603,11 +1440,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportNoEvents => 'لا توجد أحداث مسجلة في هذه الفترة.';
 
   @override
-  String get reportCareTitle => 'العلاج والأدوية';
+  String get reportCareTitle => 'العلاج والجرعات';
 
   @override
   String get reportNoMeds =>
-      'لم يتم إدخال أي دواء. يمكنك إضافته من قسم \"أخرى\"، \"الأدوية\".';
+      'لم يُدخَل أي دواء. يمكنك إضافة الأدوية من \"المزيد\"، ثم \"الأدوية\".';
 
   @override
   String reportDose(String dose) {
@@ -1616,33 +1453,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String reportTimes(String times) {
-    return 'الأوقات: $times';
+    return 'أوقات الجرعات: $times';
   }
 
   @override
-  String get reportMedActive => 'في العلاج.';
+  String get reportMedActive => 'قيد الاستعمال.';
 
   @override
-  String get reportMedSuspended => 'معلق.';
+  String get reportMedSuspended => 'موقوف.';
 
   @override
-  String get reportPatternsTitle => 'التقدم';
+  String get reportPatternsTitle => 'المسار';
 
   @override
   String get reportPatternsNotEnough =>
-      'لا تزال البيانات غير كافية لوصف الاتجاه في هذه الفترة.';
+      'البيانات غير كافية بعد لوصف مسار في هذه الفترة.';
 
   @override
-  String get reportDraft => 'مسودة للتحرير';
+  String get reportDraft => 'مسودة بحاجة إلى إكمال';
 
   @override
   String get reportInsufficient => 'تفاصيل غير كافية';
 
   @override
-  String get reportFieldSeparator => ':';
+  String get reportFieldSeparator => ': ';
 
   @override
-  String get reportFieldReporter => 'تم تسجيله بواسطة';
+  String get reportFieldReporter => 'سجّلها';
 
   @override
   String get reportReporterWitness => 'شاهد';
@@ -1651,22 +1488,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportReporterSelf => 'الشخص نفسه';
 
   @override
-  String get reportFieldContext => 'عوامل سياقية';
+  String get reportFieldContext => 'عوامل السياق';
 
   @override
-  String get reportFieldMood => 'حالة المزاج';
+  String get reportFieldMood => 'الحالة المزاجية';
 
   @override
   String get reportFieldMeds => 'الأدوية';
 
   @override
-  String get reportFieldMissedDoses => 'دوسي لم تتناول';
+  String get reportFieldMissedDoses => 'جرعات لم تُؤخذ';
 
   @override
   String get reportFieldDuration => 'المدة';
 
   @override
-  String get reportFieldConfusion => 'ارتباك';
+  String get reportFieldConfusion => 'التشوّش';
 
   @override
   String get reportFieldSymptoms => 'الأعراض';
@@ -1678,13 +1515,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportDeleteEvent => 'حذف هذا الحدث';
 
   @override
-  String get reportStatEvents => 'الأحداث خلال الفترة';
+  String get reportStatEvents => 'الأحداث في الفترة';
 
   @override
   String get reportStatThisMonth => 'هذا الشهر';
 
   @override
-  String get reportStatDrafts => 'يجب إكماله';
+  String get reportStatDrafts => 'بحاجة إلى إكمال';
 
   @override
   String reportStatSemantics(String label, String value) {

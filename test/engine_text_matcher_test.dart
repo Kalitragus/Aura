@@ -195,38 +195,6 @@ void main() {
           matcher.match(text).toString());
     });
 
-    group('cinese (testi di prova)', () {
-      const zh = DescriptorMatcher(languageCode: 'zh', strings: _FakeZh());
-
-      test('confronto per sottostringa, senza spazi', () {
-        expect(keysIn(zh, '我晕倒了'), contains('fainted'));
-        expect(keysIn(zh, '突然身体僵硬'), contains('stiffening'));
-        expect(zh.match('他晕倒了').single.matchedTerm, '晕倒');
-      });
-
-      test('parole vuote saltate dentro l\'espressione', () {
-        expect(keysIn(zh, '我失去了意识'), contains('fainted'));
-      });
-
-      test('nessuna parola in mezzo: solo sottostringhe esatte', () {
-        expect(keysIn(zh, '失去很多意识'), isNot(contains('fainted')));
-      });
-
-      test('negazioni di uno o più caratteri', () {
-        expect(zh.negatedKeys('我没有失去意识'), contains('fainted'));
-        expect(keysIn(zh, '我没有失去意识'), isNot(contains('fainted')));
-        expect(zh.negatedKeys('不抽搐'), contains('jerking_rhythmic'));
-        // La punteggiatura cinese chiude la frase e la negazione.
-        expect(keysIn(zh, '我没有晕倒，但是身体僵硬'), contains('stiffening'));
-        expect(zh.negatedKeys('我没有晕倒，身体僵硬'), {'fainted'});
-      });
-
-      test('fattori di contesto', () {
-        expect(zh.matchContextFactors('昨晚睡得少').map((c) => c.factorKey),
-            contains('sleep_short'));
-      });
-    });
-
     group('arabo (testi di prova)', () {
       const ar = DescriptorMatcher(languageCode: 'ar', strings: _FakeAr());
 
@@ -266,12 +234,16 @@ void main() {
             DescriptorMatcher.normalizeFor('мʼякий', 'uk'));
       });
 
-      test('bengalese: segni a larghezza zero tolti', () {
-        expect(DescriptorMatcher.normalizeFor('ক\u200Dষ\u200Cা', 'bn'), 'কষা');
+      test('francese e spagnolo: accenti tolti, apostrofi come spazi', () {
+        expect(DescriptorMatcher.normalizeFor("J’ai mal au Cœur", 'fr'),
+            'j ai mal au coeur');
+        expect(DescriptorMatcher.normalizeFor('¿Convulsionó el NIÑO?', 'es'),
+            'convulsiono el nino');
       });
 
-      test('cinese: un token per ideogramma, punteggiatura come confine', () {
-        expect(DescriptorMatcher.normalizeFor('晕倒。头痛', 'zh'), '晕 倒 头 痛');
+      test('segni a larghezza zero tolti', () {
+        expect(DescriptorMatcher.normalizeFor('co\u200Dn\u200Cfus', 'fr'),
+            'confus');
       });
 
       test('italiano invariato', () {
@@ -280,43 +252,6 @@ void main() {
       });
     });
   });
-}
-
-/// Testi di dominio di prova in cinese: solo per il matcher, non sono
-/// traduzioni dell'app.
-class _FakeZh extends DomainStringsIt {
-  const _FakeZh();
-
-  @override
-  String get languageCode => 'zh';
-
-  static const _syn = {
-    'fainted': ['失去意识', '晕倒'],
-    'stiffening': ['身体僵硬'],
-    'jerking_rhythmic': ['抽搐'],
-  };
-
-  @override
-  List<String> descriptorSynonyms(String key) => _syn[key] ?? const [];
-
-  @override
-  List<String> contextSynonyms(String key) =>
-      key == 'sleep_short' ? const ['睡得少'] : const [];
-
-  @override
-  List<String> get negations => const ['不', '没有', '没'];
-
-  @override
-  List<String> get stopWords => const ['了', '我', '他'];
-
-  @override
-  List<String> get boundaryWords => const [];
-
-  @override
-  List<String> get negationStoppers => const [];
-
-  @override
-  List<String> get doubtMarkers => const [];
 }
 
 /// Testi di dominio di prova in arabo: solo per il matcher.

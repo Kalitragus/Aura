@@ -10,8 +10,6 @@ import 'package:flutter/material.dart';
 const List<String> auraFontFallback = [
   'NotoSans',
   'NotoSansArabic',
-  'NotoSansBengali',
-  'NotoSansSC',
 ];
 
 class AuraTheme {
@@ -58,8 +56,8 @@ class AuraTheme {
       useMaterial3: true,
       materialTapTargetSize: MaterialTapTargetSize.padded,
       visualDensity: VisualDensity.standard,
-      // Font Noto inclusi come asset (pubspec): coprono arabo, bengalese e
-      // cinese senza che il web scarichi font di ripiego a runtime.
+      // Font Noto inclusi come asset (pubspec): coprono latino, cirillico e
+      // arabo senza che il web scarichi font di ripiego a runtime.
       // Font incluso: sul web Flutter altrimenti scaricherebbe Roboto.
       fontFamily: 'NotoSans',
       fontFamilyFallback: auraFontFallback,

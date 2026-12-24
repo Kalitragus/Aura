@@ -7,8 +7,9 @@ import '../model/adherence.dart';
 import '../model/care.dart' show DoseStatus;
 import 'report_ar.dart';
 import 'report_en.dart';
+import 'report_es.dart';
+import 'report_fr.dart';
 import 'report_uk.dart';
-import 'report_zh.dart';
 import 'report_it.dart';
 
 // ===========================================================================
@@ -16,7 +17,7 @@ import 'report_it.dart';
 // Report): UN SOLO PUNTO per lingua. Ogni stringa è una frase intera con
 // segnaposto; i plurali passano da `Intl.plural`; date e numeri da `intl`
 // col locale della lingua scelta. La traduzione aggiungerà una sottoclasse
-// per lingua (en, ar, uk, zh) e la registrerà in [reportStringsFor].
+// per lingua (en, ar, uk, fr, es) e la registrerà in [reportStringsFor].
 // ===========================================================================
 
 /// Testi di salute e del report in una lingua.
@@ -142,13 +143,12 @@ abstract class ReportStrings {
   String pageFooter(int page, int pages);
 }
 
-/// Lingue in cui si può generare il PDF (docs/RIFACIMENTO.md §8). Il
-/// bengalese **non** c'è: la libreria `pdf` non compone le sue legature;
-/// chi usa l'app in bengalese genera il report in italiano.
-const List<String> reportLanguageCodes = ['it', 'en', 'ar', 'uk', 'zh'];
+/// Lingue in cui si può generare il PDF (docs/RIFACIMENTO.md §8): le stesse
+/// dell'app.
+const List<String> reportLanguageCodes = ['it', 'en', 'ar', 'uk', 'fr', 'es'];
 
 /// Lingua effettiva del PDF: [languageCode] se è fra [reportLanguageCodes],
-/// altrimenti l'italiano (es. 'bn' → 'it').
+/// altrimenti l'italiano (es. 'xx' → 'it').
 String resolveReportLanguage(String? languageCode) =>
     reportLanguageCodes.contains(languageCode) ? languageCode! : 'it';
 
@@ -159,7 +159,8 @@ const Map<String, String> reportLanguages = {
   'en': 'English',
   'ar': 'العربية',
   'uk': 'Українська',
-  'zh': '中文',
+  'fr': 'Français',
+  'es': 'Español',
 };
 
 /// Restituisce i testi nella lingua richiesta; italiano se non disponibile.
@@ -168,6 +169,7 @@ ReportStrings reportStringsFor(String languageCode) =>
       'ar' => const ReportStringsAr(),
       'en' => const ReportStringsEn(),
       'uk' => const ReportStringsUk(),
-      'zh' => const ReportStringsZh(),
+      'fr' => const ReportStringsFr(),
+      'es' => const ReportStringsEs(),
       _ => const ReportStringsIt(),
     };

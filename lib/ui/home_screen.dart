@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
+import '../i18n/intl_format.dart' show formatDateTime;
 import '../data/care_repository.dart';
 import '../data/event_repository.dart';
 import '../data/settings_repository.dart';
 import '../model/care.dart';
 import '../model/seizure_event.dart';
-import '../services/report_pdf.dart' show intlLocale;
 import 'capture_flow_screen.dart';
 import 'checkin_screen.dart';
 import 'dialogs.dart';
@@ -650,12 +650,11 @@ class _CardTitle extends StatelessWidget {
 
 /// Data e ora dell'evento nel formato della lingua dell'app. In italiano
 /// resta "gg/mm/aaaa hh:mm" (con gli zeri, come prima della traduzione); le
-/// altre lingue usano il formato numerico breve di intl.
+/// altre lingue usano lo stesso formato del report.
 String _formatDateTime(BuildContext context, DateTime dt) {
   // Il modello numerico non dipende dai dati di lingua di intl.
   if (context.languageCode == 'it') {
     return DateFormat('dd/MM/yyyy HH:mm').format(dt);
   }
-  final locale = intlLocale(localeTagOf(context));
-  return DateFormat.yMd(locale).add_Hm().format(dt);
+  return formatDateTime(dt, localeTagOf(context));
 }

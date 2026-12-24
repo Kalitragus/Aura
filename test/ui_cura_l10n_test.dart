@@ -30,30 +30,48 @@ void main() {
       expect(find.textContaining('Traduzione automatica'), findsWidgets);
     });
 
-    testWidgets('il selettore del report non offre il bengalese',
+    testWidgets('il selettore del report offre francese e spagnolo',
         (tester) async {
       await tester.pumpWidget(const L10nApp(home: SettingsScreen()));
       await tester.pump();
-      final chinese = find.byKey(const ValueKey('report-language-zh'));
-      await tester.scrollUntilVisible(chinese, 200);
-      expect(find.byKey(const ValueKey('report-language-bn')), findsNothing);
-      // "বাংলা" compare una volta sola: nell'elenco delle lingue dell'app.
-      expect(find.text('বাংলা'), findsOneWidget);
-      expect(
-          find.text('Il report in bengalese non è disponibile: scegli '
-              'un\'altra lingua per il medico'),
-          findsOneWidget);
-      await tester.ensureVisible(chinese);
+      final french = find.byKey(const ValueKey('report-language-fr'));
+      await tester.scrollUntilVisible(french, 200);
+      expect(find.byKey(const ValueKey('report-language-es')), findsOneWidget);
+      for (final removed in ['zh', 'bn']) {
+        expect(find.byKey(ValueKey('app-language-$removed')), findsNothing);
+        expect(find.byKey(ValueKey('report-language-$removed')), findsNothing);
+      }
+      await tester.ensureVisible(french);
       await tester.pumpAndSettle();
-      await tester.tap(chinese);
+      await tester.tap(french);
       await tester.pump();
-      expect(settingsRepository.settings.reportLanguageCode, 'zh');
+      expect(settingsRepository.settings.reportLanguageCode, 'fr');
     });
 
     test('lingua del report non supportata: si torna all\'italiano', () {
       settingsRepository.update((s) => s.reportLanguageCode = 'bn');
       expect(effectiveReportLanguage(settingsRepository.settings), 'it');
     });
+  });
+
+  group('altre lingue da sinistra a destra', () {
+    for (final lang in ['en', 'uk', 'fr', 'es']) {
+      for (final (name, screen) in [
+        ('Impostazioni', const SettingsScreen()),
+        ('Diario', const CalendarScreen()),
+      ]) {
+        testWidgets('$name in $lang: nessuna eccezione né overflow',
+            (tester) async {
+          await tester.pumpWidget(L10nApp(locale: Locale(lang), home: screen));
+          await tester.pump();
+          expect(tester.takeException(), isNull);
+          await tester.fling(
+              find.byType(Scrollable).first, const Offset(0, -3000), 3000);
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
   });
 
   group('arabo (RTL)', () {

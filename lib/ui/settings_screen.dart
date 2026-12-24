@@ -17,18 +17,18 @@ const Map<String, String> appLanguageNames = {
   'en': 'English',
   'ar': 'العربية',
   'uk': 'Українська',
-  'zh': '中文 (简体)',
-  'bn': 'বাংলা',
+  'fr': 'Français',
+  'es': 'Español',
 };
 
-/// Lingue del report PDF per il medico. Il bengalese è escluso: la libreria
-/// pdf non compone le legature bengalesi (decisione del proprietario, 2026-12-22).
+/// Lingue del report PDF per il medico.
 const Map<String, String> reportLanguageNames = {
   'it': 'Italiano',
   'en': 'English',
   'ar': 'العربية',
   'uk': 'Українська',
-  'zh': '中文 (简体)',
+  'fr': 'Français',
+  'es': 'Español',
 };
 
 /// Lingua del report da usare: quella salvata se il PDF la supporta,
@@ -358,12 +358,6 @@ class _LanguageSection extends StatelessWidget {
                 ),
             ],
           ),
-        ),
-        // Il bengalese c'è nell'app ma non nel PDF: la nota spiega perché
-        // manca dall'elenco.
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 8),
-          child: Text(l.settingsReportBengaliUnavailable, style: t.bodyMedium),
         ),
       ],
     );

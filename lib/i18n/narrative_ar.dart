@@ -70,8 +70,8 @@ class NarrativeStringsAr extends NarrativeStrings {
   @override
   String aura(List<String> items, Reporter reporter) =>
       reporter == Reporter.witness
-          ? 'كإنذار مسبق، تم ذكر ${joinList(items)}.'
-          : 'كإنذار مسبق، لاحظتُ ${joinList(items)}.';
+          ? 'كإنذار مسبق، تم ذكر ما يلي: ${joinList(items)}.'
+          : 'كإنذار مسبق، لاحظتُ ما يلي: ${joinList(items)}.';
 
   @override
   String auraDuration(String key) => switch (key) {

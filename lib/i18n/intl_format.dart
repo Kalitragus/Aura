@@ -26,13 +26,22 @@ bool _dateDataLoaded(String locale) {
   }
 }
 
-/// Data breve (es. 22/12/2026 in italiano).
+/// Data breve (es. 22/12/2026 in italiano). In inglese il mese è in lettere
+/// (4 Dec 2026): 12/4/2026 si leggerebbe 4 dicembre o 12 aprile secondo il
+/// Paese, un equivoco da evitare in un report per il medico.
 String formatDate(DateTime d, String localeTag) =>
-    DateFormat.yMd(intlLocale(localeTag)).format(d);
+    _shortDate(localeTag).format(d);
 
 /// Data e ora brevi.
 String formatDateTime(DateTime d, String localeTag) =>
-    DateFormat.yMd(intlLocale(localeTag)).add_Hm().format(d);
+    _shortDate(localeTag).add_Hm().format(d);
+
+DateFormat _shortDate(String localeTag) {
+  final locale = intlLocale(localeTag);
+  return locale.startsWith('en')
+      ? DateFormat('d MMM y', locale)
+      : DateFormat.yMd(locale);
+}
 
 /// Ora (es. 08:30).
 String formatTime(DateTime d, String localeTag) =>

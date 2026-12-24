@@ -1476,10 +1476,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsReportLanguage => 'Lingua del report per il medico';
 
   @override
-  String get settingsReportBengaliUnavailable =>
-      'Il report in bengalese non è disponibile: scegli un\'altra lingua per il medico';
-
-  @override
   String get moreTitle => 'Altro';
 
   @override
