@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dati sanitari solo on-device: nessun backup cloud, nessun trasferimento
-     dispositivo-dispositivo (la chiave AES resta nel Keystore e non migra). -->
+<!--
+  Android 12+ (API 31). Esclude tutto da backup cloud e da trasferimento
+  device-to-device: i dati sono sanitari e la chiave AES resta nell'Android
+  Keystore, non trasferibile. Ripristinare il ciphertext senza la chiave
+  produrrebbe dati illeggibili. Backup = export esplicito dal report.
+-->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" />

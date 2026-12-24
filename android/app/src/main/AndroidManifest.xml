@@ -3,6 +3,11 @@
          la pianificazione inesatta, quindi niente SCHEDULE_EXACT_ALARM. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- allowBackup=false: i dati sono sanitari e la chiave AES vive nell'Android
+         Keystore, che NON è trasferibile fra dispositivi. Col backup cloud attivo il
+         ciphertext verrebbe ripristinato senza la sua chiave, cioè illeggibile, dando
+         all'utente un falso senso di backup. L'unico percorso di backup supportato è
+         l'export esplicito dal report. -->
     <application
         android:label="aura"
         android:name="${applicationName}"
